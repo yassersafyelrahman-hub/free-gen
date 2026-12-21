@@ -156,7 +156,8 @@ function parseAtom(xml) {
 }
 
 function pageText(html) {
-  const title = stripHtml((/<title>([\s\S]*?)<\/title>/i.exec(html) || [])[1]).replace(/\s*[–|-]\s*Yasser Safy.*$/i, '');
+  const title = stripHtml((/<title>([\s\S]*?)<\/title>/i.exec(html) || [])[1])
+    .replace(/&ndash;|&mdash;|&#8211;|&#8212;/g, '–').replace(/\s*[–—|-]\s*Yasser Safy.*$/i, '');
   const desc = stripHtml((/<meta\s+name="description"\s+content="([^"]*)"/i.exec(html) || [])[1]);
   const main = (/<main[\s\S]*?<\/main>/i.exec(html) || [html])[0];
   return { title, text: clip(desc + ' ' + stripHtml(main), 1100) };
