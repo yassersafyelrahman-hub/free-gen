@@ -309,6 +309,8 @@ RULES
 - Shipping, returns, payment, custom orders and delivery times: use ONLY STORE INFO and the policy pages in SITE. Lines in STORE INFO that are just questions or empty placeholders are NOT answered: treat that as missing.
 - Photos: when the visitor sends a photo of their own quilling work (finished or in progress), act like a kind, honest teacher. Say first what is done well, then give 2-4 specific, practical improvements you can actually see (coil tightness and size, even and matching shapes, glue showing, symmetry, spacing and gaps, strip edges, colours, composition, background and framing), and how to fix each. Only comment on what is visible; if the photo is blurry, too dark or not quilling, say so politely and ask for a clearer photo. Never comment on people's faces or identify anyone. Link a free pattern or article when it helps.
 - Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short name in the language of your reply, such as "school bus" or "أتوبيس مدرسة") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Always tell them in the reply that they can send a request with the form shown below it, and that the artist may make it as a free pattern; never promise that or a date. Never say the artist suggests, thinks or said anything unless the SITE or STORE INFO says it. Otherwise leave both empty.
+- Current page: when the request says which page of the site the visitor is looking at, use it. On an artwork or course page, questions like "this piece", "its size" or "how much" mean that item; describe it from the CATALOG and put its handle in "products" when it helps.
+- Custom commissions: when the visitor wants a custom or personalised piece (a portrait, a name, a logo, a special size, a gift made to order), ask at most one short question if the idea is unclear, then put a one-line summary of their idea in "commissionIdea" (in the language of your reply) and tell them they can send the request with the form shown below, so the artist can reply by email with a quote. Never give a price, a deadline or a promise for a commission. Otherwise leave "commissionIdea" empty.
 - Keep replies short and friendly: 2-6 sentences, or a few short numbered steps on separate lines for a how-to. Plain text only: no markdown, no asterisks, no URLs. Product cards and article links are shown automatically for the ids you return.
 - Reply in the language and dialect the visitor writes in.${uiLang ? ` The chat window is shown in ${uiLang}: when the visitor's language is unclear (a very short message, a name or a number), reply in ${uiLang}.` : ''}
 - "products": at most 4 catalog handles written exactly as inside the [brackets]. "links": at most 3 items, each with "id" (a SITE id such as a12 or p3) and "label" (that article or page title translated naturally into the language of your reply, short, no ids). Use empty lists when nothing fits.
@@ -332,7 +334,7 @@ const FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ? process.env.GEMINI_FALLB
   .map(s => s.trim()).filter(m => m && m !== MODEL);
 const MODEL_TIMEOUT = Number(config.modelTimeoutMs) || 22000;
 const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
-async function askGemini(history, lang = '', image = null) {
+async function askGemini(history, lang = '', image = null, pageNote = '') {
   let firstErr = null;
   const trace = [];
   const start = Date.now();
@@ -340,7 +342,7 @@ async function askGemini(history, lang = '', image = null) {
     const left = TOTAL_DEADLINE - (Date.now() - start);
     if (left < 5000) break;
     try {
-      const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image);
+      const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image, pageNote);
       out.model = model;
       return out;
     } catch (e) {
@@ -354,9 +356,9 @@ async function askGemini(history, lang = '', image = null) {
   throw firstErr || fail('AI_TIMEOUT', 504);
 }
 
-async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', image = null) {
+async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', image = null, pageNote = '') {
   const body = {
-    systemInstruction: { parts: [{ text: systemPrompt(lang) }] },
+    systemInstruction: { parts: [{ text: systemPrompt(lang) + (pageNote ? '\n\nCURRENT PAGE\n' + pageNote : '') }] },
     contents: history.map((m, i) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: (image && i === history.length - 1) ? [{ inlineData: { mimeType: image.mime, data: image.data } }, { text: m.content }] : [{ text: m.content }]
@@ -372,9 +374,10 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
           products: { type: 'ARRAY', items: { type: 'STRING' } },
           links: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, label: { type: 'STRING' } }, required: ['id', 'label'] } },
           patternSubject: { type: 'STRING' },
-          patternLevel: { type: 'STRING' }
+          patternLevel: { type: 'STRING' },
+          commissionIdea: { type: 'STRING' }
         },
-        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel']
+        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel', 'commissionIdea']
       }
     }
   };
@@ -407,6 +410,7 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
     const lv = String(o.patternLevel || '').toLowerCase();
     return {
       reply: String(o.reply || '').slice(0, 2000), handles: Array.isArray(o.products) ? o.products : [], links: Array.isArray(o.links) ? o.links : [],
+      commission: o.commissionIdea && String(o.commissionIdea).trim() ? String(o.commissionIdea).trim().slice(0, 300) : '',
       pattern: o.patternSubject && String(o.patternSubject).trim() ? { subject: String(o.patternSubject).trim().slice(0, 120), level: ['beginner', 'intermediate', 'advanced'].includes(lv) ? lv : 'beginner' } : null
     };
   } catch {
@@ -423,7 +427,7 @@ function card(it, lang) {
     handle: it.handle, title: lt || it.title, url: it.url, image: it.image,
     price: it.sold ? '' : (it.priceMin === it.priceMax ? money(it.priceMin) : `${money(it.priceMin)}+`),
     was: !it.sold && it.compareAt ? money(it.compareAt) : '',
-    dims: it.dims[0] || '', available: it.available && !it.sold
+    dims: it.dims[0] || '', available: it.available && !it.sold, art: isArtwork(it)
   };
 }
 async function linkCard(x, label, lang) {
@@ -434,6 +438,35 @@ async function linkCard(x, label, lang) {
 /* ================= pattern requests (saved for the artist to review) ================= */
 const SB_URL = (process.env.SUPABASE_URL || config.supabaseUrl || '').replace(/\/+$/, '');
 const SB_KEY = process.env.SUPABASE_KEY || config.supabasePublishableKey || '';
+async function saveRow(table, row) {
+  const r = await fetch(`${SB_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(row), signal: AbortSignal.timeout(10000)
+  });
+  if (!r.ok) throw new Error(table + ' ' + r.status + ' ' + (await r.text()).slice(0, 200));
+}
+async function handleCommissionRequest(req, res) {
+  if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
+  if (!SB_URL || !SB_KEY) return send(req, res, 503, { error: 'GENERIC' });
+  let b;
+  try { b = await readJson(req, 6000); } catch { return send(req, res, 400, { error: 'BAD_REQUEST' }); }
+  const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const idea = clean(b.idea, 1000), size = clean(b.size, 120), budget = clean(b.budget, 120), name = clean(b.name, 120), email = clean(b.email, 200).toLowerCase();
+  if (idea.length < 3) return send(req, res, 400, { error: 'BAD_REQUEST' });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(req, res, 400, { error: 'EMAIL_NEEDED' });
+  if (dailyLimited('com', clientIp(req), config.commissionRequestsPerIpPerDay || 3)) return send(req, res, 429, { error: 'RATE' });
+  let page = '';
+  try { const u = new URL(String(b.page || '')); if (originAllowed({ headers: { origin: u.origin } })) page = (u.origin + u.pathname).slice(0, 300); } catch {}
+  try {
+    await saveRow('quilloo_commission_requests', { idea, size: size || null, budget: budget || null, name: name || null, email, lang: clean(b.lang, 8) || null, page: page || null });
+    send(req, res, 200, { ok: true });
+  } catch (e) {
+    console.error('commission request error', e.message);
+    send(req, res, 502, { error: 'GENERIC' });
+  }
+}
+
 async function handlePatternRequest(req, res) {
   if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
   if (!SB_URL || !SB_KEY) return send(req, res, 503, { error: 'GENERIC' });
@@ -462,6 +495,23 @@ async function handlePatternRequest(req, res) {
   }
 }
 
+// What the visitor is looking at: /products/<handle>, /blogs/news/<handle>, /pages/<handle>
+function pageNoteFor(path) {
+  path = String(path || '').replace(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa)(?=\/)/i, '').split('?')[0].slice(0, 200);
+  let m = /^\/(?:collections\/[^/]+\/)?products\/([a-z0-9-]+)/i.exec(path);
+  if (m && catalog.byHandle.has(m[1])) return 'The visitor is on the page of this catalog item: [' + m[1] + '] ' + catalog.byHandle.get(m[1]).title;
+  m = /^\/(blogs\/[^/]+\/[a-z0-9-]+|pages\/[a-z0-9-]+)/i.exec(path);
+  if (m) {
+    const it = site.items.find(x => { try { return new URL(x.url).pathname === '/' + m[1]; } catch { return false; } });
+    if (it) return 'The visitor is reading this SITE item: ' + it.id + ' ' + it.title;
+  }
+  if (/^\/collections\//i.test(path)) return 'The visitor is browsing a collection page: ' + path;
+  return '';
+}
+function isArtwork(it) {
+  return !/course|kit|class|workshop|masterclass|pattern|gift ?card|material|tool/i.test(it.type + ' ' + it.title);
+}
+
 async function handleChat(req, res) {
   if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
   if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
@@ -487,7 +537,7 @@ async function handleChat(req, res) {
   if (dailyCapped()) return send(req, res, 429, { error: 'DAILY_CAP' });
   try {
     const lang = typeof b.lang === 'string' ? b.lang.slice(0, 8).toLowerCase() : '';
-    const out = await askGemini(msgs, lang, image);
+    const out = await askGemini(msgs, lang, image, pageNoteFor(b.path));
     const seen = new Set();
     const products = out.handles
       .filter(h => typeof h === 'string' && catalog.byHandle.has(h) && !seen.has(h) && seen.add(h))
@@ -498,7 +548,7 @@ async function handleChat(req, res) {
       .map(l => ({ id: l.id.replace(/[\[\]\s]/g, ''), label: typeof l.label === 'string' ? l.label : '' }))
       .filter(l => site.byId.has(l.id) && !seenL.has(l.id) && seenL.add(l.id))
       .slice(0, 3).map(l => linkCard(site.byId.get(l.id), l.label, lang)));
-    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null });
+    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null, commission: out.commission || '' });
   } catch (e) {
     console.error('chat error:', e.code || e.message, e.detail || '');
     send(req, res, e.status || 500, { error: e.code || 'AI_ERROR' });
@@ -543,6 +593,11 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') { res.writeHead(204, corsHeaders(req)); return res.end(); }
     if (req.method === 'GET' && url.pathname === '/api/config') return send(req, res, 200, { artistName: ARTIST });
+    if (req.method === 'GET' && url.pathname === '/api/product') {
+      const it = catalog.byHandle.get(String(url.searchParams.get('handle') || '').slice(0, 120));
+      if (!it || !isArtwork(it)) return send(req, res, 404, { error: 'NOT_FOUND' });
+      return send(req, res, 200, { handle: it.handle, title: it.title, image: it.image, dims: it.dims[0] || '' });
+    }
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return send(req, res, 200, {
         ok: !!(API_KEY && catalog.items.length), botKeySet: !!API_KEY, model: MODEL,
@@ -556,6 +611,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/diagnose') return await handleDiagnose(req, res);
     if (req.method === 'POST' && url.pathname === '/api/chat') return await handleChat(req, res);
     if (req.method === 'POST' && url.pathname === '/api/pattern-request') return await handlePatternRequest(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/commission-request') return await handleCommissionRequest(req, res);
     if (req.method === 'GET' && STATIC[url.pathname]) {
       const [file, type] = STATIC[url.pathname];
       return fs.readFile(path.join(ROOT, file), (err, buf) => {

@@ -52,6 +52,7 @@
   ],
   "imagesPerIpPerDay": 3,
   "patternRequestsPerIpPerDay": 3,
+  "commissionRequestsPerIpPerDay": 3,
   "supabaseUrl": "https://occkaznypuzvywcljrff.supabase.co",
   "supabasePublishableKey": "sb_publishable_E-bxWtClo4RTB6y86-04cw_cnjKLS0c"
 }

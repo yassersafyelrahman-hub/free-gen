@@ -71,6 +71,9 @@
   // Photo feedback and pattern requests
   var T2 = {"ar": {"photo": "أضف صورة", "photoAsk": "إيه رأيك في شغلي ده؟ وإيه اللي ممكن أحسّنه؟", "reqTitle": "اطلب الباترون ده", "reqSubject": "الباترون اللي عايزه", "reqEmail": "إيميلك (اختياري، عشان نبلغك لما ينزل)", "reqSend": "ابعت الطلب", "reqDone": "طلبك وصل لياسر صفي. لو اتعمل الباترون هينزل مجانًا على الموقع.", "err.IMAGE_LIMIT": "وصلت لحد الصور النهارده (3 صور). جرّب بكرة.", "err.IMAGE_BAD": "ما قدرتش أقرا الصورة دي. جرّب صورة JPG أو PNG تانية.", "err.BAD_EMAIL": "الإيميل مش مكتوب صح."}, "en": {"photo": "Add a photo", "photoAsk": "What do you think of my work? What could I improve?", "reqTitle": "Request this pattern", "reqSubject": "The pattern you want", "reqEmail": "Your email (optional, to hear when it’s out)", "reqSend": "Send request", "reqDone": "Your request reached Yasser Safy. If the pattern is made, it will be published free on the site.", "err.IMAGE_LIMIT": "You’ve reached today’s photo limit (3 photos). Try again tomorrow.", "err.IMAGE_BAD": "I couldn’t read that photo. Try another JPG or PNG.", "err.BAD_EMAIL": "That email doesn’t look right."}, "fr": {"photo": "Ajouter une photo", "photoAsk": "Que pensez-vous de mon travail ? Que puis-je améliorer ?", "reqTitle": "Demander ce modèle", "reqSubject": "Le modèle souhaité", "reqEmail": "Votre e-mail (facultatif, pour être prévenu)", "reqSend": "Envoyer la demande", "reqDone": "Votre demande est arrivée à Yasser Safy. Si le modèle est réalisé, il sera publié gratuitement sur le site.", "err.IMAGE_LIMIT": "Limite de photos du jour atteinte (3). Réessayez demain.", "err.IMAGE_BAD": "Impossible de lire cette photo. Essayez un autre JPG ou PNG.", "err.BAD_EMAIL": "Cet e-mail ne semble pas valide."}, "de": {"photo": "Foto hinzufügen", "photoAsk": "Was halten Sie von meiner Arbeit? Was kann ich verbessern?", "reqTitle": "Diese Vorlage anfragen", "reqSubject": "Gewünschte Vorlage", "reqEmail": "Ihre E-Mail (optional, für eine Nachricht bei Erscheinen)", "reqSend": "Anfrage senden", "reqDone": "Ihre Anfrage ist bei Yasser Safy angekommen. Wird die Vorlage erstellt, erscheint sie kostenlos auf der Website.", "err.IMAGE_LIMIT": "Das Fotolimit für heute ist erreicht (3). Bitte morgen erneut versuchen.", "err.IMAGE_BAD": "Das Foto konnte nicht gelesen werden. Bitte ein anderes JPG oder PNG versuchen.", "err.BAD_EMAIL": "Diese E-Mail-Adresse sieht nicht richtig aus."}, "es": {"photo": "Añadir una foto", "photoAsk": "¿Qué opinas de mi trabajo? ¿Qué puedo mejorar?", "reqTitle": "Pedir este patrón", "reqSubject": "El patrón que quieres", "reqEmail": "Tu correo (opcional, para avisarte)", "reqSend": "Enviar petición", "reqDone": "Tu petición llegó a Yasser Safy. Si se hace el patrón, se publicará gratis en la web.", "err.IMAGE_LIMIT": "Llegaste al límite de fotos de hoy (3). Inténtalo mañana.", "err.IMAGE_BAD": "No pude leer esa foto. Prueba con otro JPG o PNG.", "err.BAD_EMAIL": "Ese correo no parece correcto."}, "it": {"photo": "Aggiungi una foto", "photoAsk": "Cosa ne pensi del mio lavoro? Cosa posso migliorare?", "reqTitle": "Richiedi questo schema", "reqSubject": "Lo schema che vuoi", "reqEmail": "La tua e-mail (facoltativa, per avvisarti)", "reqSend": "Invia richiesta", "reqDone": "La tua richiesta è arrivata a Yasser Safy. Se lo schema verrà realizzato, sarà pubblicato gratis sul sito.", "err.IMAGE_LIMIT": "Hai raggiunto il limite di foto di oggi (3). Riprova domani.", "err.IMAGE_BAD": "Non riesco a leggere questa foto. Prova un altro JPG o PNG.", "err.BAD_EMAIL": "Questa e-mail non sembra corretta."}, "pt-br": {"photo": "Adicionar foto", "photoAsk": "O que você acha do meu trabalho? O que posso melhorar?", "reqTitle": "Pedir este molde", "reqSubject": "O molde que você quer", "reqEmail": "Seu e-mail (opcional, para avisarmos)", "reqSend": "Enviar pedido", "reqDone": "Seu pedido chegou ao Yasser Safy. Se o molde for feito, será publicado grátis no site.", "err.IMAGE_LIMIT": "Você atingiu o limite de fotos de hoje (3). Tente amanhã.", "err.IMAGE_BAD": "Não consegui ler essa foto. Tente outro JPG ou PNG.", "err.BAD_EMAIL": "Esse e-mail não parece correto."}, "ru": {"photo": "Добавить фото", "photoAsk": "Что скажете о моей работе? Что можно улучшить?", "reqTitle": "Запросить эту схему", "reqSubject": "Какая схема нужна", "reqEmail": "Ваш e-mail (необязательно, чтобы сообщить о выходе)", "reqSend": "Отправить запрос", "reqDone": "Ваш запрос получил Yasser Safy. Если схема будет сделана, её бесплатно опубликуют на сайте.", "err.IMAGE_LIMIT": "Дневной лимит фото исчерпан (3). Попробуйте завтра.", "err.IMAGE_BAD": "Не удалось прочитать фото. Попробуйте другой JPG или PNG.", "err.BAD_EMAIL": "Похоже, e-mail указан неверно."}, "tr": {"photo": "Fotoğraf ekle", "photoAsk": "Çalışmam hakkında ne düşünüyorsun? Neyi geliştirebilirim?", "reqTitle": "Bu deseni iste", "reqSubject": "İstediğiniz desen", "reqEmail": "E-postanız (isteğe bağlı, yayınlanınca haber verelim)", "reqSend": "İsteği gönder", "reqDone": "İsteğiniz Yasser Safy’ye ulaştı. Desen hazırlanırsa sitede ücretsiz yayınlanacak.", "err.IMAGE_LIMIT": "Bugünkü fotoğraf sınırına ulaştınız (3). Yarın tekrar deneyin.", "err.IMAGE_BAD": "Bu fotoğraf okunamadı. Başka bir JPG veya PNG deneyin.", "err.BAD_EMAIL": "Bu e-posta doğru görünmüyor."}, "zh-cn": {"photo": "添加照片", "photoAsk": "你觉得我的作品怎么样？哪里可以改进？", "reqTitle": "申请这个图纸", "reqSubject": "你想要的图纸", "reqEmail": "你的邮箱（选填，发布时通知你）", "reqSend": "发送申请", "reqDone": "你的申请已送达 Yasser Safy。如果制作了这个图纸，会免费发布在网站上。", "err.IMAGE_LIMIT": "今天的照片数量已达上限（3 张），请明天再试。", "err.IMAGE_BAD": "无法读取这张照片，请换一张 JPG 或 PNG。", "err.BAD_EMAIL": "邮箱格式似乎不正确。"}, "ja": {"photo": "写真を追加", "photoAsk": "私の作品はどうですか？改善できる点は？", "reqTitle": "この図案をリクエスト", "reqSubject": "ほしい図案", "reqEmail": "メールアドレス（任意・公開時にお知らせ）", "reqSend": "リクエストを送る", "reqDone": "リクエストは Yasser Safy に届きました。図案が作られた場合、サイトで無料公開されます。", "err.IMAGE_LIMIT": "本日の写真の上限（3枚）に達しました。明日お試しください。", "err.IMAGE_BAD": "写真を読み込めませんでした。別の JPG か PNG をお試しください。", "err.BAD_EMAIL": "メールアドレスが正しくないようです。"}, "ko": {"photo": "사진 추가", "photoAsk": "제 작품 어떤가요? 무엇을 개선하면 좋을까요?", "reqTitle": "이 도안 요청하기", "reqSubject": "원하는 도안", "reqEmail": "이메일 (선택, 공개되면 알려드려요)", "reqSend": "요청 보내기", "reqDone": "요청이 Yasser Safy에게 전달됐어요. 도안이 만들어지면 사이트에 무료로 공개돼요.", "err.IMAGE_LIMIT": "오늘의 사진 한도(3장)에 도달했어요. 내일 다시 시도하세요.", "err.IMAGE_BAD": "사진을 읽을 수 없어요. 다른 JPG나 PNG를 시도하세요.", "err.BAD_EMAIL": "이메일 형식이 올바르지 않아요."}, "nl": {"photo": "Foto toevoegen", "photoAsk": "Wat vind je van mijn werk? Wat kan ik verbeteren?", "reqTitle": "Dit patroon aanvragen", "reqSubject": "Het patroon dat je wilt", "reqEmail": "Je e-mail (optioneel, om je te laten weten wanneer het er is)", "reqSend": "Aanvraag versturen", "reqDone": "Je aanvraag is bij Yasser Safy aangekomen. Als het patroon gemaakt wordt, verschijnt het gratis op de site.", "err.IMAGE_LIMIT": "Je hebt de fotolimiet van vandaag bereikt (3). Probeer het morgen.", "err.IMAGE_BAD": "Die foto kon ik niet lezen. Probeer een andere JPG of PNG.", "err.BAD_EMAIL": "Dat e-mailadres lijkt niet te kloppen."}, "hi": {"photo": "फ़ोटो जोड़ें", "photoAsk": "मेरे काम के बारे में आपकी क्या राय है? मैं क्या सुधार सकता हूँ?", "reqTitle": "यह पैटर्न माँगें", "reqSubject": "आपको कौन-सा पैटर्न चाहिए", "reqEmail": "आपका ईमेल (वैकल्पिक, प्रकाशित होने पर सूचना के लिए)", "reqSend": "अनुरोध भेजें", "reqDone": "आपका अनुरोध Yasser Safy तक पहुँच गया। अगर पैटर्न बना, तो साइट पर मुफ़्त प्रकाशित होगा।", "err.IMAGE_LIMIT": "आज की फ़ोटो सीमा (3) पूरी हो गई। कल फिर कोशिश करें।", "err.IMAGE_BAD": "यह फ़ोटो पढ़ी नहीं जा सकी। कोई दूसरी JPG या PNG आज़माएँ।", "err.BAD_EMAIL": "यह ईमेल सही नहीं लग रहा।"}, "fa": {"photo": "افزودن عکس", "photoAsk": "نظرت درباره کارم چیست؟ چه چیزی را می‌توانم بهتر کنم؟", "reqTitle": "درخواست این الگو", "reqSubject": "الگوی مورد نظر", "reqEmail": "ایمیل شما (اختیاری، برای اطلاع از انتشار)", "reqSend": "ارسال درخواست", "reqDone": "درخواست شما به Yasser Safy رسید. اگر الگو ساخته شود، رایگان در سایت منتشر می‌شود.", "err.IMAGE_LIMIT": "به سقف عکس امروز رسیدید (۳ عکس). فردا دوباره امتحان کنید.", "err.IMAGE_BAD": "این عکس خوانده نشد. یک JPG یا PNG دیگر امتحان کنید.", "err.BAD_EMAIL": "این ایمیل درست به نظر نمی‌رسد."}};
   for (var lk in T2) { if (T[lk]) for (var sk in T2[lk]) T[lk][sk] = T2[lk][sk]; }
+  // Page awareness, custom commissions, wall preview
+  var T3 = {"ar": {"chipPage": "احكيلي عن اللوحة دي", "comTitle": "اطلب عمل خاص", "comIdea": "فكرتك", "comSize": "المقاس (اختياري)", "comBudget": "الميزانية (اختياري)", "comName": "اسمك (اختياري)", "comEmail": "إيميلك عشان ياسر يرد عليك", "comSend": "ابعت الطلب", "comDone": "طلبك وصل لياسر صفي، وهيرد عليك على الإيميل.", "wallBtn": "جرّبها على حيطتك", "wallPick": "اختار صورة لحيطتك", "wallHint": "اسحب اللوحة عشان تحركها، وغيّر حجمها من الشريط.", "wallWidth": "عرض الحيطة في الصورة بالسنتيمتر (اختياري، عشان المقاس يبقى حقيقي)", "wallSave": "احفظ الصورة", "wallPrivacy": "صورتك بتفضل على جهازك ومش بتتبعت لأي حد.", "wallClose": "رجوع", "err.EMAIL_NEEDED": "اكتب إيميل صحيح عشان ياسر يقدر يرد عليك."}, "en": {"chipPage": "Tell me about this piece", "comTitle": "Request a custom piece", "comIdea": "Your idea", "comSize": "Size (optional)", "comBudget": "Budget (optional)", "comName": "Your name (optional)", "comEmail": "Your email, so Yasser can reply", "comSend": "Send request", "comDone": "Your request reached Yasser Safy. He will reply by email.", "wallBtn": "See it on your wall", "wallPick": "Choose a photo of your wall", "wallHint": "Drag the artwork to move it and use the slider to resize it.", "wallWidth": "Wall width in the photo, in cm (optional, for true scale)", "wallSave": "Save image", "wallPrivacy": "Your photo stays on your device and is not sent anywhere.", "wallClose": "Back", "err.EMAIL_NEEDED": "Please enter a valid email so Yasser can reply."}, "fr": {"chipPage": "Parlez-moi de cette œuvre", "comTitle": "Demander une œuvre sur mesure", "comIdea": "Votre idée", "comSize": "Taille (facultatif)", "comBudget": "Budget (facultatif)", "comName": "Votre nom (facultatif)", "comEmail": "Votre e-mail, pour que Yasser vous réponde", "comSend": "Envoyer la demande", "comDone": "Votre demande est arrivée à Yasser Safy. Il vous répondra par e-mail.", "wallBtn": "Voir sur votre mur", "wallPick": "Choisir une photo de votre mur", "wallHint": "Faites glisser l’œuvre pour la déplacer et utilisez le curseur pour la taille.", "wallWidth": "Largeur du mur sur la photo, en cm (facultatif, pour l’échelle réelle)", "wallSave": "Enregistrer l’image", "wallPrivacy": "Votre photo reste sur votre appareil et n’est envoyée nulle part.", "wallClose": "Retour", "err.EMAIL_NEEDED": "Indiquez un e-mail valide pour que Yasser puisse répondre."}, "de": {"chipPage": "Erzähl mir von diesem Werk", "comTitle": "Auftragswerk anfragen", "comIdea": "Ihre Idee", "comSize": "Größe (optional)", "comBudget": "Budget (optional)", "comName": "Ihr Name (optional)", "comEmail": "Ihre E-Mail, damit Yasser antworten kann", "comSend": "Anfrage senden", "comDone": "Ihre Anfrage ist bei Yasser Safy angekommen. Er antwortet per E-Mail.", "wallBtn": "An Ihrer Wand ansehen", "wallPick": "Foto Ihrer Wand wählen", "wallHint": "Ziehen Sie das Werk, um es zu verschieben, und ändern Sie die Größe mit dem Regler.", "wallWidth": "Wandbreite auf dem Foto in cm (optional, für echte Größe)", "wallSave": "Bild speichern", "wallPrivacy": "Ihr Foto bleibt auf Ihrem Gerät und wird nicht gesendet.", "wallClose": "Zurück", "err.EMAIL_NEEDED": "Bitte eine gültige E-Mail angeben, damit Yasser antworten kann."}, "es": {"chipPage": "Háblame de esta obra", "comTitle": "Pedir una obra por encargo", "comIdea": "Tu idea", "comSize": "Tamaño (opcional)", "comBudget": "Presupuesto (opcional)", "comName": "Tu nombre (opcional)", "comEmail": "Tu correo, para que Yasser te responda", "comSend": "Enviar petición", "comDone": "Tu petición llegó a Yasser Safy. Te responderá por correo.", "wallBtn": "Verla en tu pared", "wallPick": "Elige una foto de tu pared", "wallHint": "Arrastra la obra para moverla y usa el control para cambiar el tamaño.", "wallWidth": "Ancho de la pared en la foto, en cm (opcional, para escala real)", "wallSave": "Guardar imagen", "wallPrivacy": "Tu foto se queda en tu dispositivo y no se envía.", "wallClose": "Volver", "err.EMAIL_NEEDED": "Escribe un correo válido para que Yasser pueda responder."}, "it": {"chipPage": "Parlami di quest’opera", "comTitle": "Richiedi un’opera su misura", "comIdea": "La tua idea", "comSize": "Misura (facoltativa)", "comBudget": "Budget (facoltativo)", "comName": "Il tuo nome (facoltativo)", "comEmail": "La tua e-mail, per la risposta di Yasser", "comSend": "Invia richiesta", "comDone": "La tua richiesta è arrivata a Yasser Safy. Ti risponderà via e-mail.", "wallBtn": "Vedila sulla tua parete", "wallPick": "Scegli una foto della parete", "wallHint": "Trascina l’opera per spostarla e usa il cursore per la misura.", "wallWidth": "Larghezza della parete nella foto, in cm (facoltativa, per la scala reale)", "wallSave": "Salva immagine", "wallPrivacy": "La foto resta sul tuo dispositivo e non viene inviata.", "wallClose": "Indietro", "err.EMAIL_NEEDED": "Inserisci un’e-mail valida perché Yasser possa rispondere."}, "pt-br": {"chipPage": "Fale sobre esta obra", "comTitle": "Pedir uma obra sob encomenda", "comIdea": "Sua ideia", "comSize": "Tamanho (opcional)", "comBudget": "Orçamento (opcional)", "comName": "Seu nome (opcional)", "comEmail": "Seu e-mail, para o Yasser responder", "comSend": "Enviar pedido", "comDone": "Seu pedido chegou ao Yasser Safy. Ele vai responder por e-mail.", "wallBtn": "Ver na sua parede", "wallPick": "Escolha uma foto da sua parede", "wallHint": "Arraste a obra para mover e use o controle para mudar o tamanho.", "wallWidth": "Largura da parede na foto, em cm (opcional, para escala real)", "wallSave": "Salvar imagem", "wallPrivacy": "Sua foto fica no seu aparelho e não é enviada.", "wallClose": "Voltar", "err.EMAIL_NEEDED": "Digite um e-mail válido para o Yasser responder."}, "ru": {"chipPage": "Расскажите об этой работе", "comTitle": "Заказать работу", "comIdea": "Ваша идея", "comSize": "Размер (необязательно)", "comBudget": "Бюджет (необязательно)", "comName": "Ваше имя (необязательно)", "comEmail": "Ваш e-mail для ответа Ясера", "comSend": "Отправить запрос", "comDone": "Ваш запрос получил Yasser Safy. Он ответит по e-mail.", "wallBtn": "Примерить на стене", "wallPick": "Выберите фото стены", "wallHint": "Перетащите работу, чтобы передвинуть, и меняйте размер ползунком.", "wallWidth": "Ширина стены на фото, см (необязательно, для точного масштаба)", "wallSave": "Сохранить изображение", "wallPrivacy": "Фото остаётся на вашем устройстве и никуда не отправляется.", "wallClose": "Назад", "err.EMAIL_NEEDED": "Укажите верный e-mail, чтобы Ясер мог ответить."}, "tr": {"chipPage": "Bu eseri anlat", "comTitle": "Özel eser iste", "comIdea": "Fikriniz", "comSize": "Ölçü (isteğe bağlı)", "comBudget": "Bütçe (isteğe bağlı)", "comName": "Adınız (isteğe bağlı)", "comEmail": "Yasser’in yanıtlaması için e-postanız", "comSend": "İsteği gönder", "comDone": "İsteğiniz Yasser Safy’ye ulaştı. Size e-postayla dönecek.", "wallBtn": "Duvarınızda görün", "wallPick": "Duvarınızın fotoğrafını seçin", "wallHint": "Taşımak için eseri sürükleyin, boyut için kaydırıcıyı kullanın.", "wallWidth": "Fotoğraftaki duvar genişliği, cm (isteğe bağlı, gerçek ölçü için)", "wallSave": "Resmi kaydet", "wallPrivacy": "Fotoğrafınız cihazınızda kalır, hiçbir yere gönderilmez.", "wallClose": "Geri", "err.EMAIL_NEEDED": "Yasser’in yanıtlayabilmesi için geçerli bir e-posta yazın."}, "zh-cn": {"chipPage": "介绍一下这件作品", "comTitle": "定制作品", "comIdea": "你的想法", "comSize": "尺寸（选填）", "comBudget": "预算（选填）", "comName": "你的名字（选填）", "comEmail": "你的邮箱，方便 Yasser 回复", "comSend": "发送申请", "comDone": "你的申请已送达 Yasser Safy，他会通过邮件回复你。", "wallBtn": "挂在你的墙上看看", "wallPick": "选择一张墙面照片", "wallHint": "拖动作品来移动，用滑块调整大小。", "wallWidth": "照片中墙面的宽度（厘米，选填，用于真实比例）", "wallSave": "保存图片", "wallPrivacy": "你的照片只留在你的设备上，不会上传。", "wallClose": "返回", "err.EMAIL_NEEDED": "请填写有效邮箱，方便 Yasser 回复。"}, "ja": {"chipPage": "この作品について教えて", "comTitle": "オーダー作品を依頼", "comIdea": "アイデア", "comSize": "サイズ（任意）", "comBudget": "ご予算（任意）", "comName": "お名前（任意）", "comEmail": "Yasser からの返信用メールアドレス", "comSend": "依頼を送る", "comDone": "ご依頼は Yasser Safy に届きました。メールでお返事します。", "wallBtn": "お部屋の壁で見る", "wallPick": "壁の写真を選ぶ", "wallHint": "作品をドラッグして移動し、スライダーで大きさを変えられます。", "wallWidth": "写真の壁の幅（cm・任意、実寸表示用）", "wallSave": "画像を保存", "wallPrivacy": "写真はお使いの端末内だけで使われ、送信されません。", "wallClose": "戻る", "err.EMAIL_NEEDED": "Yasser が返信できるよう、正しいメールアドレスを入力してください。"}, "ko": {"chipPage": "이 작품에 대해 알려줘", "comTitle": "맞춤 작품 요청", "comIdea": "아이디어", "comSize": "크기 (선택)", "comBudget": "예산 (선택)", "comName": "이름 (선택)", "comEmail": "Yasser가 답장할 이메일", "comSend": "요청 보내기", "comDone": "요청이 Yasser Safy에게 전달됐어요. 이메일로 답장할 거예요.", "wallBtn": "내 벽에 걸어 보기", "wallPick": "벽 사진 선택", "wallHint": "작품을 끌어서 옮기고 슬라이더로 크기를 바꾸세요.", "wallWidth": "사진 속 벽 너비(cm, 선택, 실제 크기용)", "wallSave": "이미지 저장", "wallPrivacy": "사진은 기기에만 남고 어디에도 전송되지 않아요.", "wallClose": "뒤로", "err.EMAIL_NEEDED": "Yasser가 답장할 수 있도록 올바른 이메일을 입력하세요."}, "nl": {"chipPage": "Vertel me over dit werk", "comTitle": "Werk op maat aanvragen", "comIdea": "Je idee", "comSize": "Maat (optioneel)", "comBudget": "Budget (optioneel)", "comName": "Je naam (optioneel)", "comEmail": "Je e-mail, zodat Yasser kan antwoorden", "comSend": "Aanvraag versturen", "comDone": "Je aanvraag is bij Yasser Safy aangekomen. Hij antwoordt per e-mail.", "wallBtn": "Bekijk op je muur", "wallPick": "Kies een foto van je muur", "wallHint": "Sleep het werk om het te verplaatsen en gebruik de schuif voor de grootte.", "wallWidth": "Breedte van de muur op de foto in cm (optioneel, voor echte maat)", "wallSave": "Afbeelding opslaan", "wallPrivacy": "Je foto blijft op je apparaat en wordt nergens heen gestuurd.", "wallClose": "Terug", "err.EMAIL_NEEDED": "Vul een geldig e-mailadres in zodat Yasser kan antwoorden."}, "hi": {"chipPage": "इस कलाकृति के बारे में बताइए", "comTitle": "खास कलाकृति बनवाएँ", "comIdea": "आपका आइडिया", "comSize": "साइज़ (वैकल्पिक)", "comBudget": "बजट (वैकल्पिक)", "comName": "आपका नाम (वैकल्पिक)", "comEmail": "आपका ईमेल, ताकि Yasser जवाब दे सकें", "comSend": "अनुरोध भेजें", "comDone": "आपका अनुरोध Yasser Safy तक पहुँच गया। वे ईमेल से जवाब देंगे।", "wallBtn": "अपनी दीवार पर देखें", "wallPick": "अपनी दीवार की फ़ोटो चुनें", "wallHint": "कलाकृति को खिसकाने के लिए खींचें और साइज़ के लिए स्लाइडर इस्तेमाल करें।", "wallWidth": "फ़ोटो में दीवार की चौड़ाई, सेमी (वैकल्पिक, असली साइज़ के लिए)", "wallSave": "इमेज सेव करें", "wallPrivacy": "आपकी फ़ोटो आपके डिवाइस पर ही रहती है, कहीं भेजी नहीं जाती।", "wallClose": "वापस", "err.EMAIL_NEEDED": "सही ईमेल लिखें ताकि Yasser जवाब दे सकें।"}, "fa": {"chipPage": "درباره این اثر بگو", "comTitle": "سفارش اثر اختصاصی", "comIdea": "ایده شما", "comSize": "اندازه (اختیاری)", "comBudget": "بودجه (اختیاری)", "comName": "نام شما (اختیاری)", "comEmail": "ایمیل شما برای پاسخ یاسر", "comSend": "ارسال درخواست", "comDone": "درخواست شما به Yasser Safy رسید. با ایمیل پاسخ می‌دهد.", "wallBtn": "روی دیوار خودتان ببینید", "wallPick": "عکسی از دیوارتان انتخاب کنید", "wallHint": "اثر را بکشید تا جابه‌جا شود و با نوار اندازه‌اش را تغییر دهید.", "wallWidth": "عرض دیوار در عکس به سانتی‌متر (اختیاری، برای اندازه واقعی)", "wallSave": "ذخیره تصویر", "wallPrivacy": "عکس شما فقط روی دستگاه خودتان می‌ماند و ارسال نمی‌شود.", "wallClose": "بازگشت", "err.EMAIL_NEEDED": "یک ایمیل درست بنویسید تا یاسر بتواند پاسخ دهد."}};
+  for (var lk3 in T3) { if (T[lk3]) for (var sk3 in T3[lk3]) T[lk3][sk3] = T3[lk3][sk3]; }
 
   // The chat follows the language the visitor picked on the site (all store languages).
   function pick(code) {
@@ -101,7 +104,7 @@
     ':host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}' +
     '.fab{width:58px;height:58px;border-radius:50%;border:0;background:#d9a441;color:#1a1204;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
     '.fab:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #f0c46a;outline-offset:2px}' +
-    '.panel{display:none;flex-direction:column;position:fixed;right:16px;bottom:88px;width:380px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 110px));background:#15110c;color:#f3ead9;border:1px solid #33291c;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
+    '.panel{display:none;flex-direction:column;position:fixed;isolation:isolate;right:16px;bottom:88px;width:380px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 110px));background:#15110c;color:#f3ead9;border:1px solid #33291c;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
     '.panel.open{display:flex}' +
     '.head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#1d1812;border-bottom:1px solid #33291c}' +
     '.head b{flex:1;font-size:15px;color:#f0c46a}.badge{font-size:11px;border:1px solid #6b5522;color:#f0c46a;border-radius:999px;padding:1px 8px}' +
@@ -135,6 +138,19 @@
     '.req input{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:8px;font-size:16px;width:100%}' +
     '.req button{background:#d9a441;color:#1a1204;border:0;border-radius:8px;padding:8px;font-weight:700;font-size:13px;cursor:pointer}.req button:disabled{opacity:.5;cursor:wait}' +
     '.req .ok{font-size:12.5px;color:#cfe8c0;line-height:1.5}.req .bad{font-size:12px;color:#ffb3a8}' +
+    '.cw{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px}.cw .card{flex:1 1 auto}' +
+    '.wb{background:none;border:1px solid #6b5522;color:#f0c46a;border-radius:8px;padding:5px;font-size:12px;font-weight:700;cursor:pointer}' +
+    '.req textarea{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:8px;font-size:16px;width:100%;min-height:60px;max-height:none;resize:vertical}' +
+    '.wall{display:none;position:absolute;inset:0;background:#15110c;z-index:5;flex-direction:column}.wall.on{display:flex}' +
+    '.wall .wh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #33291c;background:#1d1812}.wall .wh b{flex:1;font-size:13.5px;color:#f0c46a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.wall .wb2{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px}' +
+    '.stage{position:relative;width:100%;background:#d8cfc0;border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}' +
+    '.stage .wi{display:block;width:100%;height:auto;min-height:220px;object-fit:cover}' +
+    '.stage .ai{position:absolute;cursor:grab;box-shadow:0 8px 22px rgba(0,0,0,.45);border:3px solid #1a1410;touch-action:none}' +
+    '.wall label{font-size:11.5px;color:#a89a82}.wall input[type=range]{width:100%}' +
+    '.wall input[type=number]{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:7px;font-size:16px;width:100%}' +
+    '.wall .pk,.wall .sv{background:#d9a441;color:#1a1204;border:0;border-radius:8px;padding:9px;font-weight:700;font-size:13px;cursor:pointer}.wall .sv{background:none;color:#f0c46a;border:1px solid #6b5522}' +
+    '.wall .pv{font-size:11px;color:#a89a82}' +
     '.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#1d1812;border:1px solid #4a3a20;color:#f3ead9;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}' +
     '.dots{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;background:#241d14;border:1px solid #33291c;border-radius:14px}' +
     '.dots i{width:6px;height:6px;border-radius:50%;background:#a89a82;animation:b 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}' +
@@ -150,6 +166,12 @@
     '<section class="panel" id="panel" role="dialog" aria-modal="false">' +
     '<div class="head"><b id="title"></b><span class="badge" id="badge"></span><button class="hbtn x" id="close" type="button">×</button></div>' +
     '<div class="list" id="list" aria-live="polite"></div>' +
+    '<div class="wall" id="wall"><div class="wh"><button class="hbtn" id="wback" type="button"></button><b id="wtitle"></b></div>' +
+    '<div class="wb2"><button class="pk" id="wpick" type="button"></button><input type="file" id="wfile" accept="image/*" hidden>' +
+    '<div class="stage" id="stage"><img class="wi" id="wimg" alt=""><img class="ai" id="aimg" alt="" draggable="false"></div>' +
+    '<div class="pv" id="whint"></div><input type="range" id="wsize" min="4" max="90" value="35">' +
+    '<label id="wwl" for="wwidth"></label><input type="number" id="wwidth" min="30" max="3000" inputmode="numeric">' +
+    '<button class="sv" id="wsave" type="button"></button><div class="pv" id="wpriv"></div></div></div>' +
     '<div class="note" id="note"></div>' +
     '<div class="prev" id="prev"><img id="previmg" alt=""><button type="button" id="prevx">×</button></div>' +
     '<form class="row" id="form"><button class="att" id="att" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="file" id="file" accept="image/*" hidden><textarea id="input" rows="1" maxlength="600"></textarea><button class="send" id="send" type="submit"></button></form>' +
@@ -176,13 +198,22 @@
     if (!p.available) c.appendChild(el('div', 'so', t('soldout')));
     c.appendChild(el('div', 'go', t('view')));
     a.appendChild(c);
-    return a;
+    if (!p.art || !p.image) return a;
+    var w = el('div', 'cw'); w.appendChild(a);
+    var wb = el('button', 'wb', t('wallBtn')); wb.type = 'button';
+    wb.addEventListener('click', function () { openWall(p); });
+    w.appendChild(wb);
+    return w;
   }
 
   // Keep the visitor in their site language: /ar/..., /fr/... (links from the bot are in English paths).
   // Shopify gives the current language folder (/ar/, /pt/, /zh/...); fall back to reading the address.
   var ROOT = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '';
   var LOC = (ROOT.replace(/^\/|\/$/g, '') || (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa)(?=\/|$)/i) || [])[1] || '');
+  var PROD = (location.pathname.match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
+  var pageArt = null;
+  if (PROD) fetch(API + '/api/product?handle=' + encodeURIComponent(PROD)).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.image) { pageArt = { title: (document.querySelector('h1') || {}).textContent || d.title, image: d.image, dims: d.dims, art: true }; pageArt.title = String(pageArt.title).trim().slice(0, 120); if (panel.classList.contains('open')) render(); } }).catch(function () {});
   function localize(u) {
     try { var x = new URL(u); if (LOC && x.origin === location.origin && x.pathname.indexOf('/' + LOC + '/') !== 0) { x.pathname = '/' + LOC + x.pathname; } return x.href; } catch (e) { return u; }
   }
@@ -220,6 +251,81 @@
       } catch (er) { bad.textContent = errText((er && er.code) || 'GENERIC'); b.disabled = false; }
     });
     return box;
+  }
+
+  function comEl(m) {
+    var box = el('form', 'req');
+    if (m.comSent) { box.appendChild(el('div', 'ok', t('comDone'))); return box; }
+    box.appendChild(el('b', '', t('comTitle')));
+    var f = m.comForm || (m.comForm = { idea: m.commission, size: '', budget: '', name: '', email: '' });
+    function field(key, label, tag, type) {
+      box.appendChild(el('label', '', t(label)));
+      var i = el(tag); if (type) i.type = type; i.value = f[key] || ''; i.maxLength = key === 'idea' ? 1000 : 200;
+      i.addEventListener('input', function () { f[key] = i.value; persist(); });
+      box.appendChild(i); return i;
+    }
+    field('idea', 'comIdea', 'textarea'); field('size', 'comSize', 'input'); field('budget', 'comBudget', 'input');
+    field('name', 'comName', 'input'); var em = field('email', 'comEmail', 'input', 'email'); em.required = true; em.autocomplete = 'email';
+    var b = el('button', '', t('comSend')); b.type = 'submit'; var bad = el('div', 'bad');
+    box.appendChild(b); box.appendChild(bad);
+    box.addEventListener('submit', async function (e) {
+      e.preventDefault(); if (b.disabled) return;
+      b.disabled = true; bad.textContent = '';
+      try {
+        var r = await fetch(API + '/api/commission-request', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idea: f.idea, size: f.size, budget: f.budget, name: f.name, email: f.email, lang: lang, page: location.href }) });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw { code: d.error || 'GENERIC' };
+        m.comSent = true; persist(); render();
+      } catch (er) { bad.textContent = errText((er && er.code) || 'GENERIC'); b.disabled = false; }
+    });
+    return box;
+  }
+
+  // Wall preview: everything happens in the visitor's browser; the wall photo is never uploaded.
+  var wallArt = null, wallUrl = '', pos = { x: 0.5, y: 0.42, w: 0.35 };
+  function artCm(d) { var m = /(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/.exec(d || ''); if (!m) return 0; var v = parseFloat(m[1]); if (/in/.test(d)) v *= 2.54; if (/mm/.test(d)) v /= 10; return v; }
+  function placeArt() {
+    var st = $('stage'), ai = $('aimg'), W = st.clientWidth, H = st.clientHeight;
+    if (!W || !H || !ai.naturalWidth) return;
+    var aw = pos.w * W, ah = aw * ai.naturalHeight / ai.naturalWidth;
+    ai.style.width = aw + 'px'; ai.style.height = ah + 'px';
+    ai.style.left = Math.max(-aw / 2, Math.min(W - aw / 2, pos.x * W - aw / 2)) + 'px';
+    ai.style.top = Math.max(-ah / 2, Math.min(H - ah / 2, pos.y * H - ah / 2)) + 'px';
+  }
+  function openWall(p) {
+    wallArt = p; pos = { x: 0.5, y: 0.42, w: 0.35 };
+    $('wtitle').textContent = p.title; $('wback').textContent = t('wallClose'); $('wpick').textContent = t('wallPick');
+    $('whint').textContent = t('wallHint'); $('wwl').textContent = t('wallWidth'); $('wsave').textContent = t('wallSave'); $('wpriv').textContent = t('wallPrivacy');
+    $('wwidth').value = ''; $('wsize').value = 35; $('wsave').style.display = wallUrl ? '' : 'none';
+    var ai = $('aimg'); ai.crossOrigin = 'anonymous'; ai.onload = placeArt; ai.src = p.image;
+    if (!wallUrl) { $('wimg').removeAttribute('src'); $('wimg').style.height = '260px'; }
+    $('wall').classList.add('on'); placeArt();
+  }
+  function closeWall() { $('wall').classList.remove('on'); }
+  function setWall(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    if (wallUrl) URL.revokeObjectURL(wallUrl);
+    wallUrl = URL.createObjectURL(file);
+    var wi = $('wimg'); wi.style.height = ''; wi.onload = function () { placeArt(); fitScale(); }; wi.src = wallUrl;
+    $('wsave').style.display = '';
+  }
+  function fitScale() {
+    var wcm = parseFloat($('wwidth').value), acm = artCm(wallArt && wallArt.dims);
+    if (wcm > 0 && acm > 0) { pos.w = Math.max(0.02, Math.min(0.95, acm / wcm)); $('wsize').value = Math.round(pos.w * 100); placeArt(); }
+  }
+  function saveWall() {
+    var wi = $('wimg'), ai = $('aimg'), st = $('stage');
+    if (!wi.naturalWidth || !ai.naturalWidth) return;
+    try {
+      var k = wi.naturalWidth / st.clientWidth, c = document.createElement('canvas');
+      c.width = wi.naturalWidth; c.height = Math.round(st.clientHeight * k);
+      var x = c.getContext('2d'); x.drawImage(wi, 0, 0, c.width, c.height);
+      var l = parseFloat(ai.style.left) * k, tp = parseFloat(ai.style.top) * k, w = parseFloat(ai.style.width) * k, h = parseFloat(ai.style.height) * k;
+      x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 22 * k; x.shadowOffsetY = 8 * k; x.fillStyle = '#1a1410'; x.fillRect(l, tp, w, h);
+      x.shadowColor = 'transparent'; x.drawImage(ai, l + 3 * k, tp + 3 * k, w - 6 * k, h - 6 * k);
+      var a = document.createElement('a'); a.download = 'yassersafy-on-my-wall.jpg'; a.href = c.toDataURL('image/jpeg', 0.9); a.click();
+    } catch (e) { $('wsave').style.display = 'none'; }
   }
 
   // Photo: shrink on the visitor's device before sending (max 1024 px, JPEG).
@@ -264,7 +370,8 @@
     list.appendChild(el('div', 'm b', t('hello').replace('{a}', (RTL[lang] ? 'ياسر صفي' : artist) || '')));
     if (!msgs.length) {
       var chips = el('div', 'chips');
-      t('chips').forEach(function (c) {
+      if (pageArt) { var pw = el('button', 'chip', t('wallBtn')); pw.type = 'button'; pw.addEventListener('click', function () { openWall(pageArt); }); chips.appendChild(pw); }
+      (PROD ? [t('chipPage')] : []).concat(t('chips')).forEach(function (c) {
         var b = el('button', 'chip', c); b.type = 'button';
         b.addEventListener('click', function () { send(c); });
         chips.appendChild(b);
@@ -289,6 +396,7 @@
         list.appendChild(lw);
       }
       if (m.pattern && m.pattern.subject) list.appendChild(reqEl(m));
+      if (m.commission) list.appendChild(comEl(m));
     });
     if (busy) { var d = el('div', 'dots'); d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i')); list.appendChild(d); }
     list.scrollTop = list.scrollHeight;
@@ -305,10 +413,10 @@
     busy = true; sendBtn.disabled = true; input.value = ''; autosize(); render(); persist();
     try {
       var history = msgs.filter(function (m) { return !m.err; }).slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
-      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photo ? { messages: history, lang: lang, image: { mime: photo.mime, data: photo.data } } : { messages: history, lang: lang }) });
+      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photo ? { messages: history, lang: lang, path: location.pathname, image: { mime: photo.mime, data: photo.data } } : { messages: history, lang: lang, path: location.pathname }) });
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) throw { code: data.error || 'GENERIC' };
-      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null });
+      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null, commission: data.commission || '' });
     } catch (e) {
       msgs.push({ role: 'assistant', content: '', err: (e && e.code) || 'GENERIC' });
     } finally {
@@ -328,6 +436,23 @@
   $('att').addEventListener('click', function () { if (!busy) $('file').click(); });
   $('file').addEventListener('change', function () { pickPhoto(this.files && this.files[0]); });
   $('prevx').addEventListener('click', clearPhoto);
+  $('wback').addEventListener('click', closeWall);
+  $('wpick').addEventListener('click', function () { $('wfile').click(); });
+  $('wfile').addEventListener('change', function () { setWall(this.files && this.files[0]); });
+  $('wsize').addEventListener('input', function () { pos.w = this.value / 100; placeArt(); });
+  $('wwidth').addEventListener('input', fitScale);
+  $('wsave').addEventListener('click', saveWall);
+  window.addEventListener('resize', placeArt);
+  (function () {
+    var ai = $('aimg'), drag = null;
+    ai.addEventListener('pointerdown', function (e) { drag = { id: e.pointerId }; ai.setPointerCapture(e.pointerId); ai.style.cursor = 'grabbing'; e.preventDefault(); });
+    ai.addEventListener('pointermove', function (e) {
+      if (!drag) return; var r = $('stage').getBoundingClientRect();
+      pos.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); pos.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); placeArt();
+    });
+    function end() { drag = null; ai.style.cursor = 'grab'; }
+    ai.addEventListener('pointerup', end); ai.addEventListener('pointercancel', end);
+  })();
   $('form').addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   input.addEventListener('input', autosize);
   input.addEventListener('keydown', function (e) {
