@@ -38,5 +38,15 @@
     "/pages/contact",
     "/policies/shipping-policy",
     "/policies/refund-policy"
+  ],
+  "blogTagFeeds": [
+    "free-pattern",
+    "patterns",
+    "tutorial",
+    "stories",
+    "beginners",
+    "intermediate",
+    "advanced",
+    "buying art"
   ]
 }
