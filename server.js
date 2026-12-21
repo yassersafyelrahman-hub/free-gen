@@ -127,13 +127,14 @@ async function loadCatalog() {
 
 /* ================= translated product titles (one map per site language) ================= */
 const LOCALES = ['ar', 'fr', 'de', 'es', 'it', 'pt-br', 'ru', 'tr', 'zh-cn', 'ja', 'ko', 'nl', 'hi', 'fa'];
+const LOC_PATH = { 'pt-br': 'pt', 'zh-cn': 'zh' };   // the store's language folders for these two
 const locTitles = {};   // lang -> Map(handle -> title in that language)
 async function loadLocalTitles() {
   for (const loc of LOCALES) {
     try {
       const m = new Map();
       for (let page = 1; page <= 10; page++) {
-        const r = await fetch(`${SHOP}/${loc}/products.json?limit=250&page=${page}`, {
+        const r = await fetch(`${SHOP}/${LOC_PATH[loc] || loc}/products.json?limit=250&page=${page}`, {
           signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'ArtBot/1.0' }
         });
         if (!r.ok) throw new Error('HTTP ' + r.status);

@@ -166,7 +166,9 @@
   }
 
   // Keep the visitor in their site language: /ar/..., /fr/... (links from the bot are in English paths).
-  var LOC = (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt-br|ru|tr|zh-cn|ko|nl|hi|fa)(?=\/|$)/i) || [])[1] || '';
+  // Shopify gives the current language folder (/ar/, /pt/, /zh/...); fall back to reading the address.
+  var ROOT = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '';
+  var LOC = (ROOT.replace(/^\/|\/$/g, '') || (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa)(?=\/|$)/i) || [])[1] || '');
   function localize(u) {
     try { var x = new URL(u); if (LOC && x.origin === location.origin && x.pathname.indexOf('/' + LOC + '/') !== 0) { x.pathname = '/' + LOC + x.pathname; } return x.href; } catch (e) { return u; }
   }
