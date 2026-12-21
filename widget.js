@@ -17,11 +17,12 @@
   var T = {
     ar: {
       title: 'مساعد اللوحات', ai: 'ذكاء اصطناعي',
-      hello: 'أهلًا بيك! أنا مساعد ذكاء اصطناعي في موقع الفنان {a}. قولّي مقاس الحيطة أو الألوان اللي بتحبها أو ميزانيتك، وأرشحلك أنسب الأعمال.',
+      hello: 'أهلًا بيك! أنا مساعد ذكاء اصطناعي في موقع الفنان {a}. قولّي مقاس الحيطة أو الألوان اللي بتحبها أو ميزانيتك، وأرشحلك أنسب الأعمال. وتقدر تسألني أي سؤال عن الكويلينج أو الباترونات المجانية أو الكورسات.',
       ph: 'اكتب سؤالك هنا…', send: 'إرسال', close: 'إغلاق', open: 'اسأل مساعد اللوحات',
       note: 'مساعد آلي وممكن يغلط، فراجع التفاصيل في صفحة العمل. ما تكتبش بيانات شخصية.',
       view: 'عرض', soldout: 'نفدت', was: 'بدل',
-      chips: ['عايز لوحة بمقاس معين', 'بحب الفن الفرعوني', 'ميزانيتي محدودة', 'هدية لحد عزيز'],
+      chips: ['عايز لوحة بمقاس معين', 'بحب الفن الفرعوني', 'ميزانيتي محدودة', 'هدية لحد عزيز', 'باترونات كويلينج مجانية'],
+      read: 'اقرأ', pdf: 'PDF مجاني',
       'err.RATE': 'بعتّ رسائل كتير. جرّب بعد شوية.',
       'err.DAILY_CAP': 'المساعد وصل للحد اليومي. جرّب بكرة أو تصفّح الأعمال بنفسك.',
       'err.BOT_DISABLED': 'المساعد غير متاح حاليًا.',
@@ -35,11 +36,12 @@
     },
     en: {
       title: 'Art assistant', ai: 'AI',
-      hello: 'Hi! I\'m an AI assistant on {a}\'s website. Tell me your wall size, the colors you like or your budget, and I\'ll suggest the best-fitting artworks.',
+      hello: 'Hi! I\'m an AI assistant on {a}\'s website. Tell me your wall size, the colors you like or your budget, and I\'ll suggest the best-fitting artworks. You can also ask me anything about quilling, free patterns or the courses.',
       ph: 'Type your question…', send: 'Send', close: 'Close', open: 'Ask the art assistant',
       note: 'Automated assistant, it can make mistakes, so check details on the product page. Please don\'t share personal data.',
       view: 'View', soldout: 'Sold out', was: 'was',
-      chips: ['I need a specific size', 'I love Pharaonic art', 'I have a small budget', 'A gift for someone'],
+      chips: ['I need a specific size', 'I love Pharaonic art', 'I have a small budget', 'A gift for someone', 'Free quilling patterns'],
+      read: 'Read', pdf: 'Free PDF',
       'err.RATE': 'You\'ve sent a lot of messages. Please try again later.',
       'err.DAILY_CAP': 'The assistant reached its daily limit. Try again tomorrow or browse the artworks yourself.',
       'err.BOT_DISABLED': 'The assistant is unavailable right now.',
@@ -94,6 +96,11 @@
     '.card .p{font-size:13px;color:#f0c46a;font-weight:700}.card .p s{color:#a89a82;font-weight:400;font-size:11.5px;margin-inline-start:4px}' +
     '.card .d{font-size:11.5px;color:#a89a82}.card .so{font-size:11.5px;color:#ffb3a8}' +
     '.card .go{margin-top:auto;font-size:12px;color:#1a1204;background:#d9a441;border-radius:8px;text-align:center;padding:5px;font-weight:700}' +
+    '.links{display:flex;flex-direction:column;gap:6px;align-self:stretch}' +
+    '.lnk{display:flex;align-items:center;gap:8px;background:#1d1812;border:1px solid #33291c;border-radius:12px;padding:8px 10px}' +
+    '.lnk .t{flex:1;font-size:12.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.lnk a{flex:none;font-size:12px;color:#1a1204;background:#d9a441;border-radius:8px;padding:5px 9px;font-weight:700;text-decoration:none}' +
+    '.lnk a.o{background:none;color:#f0c46a;border:1px solid #6b5522}' +
     '.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#1d1812;border:1px solid #4a3a20;color:#f3ead9;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}' +
     '.dots{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;background:#241d14;border:1px solid #33291c;border-radius:14px}' +
     '.dots i{width:6px;height:6px;border-radius:50%;background:#a89a82;animation:b 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}' +
@@ -121,18 +128,35 @@
 
   function cardEl(p) {
     var a = el('a', 'card');
-    if (typeof p.url === 'string' && /^https?:\/\//.test(p.url)) a.href = p.url;
+    if (typeof p.url === 'string' && /^https?:\/\//.test(p.url)) a.href = localize(p.url);
     if (p.image && /^https?:\/\//.test(p.image)) { var im = el('img'); im.src = p.image; im.alt = p.title; im.loading = 'lazy'; a.appendChild(im); }
     var c = el('div', 'c');
     c.appendChild(el('div', 't', p.title));
-    var pr = el('div', 'p', p.price);
-    if (p.was) pr.appendChild(el('s', '', p.was));
-    c.appendChild(pr);
+    if (p.price) {
+      var pr = el('div', 'p', p.price);
+      if (p.was) pr.appendChild(el('s', '', p.was));
+      c.appendChild(pr);
+    }
     if (p.dims) c.appendChild(el('div', 'd', p.dims));
     if (!p.available) c.appendChild(el('div', 'so', t('soldout')));
     c.appendChild(el('div', 'go', t('view')));
     a.appendChild(c);
     return a;
+  }
+
+  // Keep the visitor in their site language: /ar/..., /fr/... (links from the bot are in English paths).
+  var LOC = (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt-br|ru|tr|zh-cn|ko|nl|hi|fa)(?=\/|$)/i) || [])[1] || '';
+  function localize(u) {
+    try { var x = new URL(u); if (LOC && x.origin === location.origin && x.pathname.indexOf('/' + LOC + '/') !== 0) { x.pathname = '/' + LOC + x.pathname; } return x.href; } catch (e) { return u; }
+  }
+
+  function linkEl(l) {
+    var row = el('div', 'lnk');
+    row.appendChild(el('div', 't', l.title));
+    var ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
+    if (ok(l.url)) { var a = el('a', 'o', t('read')); a.href = localize(l.url); row.appendChild(a); }
+    if (ok(l.pdf)) { var b = el('a', '', t('pdf')); b.href = l.pdf; b.target = '_blank'; b.rel = 'noopener'; row.appendChild(b); }
+    return row;
   }
 
   function render() {
@@ -167,6 +191,11 @@
         m.products.forEach(function (p) { wrap.appendChild(cardEl(p)); });
         list.appendChild(wrap);
       }
+      if (m.links && m.links.length) {
+        var lw = el('div', 'links');
+        m.links.forEach(function (l) { lw.appendChild(linkEl(l)); });
+        list.appendChild(lw);
+      }
     });
     if (busy) { var d = el('div', 'dots'); d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i')); list.appendChild(d); }
     list.scrollTop = list.scrollHeight;
@@ -183,7 +212,7 @@
       var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history, lang: lang }) });
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) throw { code: data.error || 'GENERIC' };
-      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [] });
+      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [] });
     } catch (e) {
       msgs.push({ role: 'assistant', content: '', err: (e && e.code) || 'GENERIC' });
     } finally {

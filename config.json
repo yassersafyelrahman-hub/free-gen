@@ -4,7 +4,13 @@
   "currencySymbol": "$",
   "artistName": "Yasser Safy",
   "model": "gemini-3.8-flash",
-  "fallbackModels": ["gemini-3.5-flash", "gemini-flash-latest"],
+  "fallbackModels": [
+    "gemini-3.7-flash",
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
+    "gemini-2.5-flash",
+    "gemini-flash-lite-latest"
+  ],
   "allowedOrigins": [
     "https://yassersafy.com",
     "https://www.yassersafy.com"
@@ -14,5 +20,23 @@
   "maxHistory": 10,
   "perIpPerHour": 25,
   "dailyCap": 600,
-  "catalogRefreshMinutes": 30
+  "catalogRefreshMinutes": 30,
+  "modelTimeoutMs": 22000,
+  "totalDeadlineMs": 75000,
+  "siteRefreshMinutes": 180,
+  "sitePages": [
+    "/pages/portfolio",
+    "/pages/academy-portal",
+    "/pages/workshops",
+    "/pages/quilling",
+    "/pages/collab",
+    "/pages/tv-interviews",
+    "/pages/articles-press",
+    "/pages/yasser-safy-award",
+    "/pages/provenance",
+    "/pages/trainee-artworks",
+    "/pages/contact",
+    "/policies/shipping-policy",
+    "/policies/refund-policy"
+  ]
 }
