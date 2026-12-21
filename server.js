@@ -321,6 +321,7 @@ const MODEL_TIMEOUT = Number(config.modelTimeoutMs) || 22000;
 const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
 async function askGemini(history, lang = '') {
   let firstErr = null;
+  const trace = [];
   const start = Date.now();
   for (const model of [MODEL, ...FALLBACKS]) {
     const left = TOTAL_DEADLINE - (Date.now() - start);
@@ -331,12 +332,13 @@ async function askGemini(history, lang = '') {
       return out;
     } catch (e) {
       if (!firstErr) firstErr = e;
-      const retriable = ['AI_ERROR', 'AI_QUOTA', 'AI_TIMEOUT', 'AI_NOMODEL'].includes(e.code);
-      console.error(`model ${model} failed: ${e.code} ${e.detail || ''}${retriable && model !== FALLBACKS[FALLBACKS.length - 1] ? ' -> trying next' : ''}`);
-      if (!retriable) throw firstErr;
+      trace.push({ model, code: e.code, detail: String(e.detail || '').slice(0, 200) });
+      // any failure of one model (busy, quota, timeout, a setting it rejects): try the next one
+      console.error(`model ${model} failed: ${e.code} ${e.detail || ''}${model !== FALLBACKS[FALLBACKS.length - 1] ? ' -> trying next' : ''}`);
     }
   }
-  throw firstErr;
+  if (firstErr) firstErr.trace = trace;
+  throw firstErr || fail('AI_TIMEOUT', 504);
 }
 
 async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '') {
@@ -448,10 +450,12 @@ async function handleDiagnose(req, res) {
   if (ipLimited(clientIp(req))) return send(req, res, 429, { error: 'RATE' });
   if (!catalog.items.length) return send(req, res, 503, { error: 'CATALOG_UNAVAILABLE', detail: catalog.error });
   try {
-    const out = await askGemini([{ role: 'user', content: 'hello' }]);
-    send(req, res, 200, { ok: true, model: out.model, reply: out.reply, products: out.handles });
+    const u = new URL(req.url, 'http://x');
+    const q = (u.searchParams.get('q') || 'hello').slice(0, 300), lang = (u.searchParams.get('lang') || '').slice(0, 8);
+    const out = await askGemini([{ role: 'user', content: q }], lang);
+    send(req, res, 200, { ok: true, model: out.model, reply: out.reply, products: out.handles, links: out.links });
   } catch (e) {
-    send(req, res, 200, { ok: false, model: MODEL, error: e.code || 'ERROR', detail: e.detail || e.message });
+    send(req, res, 200, { ok: false, model: MODEL, error: e.code || 'ERROR', detail: e.detail || e.message, trace: e.trace || [] });
   }
 }
 
