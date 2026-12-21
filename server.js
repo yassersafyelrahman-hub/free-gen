@@ -270,6 +270,16 @@ function ipLimited(ip) {
   arr.push(now); hits.set(ip, arr); return false;
 }
 let day = { key: '', n: 0 };
+const perDay = new Map();   // "kind:ip" -> { key: date, n }
+function dailyLimited(kind, ip, max) {
+  const k = new Date().toISOString().slice(0, 10), id = kind + ':' + ip;
+  let c = perDay.get(id);
+  if (!c || c.key !== k) c = { key: k, n: 0 };
+  if (c.n >= max) { perDay.set(id, c); return true; }
+  c.n++; perDay.set(id, c);
+  if (perDay.size > 20000) perDay.clear();
+  return false;
+}
 function dailyCapped() {
   const k = new Date().toISOString().slice(0, 10);
   if (day.key !== k) day = { key: k, n: 0 };
@@ -297,6 +307,8 @@ RULES
 - Prefer items marked "in stock". Prices are in ${SYM} as written in the catalog; mention the original price when an item is discounted.
 - Courses and commissions are services, not ready artworks: recommend them when relevant (for example when someone wants to learn, or wants a portrait).
 - Shipping, returns, payment, custom orders and delivery times: use ONLY STORE INFO and the policy pages in SITE. Lines in STORE INFO that are just questions or empty placeholders are NOT answered: treat that as missing.
+- Photos: when the visitor sends a photo of their own quilling work (finished or in progress), act like a kind, honest teacher. Say first what is done well, then give 2-4 specific, practical improvements you can actually see (coil tightness and size, even and matching shapes, glue showing, symmetry, spacing and gaps, strip edges, colours, composition, background and framing), and how to fix each. Only comment on what is visible; if the photo is blurry, too dark or not quilling, say so politely and ask for a clearer photo. Never comment on people's faces or identify anyone. Link a free pattern or article when it helps.
+- Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short English name such as "school bus") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Tell them they can send a request with the form below the reply, and the artist may make it as a free pattern; never promise that or a date. Otherwise leave both empty.
 - Keep replies short and friendly: 2-6 sentences, or a few short numbered steps on separate lines for a how-to. Plain text only: no markdown, no asterisks, no URLs. Product cards and article links are shown automatically for the ids you return.
 - Reply in the language and dialect the visitor writes in.${uiLang ? ` The chat window is shown in ${uiLang}: when the visitor's language is unclear (a very short message, a name or a number), reply in ${uiLang}.` : ''}
 - "products": at most 4 catalog handles written exactly as inside the [brackets]. "links": at most 3 items, each with "id" (a SITE id such as a12 or p3) and "label" (that article or page title translated naturally into the language of your reply, short, no ids). Use empty lists when nothing fits.
@@ -320,7 +332,7 @@ const FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ? process.env.GEMINI_FALLB
   .map(s => s.trim()).filter(m => m && m !== MODEL);
 const MODEL_TIMEOUT = Number(config.modelTimeoutMs) || 22000;
 const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
-async function askGemini(history, lang = '') {
+async function askGemini(history, lang = '', image = null) {
   let firstErr = null;
   const trace = [];
   const start = Date.now();
@@ -328,7 +340,7 @@ async function askGemini(history, lang = '') {
     const left = TOTAL_DEADLINE - (Date.now() - start);
     if (left < 5000) break;
     try {
-      const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang);
+      const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image);
       out.model = model;
       return out;
     } catch (e) {
@@ -342,10 +354,13 @@ async function askGemini(history, lang = '') {
   throw firstErr || fail('AI_TIMEOUT', 504);
 }
 
-async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '') {
+async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', image = null) {
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt(lang) }] },
-    contents: history.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    contents: history.map((m, i) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: (image && i === history.length - 1) ? [{ inlineData: { mimeType: image.mime, data: image.data } }, { text: m.content }] : [{ text: m.content }]
+    })),
     generationConfig: {
       temperature: 0.4,
       maxOutputTokens: 4096,
@@ -355,9 +370,11 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '') 
         properties: {
           reply: { type: 'STRING' },
           products: { type: 'ARRAY', items: { type: 'STRING' } },
-          links: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, label: { type: 'STRING' } }, required: ['id', 'label'] } }
+          links: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, label: { type: 'STRING' } }, required: ['id', 'label'] } },
+          patternSubject: { type: 'STRING' },
+          patternLevel: { type: 'STRING' }
         },
-        required: ['reply', 'products', 'links']
+        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel']
       }
     }
   };
@@ -387,7 +404,11 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '') 
   if (!text) throw fail('AI_BLOCKED', 502, (cand && cand.finishReason) || (j.promptFeedback && j.promptFeedback.blockReason) || 'no candidates');
   try {
     const o = JSON.parse(text);
-    return { reply: String(o.reply || '').slice(0, 2000), handles: Array.isArray(o.products) ? o.products : [], links: Array.isArray(o.links) ? o.links : [] };
+    const lv = String(o.patternLevel || '').toLowerCase();
+    return {
+      reply: String(o.reply || '').slice(0, 2000), handles: Array.isArray(o.products) ? o.products : [], links: Array.isArray(o.links) ? o.links : [],
+      pattern: o.patternSubject && String(o.patternSubject).trim() ? { subject: String(o.patternSubject).trim().slice(0, 120), level: ['beginner', 'intermediate', 'advanced'].includes(lv) ? lv : 'beginner' } : null
+    };
   } catch {
     // truncated JSON: recover the reply text if possible instead of showing raw JSON
     const m = /"reply"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(text);
@@ -410,12 +431,50 @@ async function linkCard(x, label, lang) {
   return { title: title || x.title, url: x.url, pdf: await localPdf(x.pdf || '', lang), kind: x.kind };
 }
 
+/* ================= pattern requests (saved for the artist to review) ================= */
+const SB_URL = (process.env.SUPABASE_URL || config.supabaseUrl || '').replace(/\/+$/, '');
+const SB_KEY = process.env.SUPABASE_KEY || config.supabasePublishableKey || '';
+async function handlePatternRequest(req, res) {
+  if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
+  if (!SB_URL || !SB_KEY) return send(req, res, 503, { error: 'GENERIC' });
+  let b;
+  try { b = await readJson(req, 4000); } catch { return send(req, res, 400, { error: 'BAD_REQUEST' }); }
+  const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const subject = clean(b.subject, 200), details = clean(b.details, 600), email = clean(b.email, 200).toLowerCase();
+  const level = ['beginner', 'intermediate', 'advanced'].includes(b.level) ? b.level : null;
+  if (subject.length < 2) return send(req, res, 400, { error: 'BAD_REQUEST' });
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(req, res, 400, { error: 'BAD_EMAIL' });
+  if (dailyLimited('req', clientIp(req), config.patternRequestsPerIpPerDay || 3)) return send(req, res, 429, { error: 'RATE' });
+  let page = '';
+  try { const u = new URL(String(b.page || '')); if (originAllowed({ headers: { origin: u.origin } })) page = (u.origin + u.pathname).slice(0, 300); } catch {}
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/quilloo_pattern_requests`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ subject, details: details || null, level, email: email || null, lang: clean(b.lang, 8) || null, page: page || null }),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!r.ok) { console.error('pattern request save failed', r.status, (await r.text()).slice(0, 200)); return send(req, res, 502, { error: 'GENERIC' }); }
+    send(req, res, 200, { ok: true });
+  } catch (e) {
+    console.error('pattern request error', e.message);
+    send(req, res, 502, { error: 'GENERIC' });
+  }
+}
+
 async function handleChat(req, res) {
   if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
   if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
   if (ipLimited(clientIp(req))) return send(req, res, 429, { error: 'RATE' });
-  const b = await readJson(req);
+  let b;
+  try { b = await readJson(req, 1600000); } catch { return send(req, res, 413, { error: 'IMAGE_BAD' }); }
   let msgs = Array.isArray(b.messages) ? b.messages : [];
+  let image = null;
+  if (b.image && typeof b.image === 'object') {
+    const mime = String(b.image.mime || ''), data = String(b.image.data || '');
+    if (!/^image\/(jpeg|png|webp)$/.test(mime) || !/^[A-Za-z0-9+/=]+$/.test(data) || data.length > 1500000) return send(req, res, 400, { error: 'IMAGE_BAD' });
+    image = { mime, data };
+  }
   msgs = msgs
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .map(m => ({ role: m.role, content: m.content.replace(/\s+/g, ' ').trim().slice(0, config.maxMessageLength) }))
@@ -424,10 +483,11 @@ async function handleChat(req, res) {
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return send(req, res, 400, { error: 'BAD_REQUEST' });
   if (!catalog.items.length) { loadCatalog(); return send(req, res, 503, { error: 'CATALOG_UNAVAILABLE' }); }
+  if (image && dailyLimited('img', clientIp(req), config.imagesPerIpPerDay || 3)) return send(req, res, 429, { error: 'IMAGE_LIMIT' });
   if (dailyCapped()) return send(req, res, 429, { error: 'DAILY_CAP' });
   try {
     const lang = typeof b.lang === 'string' ? b.lang.slice(0, 8).toLowerCase() : '';
-    const out = await askGemini(msgs, lang);
+    const out = await askGemini(msgs, lang, image);
     const seen = new Set();
     const products = out.handles
       .filter(h => typeof h === 'string' && catalog.byHandle.has(h) && !seen.has(h) && seen.add(h))
@@ -438,7 +498,7 @@ async function handleChat(req, res) {
       .map(l => ({ id: l.id.replace(/[\[\]\s]/g, ''), label: typeof l.label === 'string' ? l.label : '' }))
       .filter(l => site.byId.has(l.id) && !seenL.has(l.id) && seenL.add(l.id))
       .slice(0, 3).map(l => linkCard(site.byId.get(l.id), l.label, lang)));
-    send(req, res, 200, { reply: out.reply, products, links });
+    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null });
   } catch (e) {
     console.error('chat error:', e.code || e.message, e.detail || '');
     send(req, res, e.status || 500, { error: e.code || 'AI_ERROR' });
@@ -495,6 +555,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/models') return await handleModels(req, res);
     if (req.method === 'GET' && url.pathname === '/api/diagnose') return await handleDiagnose(req, res);
     if (req.method === 'POST' && url.pathname === '/api/chat') return await handleChat(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/pattern-request') return await handlePatternRequest(req, res);
     if (req.method === 'GET' && STATIC[url.pathname]) {
       const [file, type] = STATIC[url.pathname];
       return fs.readFile(path.join(ROOT, file), (err, buf) => {

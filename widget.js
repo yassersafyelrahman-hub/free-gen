@@ -68,6 +68,10 @@
     "fa": {"title": "Quilloo", "ai": "هوش مصنوعی", "hello": "سلام! من Quilloo هستم، دستیار هوش مصنوعی سایت {a}. اندازه دیوار، رنگ‌های مورد علاقه یا بودجه‌تان را بگویید تا مناسب‌ترین آثار را پیشنهاد کنم. هر سؤالی درباره ملیله‌کاری کاغذی (کوئیلینگ)، الگوهای رایگان یا دوره‌ها هم دارید بپرسید.", "ph": "سؤال خود را بنویسید…", "send": "ارسال", "close": "بستن", "open": "از Quilloo بپرسید", "note": "دستیار خودکار ممکن است اشتباه کند؛ جزئیات را در صفحه اثر بررسی کنید. اطلاعات شخصی وارد نکنید.", "view": "مشاهده", "soldout": "فروخته شد", "was": "قبلاً", "chips": ["اندازه مشخصی می‌خواهم", "عاشق هنر مصر باستانم", "بودجه‌ام کم است", "برای هدیه", "الگوهای رایگان کوئیلینگ"], "read": "بخوانید", "pdf": "PDF رایگان", "err.RATE": "پیام‌های زیادی فرستادید. بعداً دوباره امتحان کنید.", "err.DAILY_CAP": "دستیار به سقف روزانه رسید. فردا امتحان کنید یا آثار را خودتان ببینید.", "err.BOT_DISABLED": "دستیار در حال حاضر در دسترس نیست.", "err.CATALOG_UNAVAILABLE": "در حال بارگذاری آثار. کمی بعد امتحان کنید.", "err.AI_QUOTA": "دستیار مشغول است. یک دقیقه بعد امتحان کنید.", "err.AI_TIMEOUT": "پاسخ خیلی طول کشید. دوباره امتحان کنید.", "err.AI_CONFIG": "دستیار در حال حاضر در دسترس نیست. بعداً امتحان کنید.", "err.AI_ERROR": "سرویس هوش مصنوعی فعلاً در دسترس نیست. کمی بعد امتحان کنید.", "err.AI_BLOCKED": "نتوانستم پاسخ بدهم. سؤال را جور دیگری بپرسید.", "err.GENERIC": "مشکلی پیش آمد. دوباره امتحان کنید."}
   };
 
+  // Photo feedback and pattern requests
+  var T2 = {"ar": {"photo": "أضف صورة", "photoAsk": "إيه رأيك في شغلي ده؟ وإيه اللي ممكن أحسّنه؟", "reqTitle": "اطلب الباترون ده", "reqSubject": "الباترون اللي عايزه", "reqEmail": "إيميلك (اختياري، عشان نبلغك لما ينزل)", "reqSend": "ابعت الطلب", "reqDone": "طلبك وصل لياسر صفي. لو اتعمل الباترون هينزل مجانًا على الموقع.", "err.IMAGE_LIMIT": "وصلت لحد الصور النهارده (3 صور). جرّب بكرة.", "err.IMAGE_BAD": "ما قدرتش أقرا الصورة دي. جرّب صورة JPG أو PNG تانية.", "err.BAD_EMAIL": "الإيميل مش مكتوب صح."}, "en": {"photo": "Add a photo", "photoAsk": "What do you think of my work? What could I improve?", "reqTitle": "Request this pattern", "reqSubject": "The pattern you want", "reqEmail": "Your email (optional, to hear when it’s out)", "reqSend": "Send request", "reqDone": "Your request reached Yasser Safy. If the pattern is made, it will be published free on the site.", "err.IMAGE_LIMIT": "You’ve reached today’s photo limit (3 photos). Try again tomorrow.", "err.IMAGE_BAD": "I couldn’t read that photo. Try another JPG or PNG.", "err.BAD_EMAIL": "That email doesn’t look right."}, "fr": {"photo": "Ajouter une photo", "photoAsk": "Que pensez-vous de mon travail ? Que puis-je améliorer ?", "reqTitle": "Demander ce modèle", "reqSubject": "Le modèle souhaité", "reqEmail": "Votre e-mail (facultatif, pour être prévenu)", "reqSend": "Envoyer la demande", "reqDone": "Votre demande est arrivée à Yasser Safy. Si le modèle est réalisé, il sera publié gratuitement sur le site.", "err.IMAGE_LIMIT": "Limite de photos du jour atteinte (3). Réessayez demain.", "err.IMAGE_BAD": "Impossible de lire cette photo. Essayez un autre JPG ou PNG.", "err.BAD_EMAIL": "Cet e-mail ne semble pas valide."}, "de": {"photo": "Foto hinzufügen", "photoAsk": "Was halten Sie von meiner Arbeit? Was kann ich verbessern?", "reqTitle": "Diese Vorlage anfragen", "reqSubject": "Gewünschte Vorlage", "reqEmail": "Ihre E-Mail (optional, für eine Nachricht bei Erscheinen)", "reqSend": "Anfrage senden", "reqDone": "Ihre Anfrage ist bei Yasser Safy angekommen. Wird die Vorlage erstellt, erscheint sie kostenlos auf der Website.", "err.IMAGE_LIMIT": "Das Fotolimit für heute ist erreicht (3). Bitte morgen erneut versuchen.", "err.IMAGE_BAD": "Das Foto konnte nicht gelesen werden. Bitte ein anderes JPG oder PNG versuchen.", "err.BAD_EMAIL": "Diese E-Mail-Adresse sieht nicht richtig aus."}, "es": {"photo": "Añadir una foto", "photoAsk": "¿Qué opinas de mi trabajo? ¿Qué puedo mejorar?", "reqTitle": "Pedir este patrón", "reqSubject": "El patrón que quieres", "reqEmail": "Tu correo (opcional, para avisarte)", "reqSend": "Enviar petición", "reqDone": "Tu petición llegó a Yasser Safy. Si se hace el patrón, se publicará gratis en la web.", "err.IMAGE_LIMIT": "Llegaste al límite de fotos de hoy (3). Inténtalo mañana.", "err.IMAGE_BAD": "No pude leer esa foto. Prueba con otro JPG o PNG.", "err.BAD_EMAIL": "Ese correo no parece correcto."}, "it": {"photo": "Aggiungi una foto", "photoAsk": "Cosa ne pensi del mio lavoro? Cosa posso migliorare?", "reqTitle": "Richiedi questo schema", "reqSubject": "Lo schema che vuoi", "reqEmail": "La tua e-mail (facoltativa, per avvisarti)", "reqSend": "Invia richiesta", "reqDone": "La tua richiesta è arrivata a Yasser Safy. Se lo schema verrà realizzato, sarà pubblicato gratis sul sito.", "err.IMAGE_LIMIT": "Hai raggiunto il limite di foto di oggi (3). Riprova domani.", "err.IMAGE_BAD": "Non riesco a leggere questa foto. Prova un altro JPG o PNG.", "err.BAD_EMAIL": "Questa e-mail non sembra corretta."}, "pt-br": {"photo": "Adicionar foto", "photoAsk": "O que você acha do meu trabalho? O que posso melhorar?", "reqTitle": "Pedir este molde", "reqSubject": "O molde que você quer", "reqEmail": "Seu e-mail (opcional, para avisarmos)", "reqSend": "Enviar pedido", "reqDone": "Seu pedido chegou ao Yasser Safy. Se o molde for feito, será publicado grátis no site.", "err.IMAGE_LIMIT": "Você atingiu o limite de fotos de hoje (3). Tente amanhã.", "err.IMAGE_BAD": "Não consegui ler essa foto. Tente outro JPG ou PNG.", "err.BAD_EMAIL": "Esse e-mail não parece correto."}, "ru": {"photo": "Добавить фото", "photoAsk": "Что скажете о моей работе? Что можно улучшить?", "reqTitle": "Запросить эту схему", "reqSubject": "Какая схема нужна", "reqEmail": "Ваш e-mail (необязательно, чтобы сообщить о выходе)", "reqSend": "Отправить запрос", "reqDone": "Ваш запрос получил Yasser Safy. Если схема будет сделана, её бесплатно опубликуют на сайте.", "err.IMAGE_LIMIT": "Дневной лимит фото исчерпан (3). Попробуйте завтра.", "err.IMAGE_BAD": "Не удалось прочитать фото. Попробуйте другой JPG или PNG.", "err.BAD_EMAIL": "Похоже, e-mail указан неверно."}, "tr": {"photo": "Fotoğraf ekle", "photoAsk": "Çalışmam hakkında ne düşünüyorsun? Neyi geliştirebilirim?", "reqTitle": "Bu deseni iste", "reqSubject": "İstediğiniz desen", "reqEmail": "E-postanız (isteğe bağlı, yayınlanınca haber verelim)", "reqSend": "İsteği gönder", "reqDone": "İsteğiniz Yasser Safy’ye ulaştı. Desen hazırlanırsa sitede ücretsiz yayınlanacak.", "err.IMAGE_LIMIT": "Bugünkü fotoğraf sınırına ulaştınız (3). Yarın tekrar deneyin.", "err.IMAGE_BAD": "Bu fotoğraf okunamadı. Başka bir JPG veya PNG deneyin.", "err.BAD_EMAIL": "Bu e-posta doğru görünmüyor."}, "zh-cn": {"photo": "添加照片", "photoAsk": "你觉得我的作品怎么样？哪里可以改进？", "reqTitle": "申请这个图纸", "reqSubject": "你想要的图纸", "reqEmail": "你的邮箱（选填，发布时通知你）", "reqSend": "发送申请", "reqDone": "你的申请已送达 Yasser Safy。如果制作了这个图纸，会免费发布在网站上。", "err.IMAGE_LIMIT": "今天的照片数量已达上限（3 张），请明天再试。", "err.IMAGE_BAD": "无法读取这张照片，请换一张 JPG 或 PNG。", "err.BAD_EMAIL": "邮箱格式似乎不正确。"}, "ja": {"photo": "写真を追加", "photoAsk": "私の作品はどうですか？改善できる点は？", "reqTitle": "この図案をリクエスト", "reqSubject": "ほしい図案", "reqEmail": "メールアドレス（任意・公開時にお知らせ）", "reqSend": "リクエストを送る", "reqDone": "リクエストは Yasser Safy に届きました。図案が作られた場合、サイトで無料公開されます。", "err.IMAGE_LIMIT": "本日の写真の上限（3枚）に達しました。明日お試しください。", "err.IMAGE_BAD": "写真を読み込めませんでした。別の JPG か PNG をお試しください。", "err.BAD_EMAIL": "メールアドレスが正しくないようです。"}, "ko": {"photo": "사진 추가", "photoAsk": "제 작품 어떤가요? 무엇을 개선하면 좋을까요?", "reqTitle": "이 도안 요청하기", "reqSubject": "원하는 도안", "reqEmail": "이메일 (선택, 공개되면 알려드려요)", "reqSend": "요청 보내기", "reqDone": "요청이 Yasser Safy에게 전달됐어요. 도안이 만들어지면 사이트에 무료로 공개돼요.", "err.IMAGE_LIMIT": "오늘의 사진 한도(3장)에 도달했어요. 내일 다시 시도하세요.", "err.IMAGE_BAD": "사진을 읽을 수 없어요. 다른 JPG나 PNG를 시도하세요.", "err.BAD_EMAIL": "이메일 형식이 올바르지 않아요."}, "nl": {"photo": "Foto toevoegen", "photoAsk": "Wat vind je van mijn werk? Wat kan ik verbeteren?", "reqTitle": "Dit patroon aanvragen", "reqSubject": "Het patroon dat je wilt", "reqEmail": "Je e-mail (optioneel, om je te laten weten wanneer het er is)", "reqSend": "Aanvraag versturen", "reqDone": "Je aanvraag is bij Yasser Safy aangekomen. Als het patroon gemaakt wordt, verschijnt het gratis op de site.", "err.IMAGE_LIMIT": "Je hebt de fotolimiet van vandaag bereikt (3). Probeer het morgen.", "err.IMAGE_BAD": "Die foto kon ik niet lezen. Probeer een andere JPG of PNG.", "err.BAD_EMAIL": "Dat e-mailadres lijkt niet te kloppen."}, "hi": {"photo": "फ़ोटो जोड़ें", "photoAsk": "मेरे काम के बारे में आपकी क्या राय है? मैं क्या सुधार सकता हूँ?", "reqTitle": "यह पैटर्न माँगें", "reqSubject": "आपको कौन-सा पैटर्न चाहिए", "reqEmail": "आपका ईमेल (वैकल्पिक, प्रकाशित होने पर सूचना के लिए)", "reqSend": "अनुरोध भेजें", "reqDone": "आपका अनुरोध Yasser Safy तक पहुँच गया। अगर पैटर्न बना, तो साइट पर मुफ़्त प्रकाशित होगा।", "err.IMAGE_LIMIT": "आज की फ़ोटो सीमा (3) पूरी हो गई। कल फिर कोशिश करें।", "err.IMAGE_BAD": "यह फ़ोटो पढ़ी नहीं जा सकी। कोई दूसरी JPG या PNG आज़माएँ।", "err.BAD_EMAIL": "यह ईमेल सही नहीं लग रहा।"}, "fa": {"photo": "افزودن عکس", "photoAsk": "نظرت درباره کارم چیست؟ چه چیزی را می‌توانم بهتر کنم؟", "reqTitle": "درخواست این الگو", "reqSubject": "الگوی مورد نظر", "reqEmail": "ایمیل شما (اختیاری، برای اطلاع از انتشار)", "reqSend": "ارسال درخواست", "reqDone": "درخواست شما به Yasser Safy رسید. اگر الگو ساخته شود، رایگان در سایت منتشر می‌شود.", "err.IMAGE_LIMIT": "به سقف عکس امروز رسیدید (۳ عکس). فردا دوباره امتحان کنید.", "err.IMAGE_BAD": "این عکس خوانده نشد. یک JPG یا PNG دیگر امتحان کنید.", "err.BAD_EMAIL": "این ایمیل درست به نظر نمی‌رسد."}};
+  for (var lk in T2) { if (T[lk]) for (var sk in T2[lk]) T[lk][sk] = T2[lk][sk]; }
+
   // The chat follows the language the visitor picked on the site (all store languages).
   function pick(code) {
     code = String(code || '').toLowerCase();
@@ -122,6 +126,15 @@
     '.lnk .t{flex:1;font-size:12.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
     '.lnk a{flex:none;font-size:12px;color:#1a1204;background:#d9a441;border-radius:8px;padding:5px 9px;font-weight:700;text-decoration:none}' +
     '.lnk a.o{background:none;color:#f0c46a;border:1px solid #6b5522}' +
+    '.att{flex:none;width:40px;background:#120f0b;color:#f0c46a;border:1px solid #33291c;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+    '.prev{display:none;align-items:center;gap:8px;padding:8px 12px 0;background:#1d1812;border-top:1px solid #33291c}.prev.on{display:flex}' +
+    '.prev img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #4a3a20}.prev button{background:none;border:0;color:#a89a82;font-size:18px;cursor:pointer}' +
+    '.m .ph{display:block;max-width:180px;max-height:180px;border-radius:10px;margin-bottom:6px}' +
+    '.req{align-self:stretch;background:#1d1812;border:1px solid #4a3a20;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}' +
+    '.req b{font-size:13px;color:#f0c46a}.req label{font-size:11.5px;color:#a89a82}' +
+    '.req input{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:8px;font-size:16px;width:100%}' +
+    '.req button{background:#d9a441;color:#1a1204;border:0;border-radius:8px;padding:8px;font-weight:700;font-size:13px;cursor:pointer}.req button:disabled{opacity:.5;cursor:wait}' +
+    '.req .ok{font-size:12.5px;color:#cfe8c0;line-height:1.5}.req .bad{font-size:12px;color:#ffb3a8}' +
     '.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#1d1812;border:1px solid #4a3a20;color:#f3ead9;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}' +
     '.dots{align-self:flex-start;display:flex;gap:4px;padding:10px 12px;background:#241d14;border:1px solid #33291c;border-radius:14px}' +
     '.dots i{width:6px;height:6px;border-radius:50%;background:#a89a82;animation:b 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}' +
@@ -138,7 +151,8 @@
     '<div class="head"><b id="title"></b><span class="badge" id="badge"></span><button class="hbtn x" id="close" type="button">×</button></div>' +
     '<div class="list" id="list" aria-live="polite"></div>' +
     '<div class="note" id="note"></div>' +
-    '<form class="row" id="form"><textarea id="input" rows="1" maxlength="600"></textarea><button class="send" id="send" type="submit"></button></form>' +
+    '<div class="prev" id="prev"><img id="previmg" alt=""><button type="button" id="prevx">×</button></div>' +
+    '<form class="row" id="form"><button class="att" id="att" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="file" id="file" accept="image/*" hidden><textarea id="input" rows="1" maxlength="600"></textarea><button class="send" id="send" type="submit"></button></form>' +
     '</section>';
   document.body.appendChild(host);
 
@@ -182,6 +196,58 @@
     return row;
   }
 
+  function reqEl(m) {
+    var box = el('form', 'req');
+    if (m.reqSent) { box.appendChild(el('div', 'ok', t('reqDone'))); return box; }
+    box.appendChild(el('b', '', t('reqTitle')));
+    var l1 = el('label', '', t('reqSubject')), i1 = el('input'); i1.value = m.reqSubject || m.pattern.subject; i1.maxLength = 200; i1.required = true;
+    var l2 = el('label', '', t('reqEmail')), i2 = el('input'); i2.type = 'email'; i2.maxLength = 200; i2.value = m.reqEmail || ''; i2.autocomplete = 'email';
+    i1.addEventListener('input', function () { m.reqSubject = i1.value; persist(); });
+    i2.addEventListener('input', function () { m.reqEmail = i2.value; persist(); });
+    var b = el('button', '', t('reqSend')); b.type = 'submit';
+    var bad = el('div', 'bad');
+    box.appendChild(l1); box.appendChild(i1); box.appendChild(l2); box.appendChild(i2); box.appendChild(b); box.appendChild(bad);
+    box.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (b.disabled) return;
+      b.disabled = true; bad.textContent = '';
+      try {
+        var r = await fetch(API + '/api/pattern-request', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subject: i1.value, email: i2.value, level: m.pattern.level, lang: lang, page: location.href }) });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw { code: d.error || 'GENERIC' };
+        m.reqSent = true; persist(); render();
+      } catch (er) { bad.textContent = errText((er && er.code) || 'GENERIC'); b.disabled = false; }
+    });
+    return box;
+  }
+
+  // Photo: shrink on the visitor's device before sending (max 1024 px, JPEG).
+  var pending = null;
+  function shrink(file, max, q) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', q));
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(); };
+      im.src = u;
+    });
+  }
+  async function pickPhoto(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    try {
+      var big = await shrink(file, 1024, 0.82), small = await shrink(file, 240, 0.7);
+      pending = { mime: 'image/jpeg', data: big.split(',')[1], thumb: small };
+      $('previmg').src = small; $('prev').classList.add('on');
+      input.focus();
+    } catch (e) { msgs.push({ role: 'assistant', content: '', err: 'IMAGE_BAD' }); render(); }
+  }
+  function clearPhoto() { pending = null; $('prev').classList.remove('on'); $('previmg').removeAttribute('src'); $('file').value = ''; }
+
   function render() {
     root.host.dir = RTL[lang] ? 'rtl' : 'ltr';
     panel.dir = RTL[lang] ? 'rtl' : 'ltr';
@@ -189,6 +255,7 @@
     $('title').textContent = t('title');
     $('badge').textContent = t('ai');
     $('close').setAttribute('aria-label', t('close'));
+    $('att').setAttribute('aria-label', t('photo')); $('att').title = t('photo');
     $('fab').setAttribute('aria-label', t('open'));
     $('note').textContent = t('note');
     input.placeholder = t('ph');
@@ -206,7 +273,9 @@
     }
     msgs.forEach(function (m) {
       if (m.err) { list.appendChild(el('div', 'm e', errText(m.err))); return; }
-      var bub = el('div', 'm ' + (m.role === 'user' ? 'u' : 'b'), m.content);
+      var bub = el('div', 'm ' + (m.role === 'user' ? 'u' : 'b'));
+      if (m.thumb && /^data:image\/jpeg;base64,/.test(m.thumb)) { var ti = el('img', 'ph'); ti.src = m.thumb; ti.alt = ''; bub.appendChild(ti); }
+      bub.appendChild(document.createTextNode(m.content));
       bub.dir = 'auto';
       list.appendChild(bub);
       if (m.products && m.products.length) {
@@ -219,6 +288,7 @@
         m.links.forEach(function (l) { lw.appendChild(linkEl(l)); });
         list.appendChild(lw);
       }
+      if (m.pattern && m.pattern.subject) list.appendChild(reqEl(m));
     });
     if (busy) { var d = el('div', 'dots'); d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i')); list.appendChild(d); }
     list.scrollTop = list.scrollHeight;
@@ -227,15 +297,18 @@
 
   async function send(text) {
     text = (text || '').trim();
+    var photo = pending;
+    if (!text && photo) text = t('photoAsk');
     if (!text || busy) return;
-    msgs.push({ role: 'user', content: text });
+    msgs.push(photo ? { role: 'user', content: text, thumb: photo.thumb } : { role: 'user', content: text });
+    clearPhoto();
     busy = true; sendBtn.disabled = true; input.value = ''; autosize(); render(); persist();
     try {
       var history = msgs.filter(function (m) { return !m.err; }).slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
-      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history, lang: lang }) });
+      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photo ? { messages: history, lang: lang, image: { mime: photo.mime, data: photo.data } } : { messages: history, lang: lang }) });
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) throw { code: data.error || 'GENERIC' };
-      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [] });
+      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null });
     } catch (e) {
       msgs.push({ role: 'assistant', content: '', err: (e && e.code) || 'GENERIC' });
     } finally {
@@ -252,6 +325,9 @@
 
   $('fab').addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
   $('close').addEventListener('click', function () { toggle(false); $('fab').focus(); });
+  $('att').addEventListener('click', function () { if (!busy) $('file').click(); });
+  $('file').addEventListener('change', function () { pickPhoto(this.files && this.files[0]); });
+  $('prevx').addEventListener('click', clearPhoto);
   $('form').addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
   input.addEventListener('input', autosize);
   input.addEventListener('keydown', function (e) {
