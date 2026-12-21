@@ -197,7 +197,7 @@
     input.placeholder = t('ph');
     sendBtn.textContent = t('send');
     list.textContent = '';
-    list.appendChild(el('div', 'm b', t('hello').replace('{a}', artist || '')));
+    list.appendChild(el('div', 'm b', t('hello').replace('{a}', (RTL[lang] ? 'ياسر صفي' : artist) || '')));
     if (!msgs.length) {
       var chips = el('div', 'chips');
       t('chips').forEach(function (c) {
