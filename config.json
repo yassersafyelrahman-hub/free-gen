@@ -25,6 +25,7 @@
   "totalDeadlineMs": 75000,
   "siteRefreshMinutes": 180,
   "sitePages": [
+    "/",
     "/pages/portfolio",
     "/pages/academy-portal",
     "/pages/workshops",
