@@ -616,7 +616,10 @@ const server = http.createServer(async (req, res) => {
       const [file, type] = STATIC[url.pathname];
       return fs.readFile(path.join(ROOT, file), (err, buf) => {
         if (err) { res.writeHead(404); return res.end('Not found'); }
-        res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' });
+        const etag = '"' + require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 16) + '"';
+        const head = { 'Content-Type': type, 'Cache-Control': 'no-cache', 'ETag': etag, 'X-Content-Type-Options': 'nosniff' };
+        if (req.headers['if-none-match'] === etag) { res.writeHead(304, head); return res.end(); }
+        res.writeHead(200, head);
         res.end(buf);
       });
     }
