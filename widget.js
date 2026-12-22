@@ -433,6 +433,8 @@
 
   $('fab').addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
   $('close').addEventListener('click', function () { toggle(false); $('fab').focus(); });
+  window.Quilloo = { open: function () { toggle(true); } };
+  document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-quilloo-open]'); if (b) { e.preventDefault(); toggle(true); } });
   $('att').addEventListener('click', function () { if (!busy) $('file').click(); });
   $('file').addEventListener('change', function () { pickPhoto(this.files && this.files[0]); });
   $('prevx').addEventListener('click', clearPhoto);
