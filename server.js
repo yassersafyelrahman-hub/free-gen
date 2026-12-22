@@ -126,7 +126,7 @@ async function loadCatalog() {
 
 
 /* ================= translated product titles (one map per site language) ================= */
-const LOCALES = ['ar', 'fr', 'de', 'es', 'it', 'pt-br', 'ru', 'tr', 'zh-cn', 'ja', 'ko', 'nl', 'hi', 'fa'];
+const LOCALES = ['ar', 'fr', 'de', 'es', 'it', 'pt-br', 'ru', 'tr', 'zh-cn', 'ja', 'ko', 'nl', 'hi', 'fa', 'id'];
 const LOC_PATH = { 'pt-br': 'pt', 'zh-cn': 'zh' };   // the store's language folders for these two
 const locTitles = {};   // lang -> Map(handle -> title in that language)
 async function loadLocalTitles() {
@@ -292,7 +292,7 @@ const fail = (code, status, detail) => Object.assign(new Error(code), { code, st
 function readKnowledge() {
   try { return fs.readFileSync(path.join(ROOT, 'knowledge.md'), 'utf8').trim().slice(0, 6000); } catch { return ''; }
 }
-const LANG_NAMES = { en: 'English', ar: 'Arabic', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', 'pt-br': 'Brazilian Portuguese', ru: 'Russian', tr: 'Turkish', 'zh-cn': 'Simplified Chinese', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', hi: 'Hindi', fa: 'Persian' };
+const LANG_NAMES = { en: 'English', ar: 'Arabic', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', 'pt-br': 'Brazilian Portuguese', ru: 'Russian', tr: 'Turkish', 'zh-cn': 'Simplified Chinese', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', hi: 'Hindi', fa: 'Persian', id: 'Indonesian' };
 function systemPrompt(lang) {
   const uiLang = LANG_NAMES[String(lang || '').toLowerCase()] || '';
   const info = readKnowledge();
