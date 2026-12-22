@@ -305,7 +305,7 @@ function promoSection() {
   const p = config.promo;
   const eligible = p.handles.filter(h => { const it = catalog.byHandle.get(h); return it && it.available && !it.sold; });
   if (!eligible.length) return '';
-  return `\n\nCURRENT OFFER (set by the artist): the code ${p.code} gives ${p.percent}% off at checkout, valid until ${p.endsText}. It applies ONLY to these catalog items: ${eligible.join(', ')}. It does not apply to any other item, to courses, kits or commissions, and cannot be combined with other discounts. When you recommend one of these items, or the visitor asks about discounts, offers or price, mention the code once in a short friendly sentence (write the code exactly: ${p.code}) and that it is entered at checkout. Never offer any other discount.`;
+  return `\n\nCURRENT OFFER (set by the artist): the code ${p.code} gives ${p.percent}% off at checkout, valid until ${p.endsText}. It applies ONLY to these catalog items: ${eligible.join(', ')}. It does not apply to any other item, to courses, kits or commissions, and cannot be combined with other discounts. It takes ${p.percent}% off the artwork price only: never say it covers, includes or changes shipping. When you recommend one of these items, or the visitor asks about discounts, offers or price, mention the code once in a short friendly sentence (write the code exactly: ${p.code}) and that it is entered at checkout. Never offer any other discount.`;
 }
 function systemPrompt(lang) {
   const uiLang = LANG_NAMES[String(lang || '').toLowerCase()] || '';
