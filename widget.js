@@ -159,7 +159,7 @@
     '.row{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #33291c;background:#1d1812}' +
     'textarea{flex:1;resize:none;max-height:96px;min-height:40px;background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:10px;padding:9px 10px;font-size:16px;line-height:1.4}' +
     '.send{flex:none;background:#d9a441;color:#1a1204;border:0;border-radius:10px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}' +
-    '@media(max-width:520px){.panel{right:8px;left:8px;bottom:84px;width:auto;max-width:none;height:min(78vh,640px)}}' +
+    '@media(max-width:520px){.panel{top:0;right:0;bottom:0;left:0;width:100%;max-width:none;height:100%;height:100dvh;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}.fab.hid{display:none}}' +
     '@media(prefers-reduced-motion:reduce){.list{scroll-behavior:auto}.dots i{animation:none;opacity:.7}}' +
     '</style>' +
     '<button class="fab" id="fab" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' +
@@ -426,8 +426,14 @@
   }
 
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 96) + 'px'; }
+  var MQ = window.matchMedia ? window.matchMedia('(max-width:520px)') : null;
+  var savedOverflow = null;
   function toggle(open) {
     panel.classList.toggle('open', open);
+    $('fab').classList.toggle('hid', open);
+    var full = open && MQ && MQ.matches;
+    if (full && savedOverflow === null) { savedOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; }
+    if (!full && savedOverflow !== null) { document.documentElement.style.overflow = savedOverflow; savedOverflow = null; }
     if (open) { render(); input.focus(); }
   }
 
