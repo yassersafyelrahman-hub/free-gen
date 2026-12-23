@@ -77,6 +77,8 @@
   // WhatsApp hand-off, voice input, current offer
   var T4 = {"ar": {"wa": "كمّل مع ياسر على واتساب", "waMsg": "أهلًا ياسر، أنا جاي من موقعك.", "waAbout": "بخصوص: {t}", "mic": "اتكلم", "micOn": "بسمعك…", "micErr": "ما سمعتكش كويس. جرّب تاني أو اكتب سؤالك.", "promo": "خصم {p}% بكود {c}"}, "en": {"wa": "Continue with Yasser on WhatsApp", "waMsg": "Hi Yasser, I found you on your website.", "waAbout": "About: {t}", "mic": "Speak", "micOn": "Listening…", "micErr": "I couldn't hear you. Try again or type your question.", "promo": "{p}% off with code {c}"}, "fr": {"wa": "Continuer avec Yasser sur WhatsApp", "waMsg": "Bonjour Yasser, je vous écris depuis votre site.", "waAbout": "Au sujet de : {t}", "mic": "Parler", "micOn": "J’écoute…", "micErr": "Je ne vous ai pas entendu. Réessayez ou écrivez votre question.", "promo": "-{p}% avec le code {c}"}, "de": {"wa": "Mit Yasser auf WhatsApp weiterschreiben", "waMsg": "Hallo Yasser, ich komme von Ihrer Website.", "waAbout": "Es geht um: {t}", "mic": "Sprechen", "micOn": "Ich höre zu…", "micErr": "Ich konnte Sie nicht verstehen. Versuchen Sie es noch einmal oder schreiben Sie Ihre Frage.", "promo": "{p}% Rabatt mit Code {c}"}, "es": {"wa": "Seguir con Yasser por WhatsApp", "waMsg": "Hola Yasser, te escribo desde tu web.", "waAbout": "Sobre: {t}", "mic": "Hablar", "micOn": "Te escucho…", "micErr": "No te he oído bien. Inténtalo de nuevo o escribe tu pregunta.", "promo": "{p}% de descuento con el código {c}"}, "it": {"wa": "Continua con Yasser su WhatsApp", "waMsg": "Ciao Yasser, ti scrivo dal tuo sito.", "waAbout": "Riguardo a: {t}", "mic": "Parla", "micOn": "Ti ascolto…", "micErr": "Non ti ho sentito bene. Riprova o scrivi la tua domanda.", "promo": "-{p}% con il codice {c}"}, "pt-br": {"wa": "Continuar com o Yasser no WhatsApp", "waMsg": "Olá Yasser, estou vindo do seu site.", "waAbout": "Sobre: {t}", "mic": "Falar", "micOn": "Ouvindo…", "micErr": "Não consegui ouvir. Tente de novo ou digite sua pergunta.", "promo": "{p}% de desconto com o código {c}"}, "ru": {"wa": "Продолжить с Ясером в WhatsApp", "waMsg": "Здравствуйте, Ясер! Пишу с вашего сайта.", "waAbout": "По поводу: {t}", "mic": "Сказать", "micOn": "Слушаю…", "micErr": "Не расслышал. Попробуйте ещё раз или напишите вопрос.", "promo": "Скидка {p}% по коду {c}"}, "tr": {"wa": "Yasser ile WhatsApp’ta devam et", "waMsg": "Merhaba Yasser, sitenizden yazıyorum.", "waAbout": "Konu: {t}", "mic": "Konuş", "micOn": "Dinliyorum…", "micErr": "Sizi duyamadım. Tekrar deneyin ya da sorunuzu yazın.", "promo": "{c} koduyla %{p} indirim"}, "zh-cn": {"wa": "在 WhatsApp 上联系 Yasser", "waMsg": "你好 Yasser，我是从你的网站过来的。", "waAbout": "关于：{t}", "mic": "说话", "micOn": "正在听…", "micErr": "没有听清，请再试一次或输入你的问题。", "promo": "使用代码 {c} 立减 {p}%"}, "ja": {"wa": "WhatsApp で Yasser と続ける", "waMsg": "こんにちは Yasser さん、サイトから連絡しています。", "waAbout": "件名：{t}", "mic": "話す", "micOn": "聞いています…", "micErr": "うまく聞き取れませんでした。もう一度話すか、質問を入力してください。", "promo": "コード {c} で {p}% オフ"}, "ko": {"wa": "WhatsApp으로 Yasser와 이어서 대화", "waMsg": "안녕하세요 Yasser님, 웹사이트를 보고 연락드려요.", "waAbout": "문의: {t}", "mic": "말하기", "micOn": "듣고 있어요…", "micErr": "잘 듣지 못했어요. 다시 말하거나 질문을 입력하세요.", "promo": "코드 {c}로 {p}% 할인"}, "nl": {"wa": "Verder met Yasser op WhatsApp", "waMsg": "Hallo Yasser, ik kom via je website.", "waAbout": "Over: {t}", "mic": "Spreek", "micOn": "Ik luister…", "micErr": "Ik kon je niet verstaan. Probeer het opnieuw of typ je vraag.", "promo": "{p}% korting met code {c}"}, "hi": {"wa": "WhatsApp पर यासर से बात जारी रखें", "waMsg": "नमस्ते यासर, मैं आपकी वेबसाइट से आया हूँ।", "waAbout": "विषय: {t}", "mic": "बोलें", "micOn": "सुन रहा हूँ…", "micErr": "मैं ठीक से सुन नहीं पाया। फिर से कोशिश करें या अपना सवाल लिखें।", "promo": "कोड {c} से {p}% छूट"}, "fa": {"wa": "ادامه با یاسر در واتس‌اپ", "waMsg": "سلام یاسر، از سایت شما پیام می‌دهم.", "waAbout": "درباره: {t}", "mic": "صحبت کنید", "micOn": "در حال گوش دادن…", "micErr": "صدایتان را نشنیدم. دوباره امتحان کنید یا سؤالتان را بنویسید.", "promo": "{p}٪ تخفیف با کد {c}"}, "id": {"wa": "Lanjutkan dengan Yasser di WhatsApp", "waMsg": "Halo Yasser, saya datang dari situs web Anda.", "waAbout": "Tentang: {t}", "mic": "Bicara", "micOn": "Mendengarkan…", "micErr": "Saya tidak bisa mendengar Anda. Coba lagi atau ketik pertanyaan Anda.", "promo": "Diskon {p}% dengan kode {c}"}};
   for (var lk4 in T4) { if (T[lk4]) { for (var sk4 in T4[lk4]) T[lk4][sk4] = T4[lk4][sk4]; T[lk4]['err.MIC'] = T4[lk4].micErr; } }
+  var T5 = {"ar": {"waShort": "واتساب", "mic": "سجّل رسالة صوتية", "rec": "بسجّل… {s} • دوس تاني علشان تبعت", "recX": "إلغاء التسجيل", "voiceMsg": "رسالة صوتية", "voicePrep": "بسجّل الرد بصوتي…", "play": "تشغيل", "pause": "إيقاف", "err.MICPERM": "محتاج إذن المايك علشان أسجّل. اسمح بيه من إعدادات المتصفح وجرّب تاني.", "err.VOICE_LIMIT": "وصلت لحد الرسائل الصوتية النهارده. اكتب سؤالك أو جرّب بكرة.", "err.VOICE_BAD": "ما قدرتش أشغّل التسجيل ده. جرّب تاني أو اكتب سؤالك."}, "en": {"waShort": "WhatsApp", "mic": "Record a voice message", "rec": "Recording… {s} • tap again to send", "recX": "Cancel recording", "voiceMsg": "Voice message", "voicePrep": "Recording my voice reply…", "play": "Play", "pause": "Pause", "err.MICPERM": "I need microphone access to record. Allow it in your browser settings and try again.", "err.VOICE_LIMIT": "You’ve reached today’s voice message limit. Type your question or try again tomorrow.", "err.VOICE_BAD": "I couldn’t play that recording. Try again or type your question."}, "fr": {"waShort": "WhatsApp", "mic": "Enregistrer un message vocal", "rec": "Enregistrement… {s} • touchez à nouveau pour envoyer", "recX": "Annuler l’enregistrement", "voiceMsg": "Message vocal", "voicePrep": "J’enregistre ma réponse vocale…", "play": "Lire", "pause": "Pause", "err.MICPERM": "J’ai besoin du micro pour enregistrer. Autorisez-le dans les réglages du navigateur et réessayez.", "err.VOICE_LIMIT": "Limite de messages vocaux atteinte pour aujourd’hui. Écrivez votre question ou réessayez demain.", "err.VOICE_BAD": "Je n’ai pas pu lire cet enregistrement. Réessayez ou écrivez votre question."}, "de": {"waShort": "WhatsApp", "mic": "Sprachnachricht aufnehmen", "rec": "Aufnahme… {s} • erneut tippen zum Senden", "recX": "Aufnahme abbrechen", "voiceMsg": "Sprachnachricht", "voicePrep": "Ich nehme meine Sprachantwort auf…", "play": "Abspielen", "pause": "Pause", "err.MICPERM": "Ich brauche Mikrofonzugriff zum Aufnehmen. Erlauben Sie ihn in den Browsereinstellungen und versuchen Sie es erneut.", "err.VOICE_LIMIT": "Das heutige Limit für Sprachnachrichten ist erreicht. Schreiben Sie Ihre Frage oder versuchen Sie es morgen.", "err.VOICE_BAD": "Diese Aufnahme konnte ich nicht abspielen. Versuchen Sie es erneut oder schreiben Sie Ihre Frage."}, "es": {"waShort": "WhatsApp", "mic": "Grabar un mensaje de voz", "rec": "Grabando… {s} • toca de nuevo para enviar", "recX": "Cancelar grabación", "voiceMsg": "Mensaje de voz", "voicePrep": "Grabando mi respuesta de voz…", "play": "Reproducir", "pause": "Pausa", "err.MICPERM": "Necesito acceso al micrófono para grabar. Permítelo en los ajustes del navegador e inténtalo de nuevo.", "err.VOICE_LIMIT": "Llegaste al límite de mensajes de voz de hoy. Escribe tu pregunta o inténtalo mañana.", "err.VOICE_BAD": "No pude reproducir esa grabación. Inténtalo de nuevo o escribe tu pregunta."}, "it": {"waShort": "WhatsApp", "mic": "Registra un messaggio vocale", "rec": "Registrazione… {s} • tocca di nuovo per inviare", "recX": "Annulla registrazione", "voiceMsg": "Messaggio vocale", "voicePrep": "Registro la mia risposta vocale…", "play": "Riproduci", "pause": "Pausa", "err.MICPERM": "Mi serve il microfono per registrare. Consentilo nelle impostazioni del browser e riprova.", "err.VOICE_LIMIT": "Hai raggiunto il limite di messaggi vocali di oggi. Scrivi la tua domanda o riprova domani.", "err.VOICE_BAD": "Non sono riuscito a riprodurre la registrazione. Riprova o scrivi la tua domanda."}, "pt-br": {"waShort": "WhatsApp", "mic": "Gravar mensagem de voz", "rec": "Gravando… {s} • toque de novo para enviar", "recX": "Cancelar gravação", "voiceMsg": "Mensagem de voz", "voicePrep": "Gravando minha resposta em áudio…", "play": "Reproduzir", "pause": "Pausar", "err.MICPERM": "Preciso do microfone para gravar. Permita nas configurações do navegador e tente de novo.", "err.VOICE_LIMIT": "Você atingiu o limite de mensagens de voz de hoje. Escreva sua pergunta ou tente amanhã.", "err.VOICE_BAD": "Não consegui reproduzir essa gravação. Tente de novo ou escreva sua pergunta."}, "ru": {"waShort": "WhatsApp", "mic": "Записать голосовое сообщение", "rec": "Запись… {s} • нажмите ещё раз, чтобы отправить", "recX": "Отменить запись", "voiceMsg": "Голосовое сообщение", "voicePrep": "Записываю голосовой ответ…", "play": "Воспроизвести", "pause": "Пауза", "err.MICPERM": "Для записи нужен доступ к микрофону. Разрешите его в настройках браузера и попробуйте снова.", "err.VOICE_LIMIT": "Достигнут дневной лимит голосовых сообщений. Напишите вопрос или попробуйте завтра.", "err.VOICE_BAD": "Не удалось воспроизвести запись. Попробуйте снова или напишите вопрос."}, "tr": {"waShort": "WhatsApp", "mic": "Sesli mesaj kaydet", "rec": "Kaydediliyor… {s} • göndermek için tekrar dokunun", "recX": "Kaydı iptal et", "voiceMsg": "Sesli mesaj", "voicePrep": "Sesli yanıtımı kaydediyorum…", "play": "Oynat", "pause": "Duraklat", "err.MICPERM": "Kayıt için mikrofon izni gerekiyor. Tarayıcı ayarlarından izin verip tekrar deneyin.", "err.VOICE_LIMIT": "Bugünkü sesli mesaj sınırına ulaştınız. Sorunuzu yazın veya yarın tekrar deneyin.", "err.VOICE_BAD": "Bu kaydı oynatamadım. Tekrar deneyin veya sorunuzu yazın."}, "zh-cn": {"waShort": "WhatsApp", "mic": "录制语音消息", "rec": "录音中… {s} • 再点一次发送", "recX": "取消录音", "voiceMsg": "语音消息", "voicePrep": "正在录制语音回复…", "play": "播放", "pause": "暂停", "err.MICPERM": "录音需要麦克风权限。请在浏览器设置中允许后重试。", "err.VOICE_LIMIT": "今天的语音消息次数已用完。请输入您的问题或明天再试。", "err.VOICE_BAD": "无法播放这段录音。请重试或输入您的问题。"}, "ja": {"waShort": "WhatsApp", "mic": "音声メッセージを録音", "rec": "録音中… {s} • もう一度タップで送信", "recX": "録音をキャンセル", "voiceMsg": "音声メッセージ", "voicePrep": "音声で返信を録音しています…", "play": "再生", "pause": "一時停止", "err.MICPERM": "録音にはマイクの許可が必要です。ブラウザの設定で許可して、もう一度お試しください。", "err.VOICE_LIMIT": "本日の音声メッセージの上限に達しました。質問を入力するか、明日もう一度お試しください。", "err.VOICE_BAD": "この録音を再生できませんでした。もう一度試すか、質問を入力してください。"}, "ko": {"waShort": "WhatsApp", "mic": "음성 메시지 녹음", "rec": "녹음 중… {s} • 다시 누르면 전송", "recX": "녹음 취소", "voiceMsg": "음성 메시지", "voicePrep": "음성 답변을 녹음하고 있어요…", "play": "재생", "pause": "일시정지", "err.MICPERM": "녹음하려면 마이크 권한이 필요해요. 브라우저 설정에서 허용한 뒤 다시 시도해 주세요.", "err.VOICE_LIMIT": "오늘의 음성 메시지 한도에 도달했어요. 질문을 입력하거나 내일 다시 시도해 주세요.", "err.VOICE_BAD": "녹음을 재생할 수 없었어요. 다시 시도하거나 질문을 입력해 주세요."}, "nl": {"waShort": "WhatsApp", "mic": "Spraakbericht opnemen", "rec": "Opnemen… {s} • tik nogmaals om te versturen", "recX": "Opname annuleren", "voiceMsg": "Spraakbericht", "voicePrep": "Ik neem mijn gesproken antwoord op…", "play": "Afspelen", "pause": "Pauzeren", "err.MICPERM": "Ik heb toegang tot de microfoon nodig om op te nemen. Sta het toe in de browserinstellingen en probeer opnieuw.", "err.VOICE_LIMIT": "Je hebt de limiet voor spraakberichten van vandaag bereikt. Typ je vraag of probeer het morgen.", "err.VOICE_BAD": "Ik kon die opname niet afspelen. Probeer opnieuw of typ je vraag."}, "hi": {"waShort": "WhatsApp", "mic": "वॉइस मैसेज रिकॉर्ड करें", "rec": "रिकॉर्ड हो रहा है… {s} • भेजने के लिए फिर टैप करें", "recX": "रिकॉर्डिंग रद्द करें", "voiceMsg": "वॉइस मैसेज", "voicePrep": "मैं अपना जवाब आवाज़ में रिकॉर्ड कर रहा हूँ…", "play": "चलाएँ", "pause": "रोकें", "err.MICPERM": "रिकॉर्ड करने के लिए माइक्रोफ़ोन की अनुमति चाहिए। ब्राउज़र सेटिंग में अनुमति दें और फिर कोशिश करें।", "err.VOICE_LIMIT": "आज की वॉइस मैसेज सीमा पूरी हो गई। अपना सवाल लिखें या कल फिर कोशिश करें।", "err.VOICE_BAD": "यह रिकॉर्डिंग नहीं चल सकी। फिर कोशिश करें या अपना सवाल लिखें।"}, "fa": {"waShort": "واتساپ", "mic": "ضبط پیام صوتی", "rec": "در حال ضبط… {s} • برای ارسال دوباره بزنید", "recX": "لغو ضبط", "voiceMsg": "پیام صوتی", "voicePrep": "دارم پاسخم را صوتی ضبط می‌کنم…", "play": "پخش", "pause": "توقف", "err.MICPERM": "برای ضبط به اجازهٔ میکروفون نیاز دارم. آن را در تنظیمات مرورگر فعال کنید و دوباره امتحان کنید.", "err.VOICE_LIMIT": "به سقف پیام‌های صوتی امروز رسیدید. سؤالتان را بنویسید یا فردا امتحان کنید.", "err.VOICE_BAD": "نتوانستم این ضبط را پخش کنم. دوباره امتحان کنید یا سؤالتان را بنویسید."}, "id": {"waShort": "WhatsApp", "mic": "Rekam pesan suara", "rec": "Merekam… {s} • ketuk lagi untuk mengirim", "recX": "Batalkan rekaman", "voiceMsg": "Pesan suara", "voicePrep": "Saya sedang merekam balasan suara…", "play": "Putar", "pause": "Jeda", "err.MICPERM": "Saya perlu akses mikrofon untuk merekam. Izinkan di pengaturan browser lalu coba lagi.", "err.VOICE_LIMIT": "Batas pesan suara hari ini sudah tercapai. Ketik pertanyaan Anda atau coba lagi besok.", "err.VOICE_BAD": "Rekaman itu tidak bisa diputar. Coba lagi atau ketik pertanyaan Anda."}};
+  for (var lk5 in T5) { if (T[lk5]) { for (var sk5 in T5[lk5]) T[lk5][sk5] = T5[lk5][sk5]; } }
 
   // The chat follows the language the visitor picked on the site (all store languages).
   function pick(code) {
@@ -93,6 +95,9 @@
   var artist = '';
   var msgs = [];
   try { msgs = JSON.parse(get('sessionStorage', SKEY) || '[]'); if (!Array.isArray(msgs)) msgs = []; } catch (e) { msgs = []; }
+  msgs.forEach(function (m) { if (m) delete m.speaking; });
+  var live = {};      // voice-note audio made on this page (blob addresses die on reload)
+  var waNum = '';
   var busy = false;
 
   function t(k) { return (T[lang][k] != null ? T[lang][k] : T.en[k]); }
@@ -127,6 +132,11 @@
     '.card .p{font-size:13px;color:#f0c46a;font-weight:700}.card .p s{color:#a89a82;font-weight:400;font-size:11.5px;margin-inline-start:4px}' +
     '.card .d{font-size:11.5px;color:#a89a82}.card .so{font-size:11.5px;color:#ffb3a8}.card .pm{display:inline-block;margin-top:3px;font-size:11px;font-weight:600;color:#1a1204;background:#f0c46a;border-radius:6px;padding:1px 6px}' +
     '.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 2px;padding:10px 14px;border-radius:12px;background:#1f8f4e;color:#fff!important;font-weight:600;font-size:14px;text-decoration:none}.wa:hover{background:#1a7a43}' +
+    '.hwa{display:inline-flex;align-items:center;gap:5px;background:#1f8f4e;color:#fff!important;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}.hwa:hover{background:#1a7a43}.hwa[hidden]{display:none}' +
+    '.vn{display:flex;align-items:center;gap:9px;min-width:190px;padding:2px 0}.vn .vb{flex:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#d9a441;color:#1a1204}' +
+    '.vn .vbar{flex:1;height:4px;border-radius:2px;background:#3d3224;overflow:hidden}.vn .vbar i{display:block;height:100%;width:0;background:#f0c46a}.vn .vt{flex:none;font-size:11.5px;color:#a89a82;font-variant-numeric:tabular-nums}' +
+    '.m.u .vn .vb{background:#1a1204;color:#f0c46a}.m.u .vn .vbar{background:rgba(26,18,4,.25)}.m.u .vn .vbar i{background:#1a1204}.m.u .vn .vt{color:#3a2a0c}.m.b .vn{margin-bottom:6px}' +
+    '.vlbl{font-style:italic;opacity:.85}.vp{align-self:flex-start;font-size:12px;color:#a89a82;padding:0 4px;animation:qpulse 1.2s infinite}' +
     '.mic{flex:none;width:40px;background:#120f0b;color:#f0c46a;border:1px solid #33291c;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}.mic[hidden]{display:none}.mic.on{background:#d9a441;color:#1a1204;animation:qpulse 1.2s infinite}@keyframes qpulse{50%{opacity:.6}}' +
     '.card .go{margin-top:auto;font-size:12px;color:#1a1204;background:#d9a441;border-radius:8px;text-align:center;padding:5px;font-weight:700}' +
     '.links{display:flex;flex-direction:column;gap:6px;align-self:stretch}' +
@@ -169,7 +179,7 @@
     '</style>' +
     '<button class="fab" id="fab" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' +
     '<section class="panel" id="panel" role="dialog" aria-modal="false">' +
-    '<div class="head"><b id="title"></b><span class="badge" id="badge"></span><button class="hbtn x" id="close" type="button">×</button></div>' +
+    '<div class="head"><b id="title"></b><span class="badge" id="badge"></span><a class="hwa" id="hwa" target="_blank" rel="noopener" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span id="hwat"></span></a><button class="hbtn x" id="close" type="button">×</button></div>' +
     '<div class="list" id="list" aria-live="polite"></div>' +
     '<div class="wall" id="wall"><div class="wh"><button class="hbtn" id="wback" type="button"></button><b id="wtitle"></b></div>' +
     '<div class="wb2"><button class="pk" id="wpick" type="button"></button><input type="file" id="wfile" accept="image/*" hidden>' +
@@ -179,7 +189,7 @@
     '<button class="sv" id="wsave" type="button"></button><div class="pv" id="wpriv"></div></div></div>' +
     '<div class="note" id="note"></div>' +
     '<div class="prev" id="prev"><img id="previmg" alt=""><button type="button" id="prevx">×</button></div>' +
-    '<form class="row" id="form"><button class="att" id="att" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="mic" id="mic" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button><input type="file" id="file" accept="image/*" hidden><textarea id="input" rows="1" maxlength="600"></textarea><button class="send" id="send" type="submit"></button></form>' +
+    '<form class="row" id="form"><button class="att" id="att" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="mic" id="micx" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="mic" id="mic" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button><input type="file" id="file" accept="image/*" hidden><textarea id="input" rows="1" maxlength="600"></textarea><button class="send" id="send" type="submit"></button></form>' +
     '</section>';
   document.body.appendChild(host);
 
@@ -379,12 +389,18 @@
     $('badge').textContent = t('ai');
     $('close').setAttribute('aria-label', t('close'));
     $('att').setAttribute('aria-label', t('photo')); $('att').title = t('photo');
-    $('mic').setAttribute('aria-label', rec && recOn ? t('micOn') : t('mic')); $('mic').title = rec && recOn ? t('micOn') : t('mic');
+    $('mic').setAttribute('aria-label', t('mic')); $('mic').title = t('mic');
+    $('micx').setAttribute('aria-label', t('recX')); $('micx').title = t('recX');
+    if (waNum) {
+      $('hwa').hidden = false; $('hwat').textContent = t('waShort'); $('hwa').setAttribute('aria-label', t('wa'));
+      $('hwa').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(t('waMsg') + (pageArt ? '\n' + t('waAbout').replace('{t}', pageArt.title) : '') + '\n' + location.href.split('#')[0]);
+    }
     $('fab').setAttribute('aria-label', t('open'));
     $('note').textContent = t('note');
-    input.placeholder = t('ph');
+    if (!recState) input.placeholder = t('ph');
     sendBtn.textContent = t('send');
     list.textContent = '';
+    vnByUrl = {};
     list.appendChild(el('div', 'm b', t('hello').replace('{a}', (RTL[lang] ? 'ياسر صفي' : artist) || '')));
     if (!msgs.length) {
       var chips = el('div', 'chips');
@@ -400,9 +416,17 @@
       if (m.err) { list.appendChild(el('div', 'm e', errText(m.err))); return; }
       var bub = el('div', 'm ' + (m.role === 'user' ? 'u' : 'b'));
       if (m.thumb && /^data:image\/jpeg;base64,/.test(m.thumb)) { var ti = el('img', 'ph'); ti.src = m.thumb; ti.alt = ''; bub.appendChild(ti); }
-      bub.appendChild(document.createTextNode(m.content));
+      if (m.voice) {
+        if (m.voice.url && live[m.voice.url]) bub.appendChild(vnEl(m.voice.url, m.voice.dur));
+        else bub.appendChild(el('span', 'vlbl', '\uD83C\uDFA4 ' + t('voiceMsg')));
+      } else {
+        if (m.audio && live[m.audio.url]) bub.appendChild(vnEl(m.audio.url, m.audio.dur));
+        else if (m.synth && window.speechSynthesis) bub.appendChild(synthEl(m));
+        bub.appendChild(document.createTextNode(m.content));
+      }
       bub.dir = 'auto';
       list.appendChild(bub);
+      if (m.speaking) list.appendChild(el('div', 'vp', '\uD83C\uDF99 ' + t('voicePrep')));
       if (m.products && m.products.length) {
         var wrap = el('div', 'cards');
         m.products.forEach(function (p) { wrap.appendChild(cardEl(p)); });
@@ -422,55 +446,181 @@
   }
   function persist() { set('sessionStorage', SKEY, JSON.stringify(msgs.slice(-30))); }
 
-  async function send(text) {
+  async function send(text, voice) {
     text = (text || '').trim();
-    var photo = pending;
+    var photo = voice ? null : pending;
     if (!text && photo) text = t('photoAsk');
+    if (voice) text = '[voice message]';
     if (!text || busy) return;
-    msgs.push(photo ? { role: 'user', content: text, thumb: photo.thumb } : { role: 'user', content: text });
-    clearPhoto();
-    busy = true; sendBtn.disabled = true; input.value = ''; autosize(); render(); persist();
+    var um = voice ? { role: 'user', content: text, voice: { url: voice.url, dur: voice.dur } } : (photo ? { role: 'user', content: text, thumb: photo.thumb } : { role: 'user', content: text });
+    msgs.push(um);
+    if (!voice) clearPhoto();
+    busy = true; sendBtn.disabled = true; if (!voice) input.value = ''; autosize(); render(); persist();
+    var am = null;
     try {
       var history = msgs.filter(function (m) { return !m.err; }).slice(-10).map(function (m) { return { role: m.role, content: m.content }; });
-      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(photo ? { messages: history, lang: lang, path: location.pathname, image: { mime: photo.mime, data: photo.data } } : { messages: history, lang: lang, path: location.pathname }) });
+      var body = { messages: history, lang: lang, path: location.pathname };
+      if (photo) body.image = { mime: photo.mime, data: photo.data };
+      if (voice) body.audio = { mime: voice.mime, data: voice.data };
+      var r = await fetch(API + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       var data = await r.json().catch(function () { return {}; });
       if (!r.ok) throw { code: data.error || 'GENERIC' };
-      msgs.push({ role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null, commission: data.commission || '', whatsapp: /^\d{8,15}$/.test(String(data.whatsapp || '')) ? String(data.whatsapp) : '' });
+      if (voice && data.heard) um.content = String(data.heard).slice(0, 600);
+      am = { role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null, commission: data.commission || '', whatsapp: /^\d{8,15}$/.test(String(data.whatsapp || '')) ? String(data.whatsapp) : '' };
+      if (voice && am.content) am.speaking = true;
+      msgs.push(am);
     } catch (e) {
       msgs.push({ role: 'assistant', content: '', err: (e && e.code) || 'GENERIC' });
     } finally {
       busy = false; sendBtn.disabled = false; render(); persist();
-      if (panel.classList.contains('open')) input.focus();
+      if (panel.classList.contains('open') && !voice) input.focus();
     }
+    if (am && am.speaking) speak(am);
+  }
+
+  // Quilloo answers a voice message with a voice note (Gemini voice on the server; the phone's own voice if that fails).
+  async function speak(m) {
+    try {
+      var r = await fetch(API + '/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: m.content, lang: lang }) });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok || !d.data) throw 0;
+      var bin = atob(d.data), u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      var mime = /^audio\/[a-z0-9.-]+$/.test(d.mime || '') ? d.mime : 'audio/wav';
+      var url = URL.createObjectURL(new Blob([u8], { type: mime }));
+      live[url] = 1;
+      var dur = 0;
+      if (mime === 'audio/wav' && u8.length > 44) { var rate = u8[24] | (u8[25] << 8) | (u8[26] << 16) | (u8[27] << 24); if (rate) dur = (u8.length - 44) / (rate * 2); }
+      m.audio = { url: url, dur: dur };
+    } catch (e) {
+      if (window.speechSynthesis) m.synth = true;
+    }
+    m.speaking = false; render(); persist();
+    if (m.audio && vnByUrl[m.audio.url]) playVN(vnByUrl[m.audio.url], true);
+  }
+
+  // A small voice-note player, like a chat app.
+  var PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+  var PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  var player = null, playingUrl = '', vnByUrl = {};
+  function fmt(x) { x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
+  function vnEl(url, dur) {
+    var w = el('div', 'vn'); w.dir = 'ltr';
+    var b = el('button', 'vb'); b.type = 'button';
+    var bar = el('div', 'vbar'), f = el('i'); bar.appendChild(f);
+    var tm = el('span', 'vt', fmt(dur));
+    w.appendChild(b); w.appendChild(bar); w.appendChild(tm);
+    w._u = url; w._b = b; w._f = f; w._t = tm; w._d = dur || 0;
+    var on = player && playingUrl === url && !player.paused;
+    b.innerHTML = on ? PAUSE : PLAY; b.setAttribute('aria-label', on ? t('pause') : t('play'));
+    if (on && player.duration) { f.style.width = (player.currentTime / player.duration * 100) + '%'; tm.textContent = fmt(player.currentTime); }
+    b.addEventListener('click', function () { playVN(w); });
+    bar.addEventListener('click', function (e) {
+      if (!player || playingUrl !== url || !player.duration) return;
+      var rc = bar.getBoundingClientRect(); player.currentTime = Math.max(0, Math.min(1, (e.clientX - rc.left) / rc.width)) * player.duration;
+    });
+    vnByUrl[url] = w;
+    return w;
+  }
+  function vnState(on) {
+    var w = vnByUrl[playingUrl]; if (!w) return;
+    w._b.innerHTML = on ? PAUSE : PLAY; w._b.setAttribute('aria-label', on ? t('pause') : t('play'));
+  }
+  function playVN(w, auto) {
+    if (player && playingUrl === w._u) { if (player.paused) { var pp = player.play(); if (pp && pp.catch) pp.catch(function () {}); } else player.pause(); return; }
+    if (player) { player.pause(); vnState(false); }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    player = new Audio(w._u); playingUrl = w._u;
+    player.ontimeupdate = function () {
+      var x = vnByUrl[playingUrl]; if (!x) return; var d = player.duration && isFinite(player.duration) ? player.duration : (x._d || 1);
+      x._f.style.width = Math.min(100, player.currentTime / d * 100) + '%'; x._t.textContent = fmt(player.currentTime);
+    };
+    player.onplay = function () { vnState(true); };
+    player.onpause = function () { vnState(false); };
+    player.onended = function () { var x = vnByUrl[playingUrl]; vnState(false); if (x) { x._f.style.width = '0'; x._t.textContent = fmt(x._d || player.duration); } };
+    var p = player.play(); if (p && p.catch) p.catch(function () { vnState(false); });
+  }
+  function synthEl(m) {
+    var w = el('div', 'vn'); var b = el('button', 'vb'); b.type = 'button'; b.innerHTML = PLAY; b.setAttribute('aria-label', t('play'));
+    w.appendChild(b); w.appendChild(el('span', 'vt', '\uD83D\uDD0A'));
+    b.addEventListener('click', function () {
+      var ss = window.speechSynthesis; if (player) player.pause();
+      if (ss.speaking) { ss.cancel(); return; }
+      var u = new SpeechSynthesisUtterance(m.content); u.lang = VLANG[lang] || 'en-US'; ss.speak(u);
+    });
+    return w;
   }
 
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 96) + 'px'; }
-  // Voice input (browsers with speech recognition: Chrome, Edge, Safari). The words go into the box, then are sent.
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Voice messages: tap the mic to record, tap again to send (up to 45 seconds). The recording is sent as audio;
+  // it is turned into a small 16 kHz WAV on the phone so every browser's recording format works.
   var VLANG = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', 'pt-br': 'pt-BR', ru: 'ru-RU', tr: 'tr-TR', 'zh-cn': 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', nl: 'nl-NL', hi: 'hi-IN', fa: 'fa-IR', id: 'id-ID' };
-  var rec = null, recOn = false, heard = '';
-  if (SR) {
+  var recState = null, MAXREC = 45;
+  var canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  function recUI(on) {
+    $('mic').classList.toggle('on', on); $('micx').hidden = !on; $('att').hidden = on; input.disabled = on; sendBtn.disabled = on || busy;
+    if (!on) input.placeholder = t('ph');
+  }
+  async function startRec() {
+    var stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { msgs.push({ role: 'assistant', content: '', err: e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'MICPERM' : 'MIC' }); render(); persist(); return; }
+    var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'], mime = '';
+    for (var i = 0; i < types.length; i++) { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; } }
+    var mr;
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e) { stream.getTracks().forEach(function (tr) { tr.stop(); }); msgs.push({ role: 'assistant', content: '', err: 'MIC' }); render(); persist(); return; }
+    var st = { mr: mr, stream: stream, chunks: [], t0: Date.now(), cancel: false };
+    recState = st;
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) st.chunks.push(e.data); };
+    mr.onstop = function () { finishRec(st); };
+    mr.start(250);
+    recUI(true); input.value = ''; autosize();
+    var tick = function () { var sec = (Date.now() - st.t0) / 1000; input.placeholder = t('rec').replace('{s}', fmt(sec)); if (sec >= MAXREC) stopRec(false); };
+    tick(); st.timer = setInterval(tick, 500);
+  }
+  function stopRec(cancel) {
+    var st = recState; if (!st) return;
+    recState = null; st.cancel = cancel; st.dur = (Date.now() - st.t0) / 1000;
+    clearInterval(st.timer);
+    try { if (st.mr.state !== 'inactive') st.mr.stop(); } catch (e) {}
+    st.stream.getTracks().forEach(function (tr) { tr.stop(); });
+    recUI(false);
+  }
+  async function finishRec(st) {
+    if (st.cancel) return;
+    if (st.dur < 0.8 || !st.chunks.length) { msgs.push({ role: 'assistant', content: '', err: 'MIC' }); render(); persist(); return; }
+    var blob = new Blob(st.chunks, { type: (st.mr.mimeType || st.chunks[0].type || 'audio/webm') });
+    var wav = null;
+    try { wav = await toWav16k(blob); } catch (e) { wav = null; }
+    var out = wav || blob;
+    var data = await new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1] || ''); }; fr.onerror = function () { res(''); }; fr.readAsDataURL(out); });
+    if (!data || data.length > 2400000) { msgs.push({ role: 'assistant', content: '', err: 'VOICE_BAD' }); render(); persist(); return; }
+    var url = URL.createObjectURL(out); live[url] = 1;
+    send('', { mime: wav ? 'audio/wav' : String(out.type || 'audio/webm').split(';')[0], data: data, url: url, dur: st.dur });
+  }
+  async function toWav16k(blob) {
+    var AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!AC || !OAC) throw 0;
+    var buf = await blob.arrayBuffer();
+    var ac = new AC();
+    var ab = await new Promise(function (res, rej) { var p = ac.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
+    try { ac.close(); } catch (e) {}
+    var rate = 16000, len = Math.max(1, Math.ceil(ab.duration * rate));
+    var oac = new OAC(1, len, rate), src = oac.createBufferSource();
+    src.buffer = ab; src.connect(oac.destination); src.start(0);
+    var rb = await new Promise(function (res, rej) { oac.oncomplete = function (e) { res(e.renderedBuffer); }; var p = oac.startRendering(); if (p && p.then) p.then(res, rej); });
+    var d = rb.getChannelData(0), n = d.length, ab2 = new ArrayBuffer(44 + n * 2), v = new DataView(ab2);
+    var w = function (o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var x = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true); }
+    return new Blob([ab2], { type: 'audio/wav' });
+  }
+  if (canRec) {
     $('mic').hidden = false;
-    $('mic').addEventListener('click', function () {
-      if (busy) return;
-      if (recOn) { try { rec.stop(); } catch (e) {} return; }
-      rec = new SR();
-      rec.lang = VLANG[lang] || 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
-      heard = '';
-      rec.onresult = function (ev) {
-        var txt = '';
-        for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
-        heard = txt; input.value = txt; autosize();
-      };
-      rec.onerror = function (ev) {
-        if (ev.error !== 'aborted' && ev.error !== 'no-speech') { msgs.push({ role: 'assistant', content: '', err: 'MIC' }); render(); persist(); }
-      };
-      rec.onend = function () {
-        recOn = false; $('mic').classList.remove('on'); $('mic').title = t('mic');
-        if (heard.trim()) send(heard); else if (!input.value) input.placeholder = t('ph');
-      };
-      try { rec.start(); recOn = true; $('mic').classList.add('on'); $('mic').title = t('micOn'); input.placeholder = t('micOn'); } catch (e) { recOn = false; }
-    });
+    $('mic').addEventListener('click', function () { if (recState) stopRec(false); else if (!busy) startRec(); });
+    $('micx').addEventListener('click', function () { stopRec(true); });
   }
   var MQ = window.matchMedia ? window.matchMedia('(max-width:520px)') : null;
   var lock = null;
@@ -485,6 +635,7 @@
     }
   }
   function toggle(open) {
+    if (!open && recState) stopRec(true);
     panel.classList.toggle('open', open);
     $('fab').classList.toggle('hid', open);
     host.classList.toggle('qfull', !!(open && MQ && MQ.matches));
@@ -521,8 +672,8 @@
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); }
   });
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle(false); $('fab').focus(); } });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (recState) { stopRec(true); return; } toggle(false); $('fab').focus(); } });
 
   render();
-  fetch(API + '/api/config').then(function (r) { return r.json(); }).then(function (c) { artist = c.artistName || ''; render(); }).catch(function () {});
+  fetch(API + '/api/config').then(function (r) { return r.json(); }).then(function (c) { artist = c.artistName || ''; waNum = /^\d{8,15}$/.test(String(c.whatsapp || '')) ? String(c.whatsapp) : ''; render(); }).catch(function () {});
 })();

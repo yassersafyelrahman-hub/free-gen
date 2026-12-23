@@ -321,6 +321,7 @@ RULES
 - Prefer items marked "in stock". Prices are in ${SYM} as written in the catalog; mention the original price when an item is discounted.
 - Courses and commissions are services, not ready artworks: recommend them when relevant (for example when someone wants to learn, or wants a portrait).
 - Shipping, returns, payment, custom orders and delivery times: use ONLY STORE INFO and the policy pages in SITE. Lines in STORE INFO that are just questions or empty placeholders are NOT answered: treat that as missing.
+- Voice messages: when the visitor sends a voice message instead of text, listen to it and answer what they said, in the language they spoke. Put an exact transcript of what they said in "heard" (in their language, no notes). Your reply will also be read aloud as a voice note, so keep it short and spoken: at most about 60 words, no lists, no symbols, no URLs, no emoji. For text messages, leave "heard" empty.
 - Photos: when the visitor sends a photo of their own quilling work (finished or in progress), act like a kind, honest teacher. Say first what is done well, then give 2-4 specific, practical improvements you can actually see (coil tightness and size, even and matching shapes, glue showing, symmetry, spacing and gaps, strip edges, colours, composition, background and framing), and how to fix each. Only comment on what is visible; if the photo is blurry, too dark or not quilling, say so politely and ask for a clearer photo. Never comment on people's faces or identify anyone. Link a free pattern or article when it helps.
 - Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short name in the language of your reply, such as "school bus" or "أتوبيس مدرسة") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Always tell them in the reply that they can send a request with the form shown below it, and that the artist may make it as a free pattern; never promise that or a date. Never say the artist suggests, thinks or said anything unless the SITE or STORE INFO says it. Otherwise leave both empty.
 - Current page: when the request says which page of the site the visitor is looking at, use it. On an artwork or course page, questions like "this piece", "its size" or "how much" mean that item; describe it from the CATALOG and put its handle in "products" when it helps.
@@ -376,7 +377,7 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
     systemInstruction: { parts: [{ text: systemPrompt(lang) + (pageNote ? '\n\nCURRENT PAGE\n' + pageNote : '') }] },
     contents: history.map((m, i) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
-      parts: (image && i === history.length - 1) ? [{ inlineData: { mimeType: image.mime, data: image.data } }, { text: m.content }] : [{ text: m.content }]
+      parts: (image && i === history.length - 1) ? [{ inlineData: { mimeType: image.mime, data: image.data } }, { text: image.kind === 'audio' ? '[The visitor sent the voice message above. Listen to it and answer it.]' : m.content }] : [{ text: m.content }]
     })),
     generationConfig: {
       temperature: 0.4,
@@ -391,9 +392,10 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
           patternSubject: { type: 'STRING' },
           patternLevel: { type: 'STRING' },
           commissionIdea: { type: 'STRING' },
-          whatsapp: { type: 'BOOLEAN' }
+          whatsapp: { type: 'BOOLEAN' },
+          heard: { type: 'STRING' }
         },
-        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel', 'commissionIdea', 'whatsapp']
+        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel', 'commissionIdea', 'whatsapp', 'heard']
       }
     }
   };
@@ -428,6 +430,7 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
       reply: String(o.reply || '').slice(0, 2000), handles: Array.isArray(o.products) ? o.products : [], links: Array.isArray(o.links) ? o.links : [],
       commission: o.commissionIdea && String(o.commissionIdea).trim() ? String(o.commissionIdea).trim().slice(0, 300) : '',
       whatsapp: o.whatsapp === true,
+      heard: typeof o.heard === 'string' ? o.heard.trim().slice(0, 600) : '',
       pattern: o.patternSubject && String(o.patternSubject).trim() ? { subject: String(o.patternSubject).trim().slice(0, 120), level: ['beginner', 'intermediate', 'advanced'].includes(lv) ? lv : 'beginner' } : null
     };
   } catch {
@@ -551,13 +554,18 @@ async function handleChat(req, res) {
   if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
   if (ipLimited(clientIp(req))) return send(req, res, 429, { error: 'RATE' });
   let b;
-  try { b = await readJson(req, 1600000); } catch { return send(req, res, 413, { error: 'IMAGE_BAD' }); }
+  try { b = await readJson(req, 2600000); } catch { return send(req, res, 413, { error: 'IMAGE_BAD' }); }
   let msgs = Array.isArray(b.messages) ? b.messages : [];
   let image = null;
   if (b.image && typeof b.image === 'object') {
     const mime = String(b.image.mime || ''), data = String(b.image.data || '');
     if (!/^image\/(jpeg|png|webp)$/.test(mime) || !/^[A-Za-z0-9+/=]+$/.test(data) || data.length > 1500000) return send(req, res, 400, { error: 'IMAGE_BAD' });
     image = { mime, data };
+  }
+  if (!image && b.audio && typeof b.audio === 'object') {
+    const mime = String(b.audio.mime || '').split(';')[0].toLowerCase(), data = String(b.audio.data || '');
+    if (!/^audio\/(wav|x-wav|webm|ogg|mp4|aac|mpeg|mp3|flac)$/.test(mime) || !/^[A-Za-z0-9+/=]+$/.test(data) || data.length > 2500000) return send(req, res, 400, { error: 'VOICE_BAD' });
+    image = { mime: mime === 'audio/x-wav' ? 'audio/wav' : mime, data, kind: 'audio' };
   }
   msgs = msgs
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
@@ -567,7 +575,8 @@ async function handleChat(req, res) {
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return send(req, res, 400, { error: 'BAD_REQUEST' });
   if (!catalog.items.length) { loadCatalog(); return send(req, res, 503, { error: 'CATALOG_UNAVAILABLE' }); }
-  if (image && dailyLimited('img', clientIp(req), config.imagesPerIpPerDay || 3)) return send(req, res, 429, { error: 'IMAGE_LIMIT' });
+  if (image && image.kind !== 'audio' && dailyLimited('img', clientIp(req), config.imagesPerIpPerDay || 3)) return send(req, res, 429, { error: 'IMAGE_LIMIT' });
+  if (image && image.kind === 'audio' && dailyLimited('voice', clientIp(req), config.voicePerIpPerDay || 20)) return send(req, res, 429, { error: 'VOICE_LIMIT' });
   if (dailyCapped()) return send(req, res, 429, { error: 'DAILY_CAP' });
   try {
     const lang = typeof b.lang === 'string' ? b.lang.slice(0, 8).toLowerCase() : '';
@@ -583,11 +592,84 @@ async function handleChat(req, res) {
       .filter(l => site.byId.has(l.id) && !seenL.has(l.id) && seenL.add(l.id))
       .slice(0, 3).map(l => linkCard(site.byId.get(l.id), l.label, lang)));
     const wa = out.whatsapp && config.whatsappNumber ? String(config.whatsappNumber).replace(/\D/g, '') : '';
-    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null, commission: out.commission || '', whatsapp: wa });
-    logQuestion(msgs[msgs.length - 1].content, lang, b.path, !!image);
+    const voice = !!(image && image.kind === 'audio');
+    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null, commission: out.commission || '', whatsapp: wa, heard: voice ? (out.heard || '') : '' });
+    logQuestion(voice ? (out.heard ? '[voice] ' + out.heard : '') : msgs[msgs.length - 1].content, lang, b.path, !!image && !voice);
   } catch (e) {
     console.error('chat error:', e.code || e.message, e.detail || '');
     send(req, res, e.status || 500, { error: e.code || 'AI_ERROR' });
+  }
+}
+
+// Voice replies: Gemini speech models read the reply aloud; returned as a small WAV (16 kHz mono).
+const TTS_MODELS = (config.ttsModels || ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']);
+let ttsDay = { key: '', n: 0 };
+function pcmToWav(pcm, rate, outRate = 16000) {
+  // pcm: Buffer of 16-bit little-endian mono samples at `rate`; resample down to outRate (linear)
+  const n = Math.floor(pcm.length / 2), ratio = rate / outRate, m = rate > outRate ? Math.floor(n / ratio) : n;
+  const r = rate > outRate ? outRate : rate;
+  const out = Buffer.alloc(44 + m * 2);
+  for (let i = 0; i < m; i++) {
+    let v;
+    if (rate > outRate) { const x = i * ratio, j = Math.floor(x), f = x - j, a = pcm.readInt16LE(j * 2), b2 = j + 1 < n ? pcm.readInt16LE((j + 1) * 2) : a; v = Math.round(a + (b2 - a) * f); }
+    else v = pcm.readInt16LE(i * 2);
+    out.writeInt16LE(Math.max(-32768, Math.min(32767, v)), 44 + i * 2);
+  }
+  out.write('RIFF', 0); out.writeUInt32LE(36 + m * 2, 4); out.write('WAVE', 8); out.write('fmt ', 12);
+  out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(1, 22); out.writeUInt32LE(r, 24); out.writeUInt32LE(r * 2, 28);
+  out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(m * 2, 40);
+  return out;
+}
+function speakable(text) {
+  return String(text || '').replace(/https?:\/\/\S+/g, ' ').replace(/[*_#`>\[\]|~]/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
+}
+async function tts(text) {
+  const t = speakable(text);
+  if (!t) throw fail('TTS_EMPTY', 400);
+  let last = null;
+  for (const model of TTS_MODELS) {
+    try {
+      const r = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: 'Read this aloud in a warm, friendly, natural voice, in the same language and dialect it is written in:\n' + t }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: config.ttsVoice || 'Charon' } } } }
+        }),
+        signal: AbortSignal.timeout(Number(config.ttsTimeoutMs) || 40000)
+      });
+      if (!r.ok) { let msg = ''; try { const eb = await r.json(); msg = (eb.error && eb.error.message) || ''; } catch {} last = fail(r.status === 429 ? 'TTS_QUOTA' : 'TTS_ERROR', 502, `${model} ${r.status}: ${String(msg).slice(0, 200)}`); console.error('tts', last.detail); continue; }
+      const j = await r.json();
+      const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+      const p = parts.find(x => x.inlineData && x.inlineData.data);
+      if (!p) { last = fail('TTS_ERROR', 502, model + ' no audio'); continue; }
+      const mt = String(p.inlineData.mimeType || '');
+      const raw = Buffer.from(p.inlineData.data, 'base64');
+      if (/wav|mpeg|mp3|ogg|webm/.test(mt) && !/L16|pcm/i.test(mt)) return { mime: mt.split(';')[0], data: raw.toString('base64'), model };
+      const rate = Number((/rate=(\d+)/.exec(mt) || [])[1]) || 24000;
+      return { mime: 'audio/wav', data: pcmToWav(raw, rate).toString('base64'), model };
+    } catch (e) { last = e.code ? e : fail(e.name === 'TimeoutError' ? 'TTS_TIMEOUT' : 'TTS_ERROR', 504, model + ' ' + e.message); console.error('tts', last.detail); }
+  }
+  throw last || fail('TTS_ERROR', 502);
+}
+async function handleTts(req, res) {
+  if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
+  if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
+  if (ipLimited(clientIp(req))) return send(req, res, 429, { error: 'RATE' });
+  let b;
+  try { b = await readJson(req, 8000); } catch { return send(req, res, 400, { error: 'BAD_REQUEST' }); }
+  if (dailyLimited('tts', clientIp(req), config.ttsPerIpPerDay || 25)) return send(req, res, 429, { error: 'TTS_LIMIT' });
+  const k = new Date().toISOString().slice(0, 10);
+  if (ttsDay.key !== k) ttsDay = { key: k, n: 0 };
+  if (ttsDay.n >= (config.ttsDailyCap || 300)) return send(req, res, 429, { error: 'TTS_LIMIT' });
+  ttsDay.n++;
+  try {
+    const a = await tts(b.text);
+    send(req, res, 200, { mime: a.mime, data: a.data });
+  } catch (e) {
+    console.error('tts error:', e.code, e.detail || '');
+    send(req, res, e.status || 502, { error: e.code || 'TTS_ERROR' });
   }
 }
 
@@ -599,6 +681,11 @@ async function handleDiagnose(req, res) {
   try {
     const u = new URL(req.url, 'http://x');
     const q = (u.searchParams.get('q') || 'hello').slice(0, 300), lang = (u.searchParams.get('lang') || '').slice(0, 8);
+    if (u.searchParams.get('voice') === '1') {
+      const t0 = Date.now(), a = await tts(q), t1 = Date.now();
+      const out = await askGemini([{ role: 'user', content: '[voice message]' }], lang, { mime: a.mime, data: a.data, kind: 'audio' });
+      return send(req, res, 200, { ok: true, ttsModel: a.model, ttsMime: a.mime, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, chatModel: out.model, heard: out.heard, reply: out.reply, chatMs: Date.now() - t1 });
+    }
     const out = await askGemini([{ role: 'user', content: q }], lang);
     send(req, res, 200, { ok: true, model: out.model, reply: out.reply, products: out.handles, links: out.links });
   } catch (e) {
@@ -628,7 +715,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (req.method === 'OPTIONS') { res.writeHead(204, corsHeaders(req)); return res.end(); }
-    if (req.method === 'GET' && url.pathname === '/api/config') return send(req, res, 200, { artistName: ARTIST });
+    if (req.method === 'GET' && url.pathname === '/api/config') return send(req, res, 200, { artistName: ARTIST, whatsapp: String(config.whatsappNumber || '').replace(/\D/g, '') });
     if (req.method === 'GET' && url.pathname === '/api/product') {
       const it = catalog.byHandle.get(String(url.searchParams.get('handle') || '').slice(0, 120));
       if (!it || !isArtwork(it)) return send(req, res, 404, { error: 'NOT_FOUND' });
@@ -646,6 +733,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/models') return await handleModels(req, res);
     if (req.method === 'GET' && url.pathname === '/api/diagnose') return await handleDiagnose(req, res);
     if (req.method === 'POST' && url.pathname === '/api/chat') return await handleChat(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/tts') return await handleTts(req, res);
     if (req.method === 'POST' && url.pathname === '/api/pattern-request') return await handlePatternRequest(req, res);
     if (req.method === 'POST' && url.pathname === '/api/commission-request') return await handleCommissionRequest(req, res);
     if (req.method === 'GET' && STATIC[url.pathname]) {
