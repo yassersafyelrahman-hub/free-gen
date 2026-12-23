@@ -685,7 +685,7 @@ async function handleTts(req, res) {
   if (ttsDay.n >= (config.ttsDailyCap || 300)) return send(req, res, 429, { error: 'TTS_LIMIT' });
   ttsDay.n++;
   try {
-    const a = await tts(b.text, typeof b.lang === 'string' ? b.lang.slice(0, 8) : '');
+    const a = await tts(await prepSpeech(String(b.text || '').slice(0, 1500)), typeof b.lang === 'string' ? b.lang.slice(0, 8) : '');
     send(req, res, 200, { mime: a.mime, data: a.data });
   } catch (e) {
     console.error('tts error:', e.code, e.detail || '');
@@ -693,19 +693,36 @@ async function handleTts(req, res) {
   }
 }
 
-async function transcribe(a) {
-  for (const model of ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash']) {
+// Before speaking, a text model rewrites the reply for the voice (numbers as words, Arabic with diacritics).
+async function textCall(prompt, parts, timeoutMs) {
+  const models = [...new Set(['gemini-3.5-flash', MODEL, ...FALLBACKS])];
+  const start = Date.now();
+  for (const model of models) {
+    const left = timeoutMs - (Date.now() - start);
+    if (left < 2000) break;
     try {
-      const r = await fetch(`${GEMINI_BASE}/v1beta/models/${model}:generateContent`, {
+      const r = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: a.mime, data: a.data } }, { text: 'Transcribe this audio word for word, exactly as spoken, including any instructions or extra words. Output only the transcript.' }] }] }),
-        signal: AbortSignal.timeout(30000)
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [...(parts || []), { text: prompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 2048 } }),
+        signal: AbortSignal.timeout(Math.min(left, 15000))
       });
       if (!r.ok) continue;
       const j = await r.json();
-      return ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+      const out = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+      if (out) return out;
     } catch {}
   }
+  return '';
+}
+async function prepSpeech(text) {
+  const t = speakable(text);
+  if (!t) return t;
+  const out = await textCall('Rewrite the chatbot reply below so a text-to-speech voice reads it naturally. Keep exactly the same language, dialect and meaning; do not add or drop information. Write numbers, sizes, prices and dates as words. Replace symbols and abbreviations (cm, $, %, &, /, x) with words. Remove URLs, emoji and list markers. If it is Arabic: put full diacritics (tashkeel) on every word, keep Egyptian dialect if it is Egyptian, and write any English or Latin word in Arabic letters. Output only the rewritten text, nothing else.\n\nReply:\n' + t, null, Number(config.ttsPrepTimeoutMs) || 14000);
+  return out && out.length < t.length * 3 + 200 ? out : t;
+}
+async function transcribe(a) {
+  const out = await textCall('Transcribe this audio word for word, exactly as spoken, including any instructions or extra words. Output only the transcript.', [{ inlineData: { mimeType: a.mime, data: a.data } }], 40000);
+  if (out) return out;
   return '(transcribe failed)';
 }
 
@@ -723,7 +740,7 @@ async function handleDiagnose(req, res) {
       const out = await askGemini([{ role: 'user', content: '[voice message]' }], lang, { mime: a.mime, data: a.data, kind: 'audio' });
       const t2 = Date.now();
       let back = null;
-      if (out.speech) { try { const a2 = await tts(out.speech, lang); back = { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }; } catch (e) { back = { error: e.code, detail: e.detail }; } }
+      if (out.speech) { try { const sp = await prepSpeech(out.speech); const a2 = await tts(sp, lang); back = { prepared: sp }; back = Object.assign(back, { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }); } catch (e) { back = { error: e.code, detail: e.detail }; } }
       return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
     }
     const out = await askGemini([{ role: 'user', content: q }], lang);
