@@ -467,7 +467,7 @@
       if (!r.ok) throw { code: data.error || 'GENERIC' };
       if (voice && data.heard) um.content = String(data.heard).slice(0, 600);
       am = { role: 'assistant', content: data.reply || '', products: data.products || [], links: data.links || [], pattern: data.pattern || null, commission: data.commission || '', whatsapp: /^\d{8,15}$/.test(String(data.whatsapp || '')) ? String(data.whatsapp) : '' };
-      if (voice && am.content) am.speaking = true;
+      if (voice && am.content) { am.speaking = true; am.say = String(data.speech || '').slice(0, 1500); }
       msgs.push(am);
     } catch (e) {
       msgs.push({ role: 'assistant', content: '', err: (e && e.code) || 'GENERIC' });
@@ -481,7 +481,7 @@
   // Quilloo answers a voice message with a voice note (Gemini voice on the server; the phone's own voice if that fails).
   async function speak(m) {
     try {
-      var r = await fetch(API + '/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: m.content, lang: lang }) });
+      var r = await fetch(API + '/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: m.say || m.content, lang: lang }) });
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.data) throw 0;
       var bin = atob(d.data), u8 = new Uint8Array(bin.length);
@@ -495,7 +495,7 @@
     } catch (e) {
       if (window.speechSynthesis) m.synth = true;
     }
-    m.speaking = false; render(); persist();
+    m.speaking = false; delete m.say; render(); persist();
     if (m.audio && vnByUrl[m.audio.url]) playVN(vnByUrl[m.audio.url], true);
   }
 

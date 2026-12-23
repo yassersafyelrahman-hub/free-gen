@@ -321,7 +321,7 @@ RULES
 - Prefer items marked "in stock". Prices are in ${SYM} as written in the catalog; mention the original price when an item is discounted.
 - Courses and commissions are services, not ready artworks: recommend them when relevant (for example when someone wants to learn, or wants a portrait).
 - Shipping, returns, payment, custom orders and delivery times: use ONLY STORE INFO and the policy pages in SITE. Lines in STORE INFO that are just questions or empty placeholders are NOT answered: treat that as missing.
-- Voice messages: when the visitor sends a voice message instead of text, listen to it and answer what they said, in the language they spoke. Put an exact transcript of what they said in "heard" (in their language, no notes). Your reply will also be read aloud as a voice note, so keep it short and spoken: at most about 60 words, no lists, no symbols, no URLs, no emoji. For text messages, leave "heard" empty.
+- Voice messages: when the visitor sends a voice message instead of text, listen to it and answer what they said, in the language they spoke. Put an exact transcript of what they said in "heard" (in their language, no notes). Your reply will also be read aloud as a voice note, so keep it short and spoken: at most about 60 words, no lists, no symbols, no URLs, no emoji. Also fill "speech": the same reply written to be read aloud by a voice, in the same language and dialect as "reply". In "speech": write numbers, sizes, prices and dates as words; replace symbols and abbreviations (cm, $, %, &, /) with words; no URLs, no emoji, no lists; keep artwork names but say them naturally. For Arabic, write it in natural Egyptian Arabic when the visitor spoke Egyptian (otherwise clear Arabic), with full diacritics (tashkeel) on every word so it is pronounced correctly, and write any English word in Arabic letters. For text messages, leave "heard" and "speech" empty.
 - Photos: when the visitor sends a photo of their own quilling work (finished or in progress), act like a kind, honest teacher. Say first what is done well, then give 2-4 specific, practical improvements you can actually see (coil tightness and size, even and matching shapes, glue showing, symmetry, spacing and gaps, strip edges, colours, composition, background and framing), and how to fix each. Only comment on what is visible; if the photo is blurry, too dark or not quilling, say so politely and ask for a clearer photo. Never comment on people's faces or identify anyone. Link a free pattern or article when it helps.
 - Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short name in the language of your reply, such as "school bus" or "أتوبيس مدرسة") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Always tell them in the reply that they can send a request with the form shown below it, and that the artist may make it as a free pattern; never promise that or a date. Never say the artist suggests, thinks or said anything unless the SITE or STORE INFO says it. Otherwise leave both empty.
 - Current page: when the request says which page of the site the visitor is looking at, use it. On an artwork or course page, questions like "this piece", "its size" or "how much" mean that item; describe it from the CATALOG and put its handle in "products" when it helps.
@@ -393,9 +393,10 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
           patternLevel: { type: 'STRING' },
           commissionIdea: { type: 'STRING' },
           whatsapp: { type: 'BOOLEAN' },
-          heard: { type: 'STRING' }
+          heard: { type: 'STRING' },
+          speech: { type: 'STRING' }
         },
-        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel', 'commissionIdea', 'whatsapp', 'heard']
+        required: ['reply', 'products', 'links', 'patternSubject', 'patternLevel', 'commissionIdea', 'whatsapp', 'heard', 'speech']
       }
     }
   };
@@ -431,6 +432,7 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
       commission: o.commissionIdea && String(o.commissionIdea).trim() ? String(o.commissionIdea).trim().slice(0, 300) : '',
       whatsapp: o.whatsapp === true,
       heard: typeof o.heard === 'string' ? o.heard.trim().slice(0, 600) : '',
+      speech: typeof o.speech === 'string' ? o.speech.trim().slice(0, 1500) : '',
       pattern: o.patternSubject && String(o.patternSubject).trim() ? { subject: String(o.patternSubject).trim().slice(0, 120), level: ['beginner', 'intermediate', 'advanced'].includes(lv) ? lv : 'beginner' } : null
     };
   } catch {
@@ -593,7 +595,7 @@ async function handleChat(req, res) {
       .slice(0, 3).map(l => linkCard(site.byId.get(l.id), l.label, lang)));
     const wa = out.whatsapp && config.whatsappNumber ? String(config.whatsappNumber).replace(/\D/g, '') : '';
     const voice = !!(image && image.kind === 'audio');
-    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null, commission: out.commission || '', whatsapp: wa, heard: voice ? (out.heard || '') : '' });
+    send(req, res, 200, { reply: out.reply, products, links, pattern: out.pattern || null, commission: out.commission || '', whatsapp: wa, heard: voice ? (out.heard || '') : '', speech: voice ? (out.speech || '') : '' });
     logQuestion(voice ? (out.heard ? '[voice] ' + out.heard : '') : msgs[msgs.length - 1].content, lang, b.path, !!image && !voice);
   } catch (e) {
     console.error('chat error:', e.code || e.message, e.detail || '');
@@ -620,35 +622,53 @@ function pcmToWav(pcm, rate, outRate = 16000) {
   out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(m * 2, 40);
   return out;
 }
+// Language for the voice, from the script of the text itself (the reply can differ from the site language).
+const TTS_LANG = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-US', it: 'it-IT', 'pt-br': 'pt-BR', pt: 'pt-BR', ru: 'ru-RU', tr: 'tr-TR', 'zh-cn': 'cmn-CN', zh: 'cmn-CN', ja: 'ja-JP', ko: 'ko-KR', nl: 'nl-NL', hi: 'hi-IN', fa: 'fa-IR', id: 'id-ID' };
+function ttsLang(text, lang) {
+  lang = String(lang || '').toLowerCase();
+  if (/[\u0600-\u06FF]/.test(text)) return (lang === 'fa' || /[پچژگک]/.test(text)) ? 'fa-IR' : 'ar-EG';
+  if (/[\u3040-\u30FF]/.test(text)) return 'ja-JP';
+  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko-KR';
+  if (/[\u4E00-\u9FFF]/.test(text)) return 'cmn-CN';
+  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+  if (/[\u0400-\u04FF]/.test(text)) return 'ru-RU';
+  const l = TTS_LANG[lang];
+  return l && !/^(ar|fa|ja|ko|cmn|hi|ru)-/.test(l) ? l : 'en-US';
+}
 function speakable(text) {
   return String(text || '').replace(/https?:\/\/\S+/g, ' ').replace(/[*_#`>\[\]|~]/g, ' ')
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
 }
-async function tts(text) {
+async function tts(text, lang = '') {
   const t = speakable(text);
   if (!t) throw fail('TTS_EMPTY', 400);
+  const code = ttsLang(t, lang);
   let last = null;
-  for (const model of TTS_MODELS) {
+  const tries = [];
+  for (const model of TTS_MODELS) { tries.push([model, code]); tries.push([model, '']); }
+  const skip = new Set();
+  for (const [model, lc] of tries) {
+    if (skip.has(model)) continue;
     try {
       const r = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: 'Read this aloud in a warm, friendly, natural voice, in the same language and dialect it is written in:\n' + t }] }],
-          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: config.ttsVoice || 'Charon' } } } }
+          contents: [{ role: 'user', parts: [{ text: t }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: Object.assign({ voiceConfig: { prebuiltVoiceConfig: { voiceName: config.ttsVoice || 'Charon' } } }, lc ? { languageCode: lc } : {}) }
         }),
         signal: AbortSignal.timeout(Number(config.ttsTimeoutMs) || 40000)
       });
-      if (!r.ok) { let msg = ''; try { const eb = await r.json(); msg = (eb.error && eb.error.message) || ''; } catch {} last = fail(r.status === 429 ? 'TTS_QUOTA' : 'TTS_ERROR', 502, `${model} ${r.status}: ${String(msg).slice(0, 200)}`); console.error('tts', last.detail); continue; }
+      if (!r.ok) { let msg = ''; try { const eb = await r.json(); msg = (eb.error && eb.error.message) || ''; } catch {} last = fail(r.status === 429 ? 'TTS_QUOTA' : 'TTS_ERROR', 502, `${model} ${lc || '-'} ${r.status}: ${String(msg).slice(0, 200)}`); console.error('tts', last.detail); if (r.status !== 400 || !lc) skip.add(model); continue; }
       const j = await r.json();
       const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
       const p = parts.find(x => x.inlineData && x.inlineData.data);
       if (!p) { last = fail('TTS_ERROR', 502, model + ' no audio'); continue; }
       const mt = String(p.inlineData.mimeType || '');
       const raw = Buffer.from(p.inlineData.data, 'base64');
-      if (/wav|mpeg|mp3|ogg|webm/.test(mt) && !/L16|pcm/i.test(mt)) return { mime: mt.split(';')[0], data: raw.toString('base64'), model };
+      if (/wav|mpeg|mp3|ogg|webm/.test(mt) && !/L16|pcm/i.test(mt)) return { mime: mt.split(';')[0], data: raw.toString('base64'), model, lang: lc };
       const rate = Number((/rate=(\d+)/.exec(mt) || [])[1]) || 24000;
-      return { mime: 'audio/wav', data: pcmToWav(raw, rate).toString('base64'), model };
+      return { mime: 'audio/wav', data: pcmToWav(raw, rate).toString('base64'), model, lang: lc };
     } catch (e) { last = e.code ? e : fail(e.name === 'TimeoutError' ? 'TTS_TIMEOUT' : 'TTS_ERROR', 504, model + ' ' + e.message); console.error('tts', last.detail); }
   }
   throw last || fail('TTS_ERROR', 502);
@@ -665,12 +685,28 @@ async function handleTts(req, res) {
   if (ttsDay.n >= (config.ttsDailyCap || 300)) return send(req, res, 429, { error: 'TTS_LIMIT' });
   ttsDay.n++;
   try {
-    const a = await tts(b.text);
+    const a = await tts(b.text, typeof b.lang === 'string' ? b.lang.slice(0, 8) : '');
     send(req, res, 200, { mime: a.mime, data: a.data });
   } catch (e) {
     console.error('tts error:', e.code, e.detail || '');
     send(req, res, e.status || 502, { error: e.code || 'TTS_ERROR' });
   }
+}
+
+async function transcribe(a) {
+  for (const model of ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash']) {
+    try {
+      const r = await fetch(`${GEMINI_BASE}/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: a.mime, data: a.data } }, { text: 'Transcribe this audio word for word, exactly as spoken, including any instructions or extra words. Output only the transcript.' }] }] }),
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!r.ok) continue;
+      const j = await r.json();
+      return ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+    } catch {}
+  }
+  return '(transcribe failed)';
 }
 
 // Open /api/diagnose in a browser to see the exact reason a chat call fails (for setup/debugging).
@@ -682,9 +718,13 @@ async function handleDiagnose(req, res) {
     const u = new URL(req.url, 'http://x');
     const q = (u.searchParams.get('q') || 'hello').slice(0, 300), lang = (u.searchParams.get('lang') || '').slice(0, 8);
     if (u.searchParams.get('voice') === '1') {
-      const t0 = Date.now(), a = await tts(q), t1 = Date.now();
+      const t0 = Date.now(), a = await tts(q, lang), t1 = Date.now();
+      const said = await transcribe(a);
       const out = await askGemini([{ role: 'user', content: '[voice message]' }], lang, { mime: a.mime, data: a.data, kind: 'audio' });
-      return send(req, res, 200, { ok: true, ttsModel: a.model, ttsMime: a.mime, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, chatModel: out.model, heard: out.heard, reply: out.reply, chatMs: Date.now() - t1 });
+      const t2 = Date.now();
+      let back = null;
+      if (out.speech) { try { const a2 = await tts(out.speech, lang); back = { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }; } catch (e) { back = { error: e.code, detail: e.detail }; } }
+      return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
     }
     const out = await askGemini([{ role: 'user', content: q }], lang);
     send(req, res, 200, { ok: true, model: out.model, reply: out.reply, products: out.handles, links: out.links });
