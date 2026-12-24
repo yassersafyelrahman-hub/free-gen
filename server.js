@@ -126,7 +126,7 @@ async function loadCatalog() {
 
 
 /* ================= translated product titles (one map per site language) ================= */
-const LOCALES = ['ar', 'fr', 'de', 'es', 'it', 'pt-br', 'ru', 'tr', 'zh-cn', 'ja', 'ko', 'nl', 'hi', 'fa', 'id'];
+const LOCALES = ['ar', 'fr', 'de', 'es', 'it', 'pt-br', 'ru', 'tr', 'zh-cn', 'ja', 'ko', 'nl', 'hi', 'fa', 'id', 'pl'];
 const LOC_PATH = { 'pt-br': 'pt', 'zh-cn': 'zh' };   // the store's language folders for these two
 const locTitles = {};   // lang -> Map(handle -> title in that language)
 async function loadLocalTitles() {
@@ -292,7 +292,7 @@ const fail = (code, status, detail) => Object.assign(new Error(code), { code, st
 function readKnowledge() {
   try { return fs.readFileSync(path.join(ROOT, 'knowledge.md'), 'utf8').trim().slice(0, 6000); } catch { return ''; }
 }
-const LANG_NAMES = { en: 'English', ar: 'Arabic', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', 'pt-br': 'Brazilian Portuguese', ru: 'Russian', tr: 'Turkish', 'zh-cn': 'Simplified Chinese', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', hi: 'Hindi', fa: 'Persian', id: 'Indonesian' };
+const LANG_NAMES = { en: 'English', ar: 'Arabic', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', 'pt-br': 'Brazilian Portuguese', ru: 'Russian', tr: 'Turkish', 'zh-cn': 'Simplified Chinese', ja: 'Japanese', ko: 'Korean', nl: 'Dutch', hi: 'Hindi', fa: 'Persian', id: 'Indonesian', pl: 'Polish' };
 function promoActive() {
   const p = config.promo;
   return !!(p && p.code && Array.isArray(p.handles) && Date.now() < Date.parse(p.endsAt));
@@ -536,7 +536,7 @@ async function handlePatternRequest(req, res) {
 
 // What the visitor is looking at: /products/<handle>, /blogs/news/<handle>, /pages/<handle>
 function pageNoteFor(path) {
-  path = String(path || '').replace(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa)(?=\/)/i, '').split('?')[0].slice(0, 200);
+  path = String(path || '').replace(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa|pl)(?=\/)/i, '').split('?')[0].slice(0, 200);
   let m = /^\/(?:collections\/[^/]+\/)?products\/([a-z0-9-]+)/i.exec(path);
   if (m && catalog.byHandle.has(m[1])) return 'The visitor is on the page of this catalog item: [' + m[1] + '] ' + catalog.byHandle.get(m[1]).title;
   m = /^\/(blogs\/[^/]+\/[a-z0-9-]+|pages\/[a-z0-9-]+)/i.exec(path);
@@ -623,7 +623,7 @@ function pcmToWav(pcm, rate, outRate = 16000) {
   return out;
 }
 // Language for the voice, from the script of the text itself (the reply can differ from the site language).
-const TTS_LANG = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-US', it: 'it-IT', 'pt-br': 'pt-BR', pt: 'pt-BR', ru: 'ru-RU', tr: 'tr-TR', 'zh-cn': 'cmn-CN', zh: 'cmn-CN', ja: 'ja-JP', ko: 'ko-KR', nl: 'nl-NL', hi: 'hi-IN', fa: 'fa-IR', id: 'id-ID' };
+const TTS_LANG = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-US', it: 'it-IT', 'pt-br': 'pt-BR', pt: 'pt-BR', ru: 'ru-RU', tr: 'tr-TR', 'zh-cn': 'cmn-CN', zh: 'cmn-CN', ja: 'ja-JP', ko: 'ko-KR', nl: 'nl-NL', hi: 'hi-IN', fa: 'fa-IR', id: 'id-ID', pl: 'pl-PL' };
 function ttsLang(text, lang) {
   lang = String(lang || '').toLowerCase();
   if (/[\u0600-\u06FF]/.test(text)) return (lang === 'fa' || /[پچژگک]/.test(text)) ? 'fa-IR' : 'ar-EG';
