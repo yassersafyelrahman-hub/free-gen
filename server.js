@@ -536,7 +536,7 @@ async function handlePatternRequest(req, res) {
 
 // What the visitor is looking at: /products/<handle>, /blogs/news/<handle>, /pages/<handle>
 function pageNoteFor(path) {
-  path = String(path || '').replace(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa|pl|vi)(?=\/)/i, '').split('?')[0].slice(0, 200);
+  path = String(path || '').replace(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa|id|pl|vi)(?=\/)/i, '').split('?')[0].slice(0, 200);
   let m = /^\/(?:collections\/[^/]+\/)?products\/([a-z0-9-]+)/i.exec(path);
   if (m && catalog.byHandle.has(m[1])) return 'The visitor is on the page of this catalog item: [' + m[1] + '] ' + catalog.byHandle.get(m[1]).title;
   m = /^\/(blogs\/[^/]+\/[a-z0-9-]+|pages\/[a-z0-9-]+)/i.exec(path);

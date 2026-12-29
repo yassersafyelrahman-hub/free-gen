@@ -225,7 +225,7 @@
   // Keep the visitor in their site language: /ar/..., /fr/... (links from the bot are in English paths).
   // Shopify gives the current language folder (/ar/, /pt/, /zh/...); fall back to reading the address.
   var ROOT = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '';
-  var LOC = (ROOT.replace(/^\/|\/$/g, '') || (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa|pl|vi)(?=\/|$)/i) || [])[1] || '');
+  var LOC = (ROOT.replace(/^\/|\/$/g, '') || (location.pathname.match(/^\/(ar|fr|de|es|ja|it|pt|pt-br|ru|tr|zh|zh-cn|ko|nl|hi|fa|id|pl|vi)(?=\/|$)/i) || [])[1] || '');
   var PROD = (location.pathname.match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
   var pageArt = null;
   if (PROD) fetch(API + '/api/product?handle=' + encodeURIComponent(PROD)).then(function (r) { return r.ok ? r.json() : null; })
