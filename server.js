@@ -845,14 +845,14 @@ const patternCache = new Map();
 let patternDay = { key: '', n: 0 };
 
 function patternPrompt(subject, level, lang) {
-  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: 'at least 30 and up to 70 parts using 4 to 6 shape kinds and some shading', advanced: 'at least 60 and up to 120 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
+  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: 'at least 30 and up to 70 parts using 4 to 6 shape kinds and some shading', advanced: 'about 60 to 90 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
   return `You design paper-quilling patterns for the website of the quilling artist ${ARTIST}. Design an original, buildable ${level} pattern of: "${subject}".
 
 Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape.
 Build the picture the way a real quiller would:
 - "lines": strips glued on edge that draw outlines and long thin features (a trunk's edge, a stem, a frond's rib, a ground line). Each line is a list of points along the strip, 2 to 30 points, inside the board. Use closed true for a closed outline.
 - "parts": rolled coils placed inside and along the outlines. Each part has a key (one capital letter A to Z), a shape (${SHAPES.join(', ')}), its centre x and y, its size w and h in mm (tight coils 2 to 7 mm across with w equal to h, other shapes 5 to 25 mm), its angle in degrees (the shape's long axis; teardrops and crescents point their tip toward the angle), and its colour.
-- Parts with the same key must be identical in shape, size and colour; reuse keys for repeated parts. Use at most 14 keys.
+- Parts with the same key must be identical in shape, size and colour; reuse keys for repeated parts. Use at most 14 keys. Keep numbers short (whole millimetres or one decimal).
 - Make ${n}. Parts should sit next to each other with little overlap and fill the shapes neatly, like a real quilled piece, and the whole subject must be clearly recognisable from the layout.
 - Colours: realistic quilling-paper colours as #RRGGBB in "color", and a short colour name in "colorName".
 Write every text field in ${lang === 'ar' ? 'Egyptian Arabic (simple and friendly)' : (LANG_NAMES[lang] || 'English')}: title, intro (one or two sentences), steps (4 to 8 short steps in building order: outlines first, then main fill, then details, then gluing to the board), tip (one practical tip), and the labels for the printed page. In "shapeNames" give the usual quilling name of each shape in that language. Never mention prices, other websites or brands.`;
@@ -877,7 +877,7 @@ async function designCall(model, subject, level, lang, timeoutMs) {
   const think = thinkingFor(model);
   const body = {
     contents: [{ role: 'user', parts: [{ text: patternPrompt(subject, level, lang) + '\n\n' + LABEL_HINT }] }],
-    generationConfig: { temperature: 0.5, maxOutputTokens: 16384, responseMimeType: 'application/json', responseSchema: PATTERN_SCHEMA }
+    generationConfig: { temperature: 0.5, maxOutputTokens: 32768, responseMimeType: 'application/json', responseSchema: PATTERN_SCHEMA }
   };
   if (think) body.generationConfig.thinkingConfig = /^gemini-2\.5/.test(model) ? think : { thinkingLevel: 'low' };
   let r;
@@ -997,6 +997,8 @@ async function handlePattern(req, res) {
     send(req, res, 200, data);
   } catch (e) {
     console.error('pattern error', e.code, e.detail || '', JSON.stringify(e.trace || []));
+    patternDay.n = Math.max(0, patternDay.n - 1);   // a failed try doesn't use up the visitor's patterns
+    const pk = 'pat:' + clientIp(req), pc = perDay.get(pk); if (pc && pc.n > 0) pc.n--;
     send(req, res, e.code === 'AI_QUOTA' ? 503 : 502, { error: 'PATTERN_FAIL' });
   }
 }
