@@ -8,7 +8,8 @@
   window.__artBotLoaded = true;
 
   var cs = document.currentScript || document.querySelector('script[src*="widget.js"]');
-  var API = cs && cs.src ? new URL(cs.src, location.href).origin : '';
+  // The API lives next to this script (on the server itself, or behind the Supabase relay).
+  var API = cs && cs.src ? new URL(cs.src, location.href).href.split('?')[0].replace(/\/widget\.js$/, '') : '';
   var SKEY = 'artbot.history.v1';
 
   function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
