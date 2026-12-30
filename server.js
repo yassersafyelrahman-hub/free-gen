@@ -922,7 +922,7 @@ function cleanPattern(o) {
   const table = [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key)).map(k => {
     const d = k.shape === 'tight' ? k.w : Math.sqrt(k.w * k.h) * 1.1;
     const area = Math.PI * (d / 2) * (d / 2);
-    const mm = k.shape === 'tight' ? area / 0.25 : area * 0.2 / 0.25;
+    const mm = k.shape === 'tight' ? area / 0.25 : area * 0.3 / 0.25;   // loose coils: about 10 cm of 3 mm strip for a 10 mm coil
     return { key: k.key, shape: k.shape, size: k.shape === 'tight' ? `${k.w.toFixed(0)}` : `${Math.round(k.w)}×${Math.round(k.h)}`, stripCm: round(mm / 10), qty: k.qty, color: k.color, colorName: k.colorName };
   });
   const outline = lines.map(l => {
