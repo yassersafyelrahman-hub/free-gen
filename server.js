@@ -1004,8 +1004,10 @@ function buildFromRegions(o, level) {
   const [lo, target, hi] = FILL_TARGET[level] || FILL_TARGET.beginner;
   const fitWidth = r => {
     const room = Math.max(2, r.deep * 2 * 0.92);
-    if (r.shape === 'tight' || r.shape === 'loose') { r.w = r.h = Math.min(r.w, room); }
-    else if (r.h > room) { const k = room / r.h; r.h = room; r.w = Math.max(r.h * 1.3, r.w * k); }
+    if (r.shape === 'tight' || r.shape === 'loose') { r.w = r.h = Math.min(r.w, room); return; }
+    const d = ((r.angle != null ? r.angle : majorAngle(r.P)) - majorAngle(r.P)) * Math.PI / 180;
+    const across = Math.abs(r.w * Math.sin(d)) + Math.abs(r.h * Math.cos(d));   // the coil's size across the region
+    if (across > room) { const k = room / across; r.w = Math.max(3, r.w * k); r.h = Math.max(2.5, r.h * k); }
   };
   const scale = f => regions.forEach(r => { if (r.shape === 'tight') { r.w = r.h = num(r.w * f, 2, 7, r.w); } else if (r.shape === 'loose') { r.w = r.h = num(r.w * f, 3, 18, r.w); } else { r.w = num(r.w * f, 3, 22, r.w); r.h = num(r.h * f, 2.5, 16, r.h); } fitWidth(r); });
   const est = () => regions.reduce((s, r) => s + Math.max(1, r.vis / (r.w * r.h * 0.95)), 0);
@@ -1015,19 +1017,21 @@ function buildFromRegions(o, level) {
   // 4. pack coils inside each region, along its direction
   const pack = r => {
     const round = r.shape === 'tight' || r.shape === 'loose';
-    const th = (r.angle != null && !round ? r.angle : (round ? 0 : majorAngle(r.P))) * Math.PI / 180;
-    const cs = Math.cos(th), sn = Math.sin(th);
+    const phi = majorAngle(r.P) * Math.PI / 180;                                   // rows run along the region
+    const th = round ? phi : (r.angle != null ? r.angle : majorAngle(r.P)) * Math.PI / 180;   // coils point this way
+    const dd = th - phi, along = Math.abs(r.w * Math.cos(dd)) + Math.abs(r.h * Math.sin(dd)), acr = Math.abs(r.w * Math.sin(dd)) + Math.abs(r.h * Math.cos(dd));
+    const cs = Math.cos(phi), sn = Math.sin(phi), tc = Math.cos(th), ts = Math.sin(th);
     const U = r.P.map(p => ({ u: p.x * cs + p.y * sn, v: -p.x * sn + p.y * cs }));
     const u0 = Math.min(...U.map(p => p.u)), u1 = Math.max(...U.map(p => p.u)), v0 = Math.min(...U.map(p => p.v)), v1 = Math.max(...U.map(p => p.v));
-    const sx = r.w * 0.97, sy = r.h * (round ? 0.87 : 0.97), side = r.h * 0.45, end = r.w * 0.4;
+    const sx = along * 0.97, sy = acr * (round ? 0.87 : 0.97), side = Math.min(acr, along) * 0.45, end = r.w * 0.4;
     const ok = (x, y) => x >= 0 && y >= 0 && x <= W && y <= H && pip(x, y, r.P) && !covered(r, x, y, side * 0.8);
     let bestSet = [];
-    for (const [pu, pv] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5], [0.25, 0.25], [0.75, 0.75]]) {
+    for (const [pu, pv, brick] of [[0, 0, 1], [0.5, 0, 1], [0, 0.5, 1], [0.5, 0.5, 1], [0.25, 0.25, 1], [0, 0, 0], [0.5, 0, 0], [0, 0.5, 0], [0.5, 0.5, 0], [0.25, 0.75, 0]]) {
       const set = [];
-      for (let j = 0, v = v0 + pv * sy; v <= v1; j++, v += sy) for (let u = u0 + pu * sx + (j % 2 ? sx / 2 : 0); u <= u1; u += sx) {
+      for (let j = 0, v = v0 + pv * sy; v <= v1; j++, v += sy) for (let u = u0 + pu * sx + (brick && j % 2 ? sx / 2 : 0); u <= u1; u += sx) {
         const x = u * cs - v * sn, y = u * sn + v * cs;
         if (!ok(x, y) || nearOnPoly(x, y, r.P).d < side) continue;
-        if (!round && (!pip(x + cs * end, y + sn * end, r.P) || !pip(x - cs * end, y - sn * end, r.P))) continue;   // both ends of a long coil stay inside
+        if (!round && (!pip(x + tc * end, y + ts * end, r.P) || !pip(x - tc * end, y - ts * end, r.P))) continue;   // both ends of a long coil stay inside
         set.push({ x, y });
       }
       if (set.length > bestSet.length) bestSet = set;
@@ -1048,7 +1052,17 @@ function buildFromRegions(o, level) {
     if (fill.length >= lo || pass === 2) break;
     scale(Math.max(0.6, Math.sqrt(fill.length / target)));
   }
-  if (fill.length > hi + 20) fill = fill.slice(0, hi + 20);
+  // regions left patchy get smaller coils, so every area looks filled
+  regions.forEach(r => {
+    for (let k = 0; k < 2; k++) {
+      const mine = fill.filter(f => f.r === r), cover = mine.length * r.w * r.h * 0.75 / Math.max(1, r.vis);
+      if (cover >= 0.55 || r.w <= 3.2) break;
+      const f = Math.max(0.7, Math.sqrt(cover / 0.7));
+      if (r.shape === 'tight' || r.shape === 'loose') r.w = r.h = Math.max(2, r.w * f); else { r.w = Math.max(3, r.w * f); r.h = Math.max(2.5, r.h * f); }
+      fill = fill.filter(x => x.r !== r).concat(pack(r));
+    }
+  });
+  if (fill.length > 185) fill = fill.slice(0, 185);
 
   // 5. detail coils on top (eyes, dates...), with the fill cleared under them
   const details = (Array.isArray(o.details) ? o.details : []).slice(0, 16).map(p => {
