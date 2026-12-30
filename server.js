@@ -350,22 +350,44 @@ const FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ? process.env.GEMINI_FALLB
   .map(s => s.trim()).filter(m => m && m !== MODEL);
 const MODEL_TIMEOUT = Number(config.modelTimeoutMs) || 22000;
 const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
+// Remembers which models failed lately, so a visitor doesn't wait through models that are down or busy.
+const modelState = new Map();   // model -> { until, code }
+let lastGood = '';
+function coolFor(code) {
+  if (code === 'AI_NOMODEL' || code === 'AI_CONFIG') return 6 * 3600e3;
+  if (code === 'AI_QUOTA') return 15 * 60e3;
+  return 5 * 60e3;   // timeout, overloaded, other errors
+}
+function modelOrder() {
+  const all = [...new Set([MODEL, ...FALLBACKS])];
+  const now = Date.now();
+  const ready = all.filter(m => !(modelState.get(m) && modelState.get(m).until > now));
+  const cooling = all.filter(m => !ready.includes(m));
+  if (lastGood && ready.includes(lastGood)) { ready.splice(ready.indexOf(lastGood), 1); ready.unshift(lastGood); }
+  return ready.length ? ready.concat(cooling) : all;
+}
 async function askGemini(history, lang = '', image = null, pageNote = '') {
   let firstErr = null;
   const trace = [];
   const start = Date.now();
-  for (const model of [MODEL, ...FALLBACKS]) {
+  for (const model of modelOrder()) {
     const left = TOTAL_DEADLINE - (Date.now() - start);
     if (left < 5000) break;
+    const t0 = Date.now();
     try {
       const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image, pageNote);
       out.model = model;
+      trace.push({ model, ok: true, ms: Date.now() - t0 });
+      out.trace = trace;
+      lastGood = model;
+      modelState.delete(model);
       return out;
     } catch (e) {
       if (!firstErr) firstErr = e;
-      trace.push({ model, code: e.code, detail: String(e.detail || '').slice(0, 200) });
-      // any failure of one model (busy, quota, timeout, a setting it rejects): try the next one
-      console.error(`model ${model} failed: ${e.code} ${e.detail || ''}${model !== FALLBACKS[FALLBACKS.length - 1] ? ' -> trying next' : ''}`);
+      trace.push({ model, code: e.code, ms: Date.now() - t0, detail: String(e.detail || '').slice(0, 200) });
+      if (e.code !== 'AI_BLOCKED' && e.code !== 'AI_BADJSON') modelState.set(model, { until: Date.now() + coolFor(e.code), code: e.code });
+      if (lastGood === model) lastGood = '';
+      console.error(`model ${model} failed: ${e.code} ${e.detail || ''} -> trying next`);
     }
   }
   if (firstErr) firstErr.trace = trace;
@@ -747,7 +769,7 @@ async function handleDiagnose(req, res) {
       return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
     }
     const out = await askGemini([{ role: 'user', content: q }], lang);
-    send(req, res, 200, { ok: true, model: out.model, reply: out.reply, products: out.handles, links: out.links });
+    send(req, res, 200, { ok: true, model: out.model, ms: out.trace.reduce((a, t) => a + t.ms, 0), trace: out.trace, cooling: [...modelState].map(([m, v]) => ({ model: m, code: v.code, minutesLeft: Math.round((v.until - Date.now()) / 60e3) })), reply: out.reply, products: out.handles, links: out.links, pattern: out.pattern || null });
   } catch (e) {
     send(req, res, 200, { ok: false, model: MODEL, error: e.code || 'ERROR', detail: e.detail || e.message, trace: e.trace || [] });
   }
