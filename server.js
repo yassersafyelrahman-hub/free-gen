@@ -804,6 +804,12 @@ async function handleDiagnose(req, res) {
       if (out.speech) { try { const sp = await prepSpeech(out.speech); const a2 = await tts(sp, lang); back = { prepared: sp, prep: lastText }; back = Object.assign(back, { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }); } catch (e) { back = { error: e.code, detail: e.detail }; } }
       return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
     }
+    const pat = (u.searchParams.get('pattern') || '').slice(0, 100);
+    if (pat) {
+      const t0 = Date.now();
+      try { const o = await designPattern(pat, ['beginner', 'intermediate', 'advanced'].includes(u.searchParams.get('level')) ? u.searchParams.get('level') : 'beginner', lang || 'en'); return send(req, res, 200, { ok: true, ms: Date.now() - t0, model: o.model, trace: o.trace, title: o.title, board: [o.widthMm, o.heightMm], parts: o.parts.length, lines: o.lines.length, table: o.table, steps: o.steps, labels: o.labels }); }
+      catch (e) { return send(req, res, 200, { ok: false, ms: Date.now() - t0, error: e.code, detail: e.detail, trace: e.trace }); }
+    }
     const only = (u.searchParams.get('model') || '').slice(0, 60);
     if (only) {
       const t0 = Date.now();
@@ -830,6 +836,169 @@ async function handleModels(req, res) {
     };
   }
   send(req, res, 200, { configured: MODEL, available: modelsCache.data });
+}
+
+
+/* ================= pattern designer: the AI lays out a printable pattern, the widget draws it and makes the PDF ================= */
+const SHAPES = ['tight', 'loose', 'teardrop', 'marquise', 'square', 'rectangle', 'triangle', 'halfcircle', 'crescent', 'heart'];
+const patternCache = new Map();
+let patternDay = { key: '', n: 0 };
+
+function patternPrompt(subject, level, lang) {
+  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: '30 to 70 parts using 4 to 6 shape kinds and some shading', advanced: '60 to 120 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
+  return `You design paper-quilling patterns for the website of the quilling artist ${ARTIST}. Design an original, buildable ${level} pattern of: "${subject}".
+
+Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape.
+Build the picture the way a real quiller would:
+- "lines": strips glued on edge that draw outlines and long thin features (a trunk's edge, a stem, a frond's rib, a ground line). Each line is a list of points along the strip, 2 to 30 points, inside the board. Use closed true for a closed outline.
+- "parts": rolled coils placed inside and along the outlines. Each part has a key (one capital letter A to Z), a shape (${SHAPES.join(', ')}), its centre x and y, its size w and h in mm (tight coils 2 to 7 mm across with w equal to h, other shapes 5 to 25 mm), its angle in degrees (the shape's long axis; teardrops and crescents point their tip toward the angle), and its colour.
+- Parts with the same key must be identical in shape, size and colour; reuse keys for repeated parts. Use at most 14 keys.
+- Make ${n}. Parts should sit next to each other with little overlap and fill the shapes neatly, like a real quilled piece, and the whole subject must be clearly recognisable from the layout.
+- Colours: realistic quilling-paper colours as #RRGGBB in "color", and a short colour name in "colorName".
+Write every text field in ${lang === 'ar' ? 'Egyptian Arabic (simple and friendly)' : (LANG_NAMES[lang] || 'English')}: title, intro (one or two sentences), steps (4 to 8 short steps in building order: outlines first, then main fill, then details, then gluing to the board), tip (one practical tip), and the labels for the printed page. In "shapeNames" give the usual quilling name of each shape in that language. Never mention prices, other websites or brands.`;
+}
+
+const STR = { type: 'STRING' }, NUM = { type: 'NUMBER' };
+const PATTERN_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: STR, intro: STR, widthMm: NUM, heightMm: NUM,
+    lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { points: { type: 'ARRAY', items: { type: 'OBJECT', properties: { x: NUM, y: NUM }, required: ['x', 'y'] } }, color: STR, colorName: STR, closed: { type: 'BOOLEAN' } }, required: ['points', 'color', 'colorName', 'closed'] } },
+    parts: { type: 'ARRAY', items: { type: 'OBJECT', properties: { key: STR, shape: { type: 'STRING', enum: SHAPES }, x: NUM, y: NUM, w: NUM, h: NUM, angle: NUM, color: STR, colorName: STR }, required: ['key', 'shape', 'x', 'y', 'w', 'h', 'angle', 'color', 'colorName'] } },
+    steps: { type: 'ARRAY', items: STR }, tip: STR,
+    labels: { type: 'OBJECT', properties: { template: STR, scale: STR, parts: STR, key: STR, shape: STR, strip: STR, qty: STR, colour: STR, how: STR, tipTitle: STR, level: STR, outline: STR, footer: STR }, required: ['template', 'scale', 'parts', 'key', 'shape', 'strip', 'qty', 'colour', 'how', 'tipTitle', 'level', 'outline', 'footer'] },
+    shapeNames: { type: 'OBJECT', properties: Object.fromEntries(SHAPES.map(s => [s, STR])), required: SHAPES }
+  },
+  required: ['title', 'intro', 'widthMm', 'heightMm', 'lines', 'parts', 'steps', 'tip', 'labels', 'shapeNames']
+};
+const LABEL_HINT = 'labels meaning: template = "Template at actual size (print at 100%)", scale = "1 cm: check this bar after printing", parts = "Parts", key = "Key", shape = "Shape", strip = "Strip (width × length)", qty = "Qty", colour = "Colour", how = "How to make it", tipTitle = "Tip", level = the level name (beginner, intermediate or advanced) in the language, outline = "Outline strip on edge", footer = "Pattern drawn by Quilloo, the AI assistant of yassersafy.com. Check the sizes before you start."';
+
+async function designCall(model, subject, level, lang, timeoutMs) {
+  const think = thinkingFor(model);
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: patternPrompt(subject, level, lang) + '\n\n' + LABEL_HINT }] }],
+    generationConfig: { temperature: 0.5, maxOutputTokens: 16384, responseMimeType: 'application/json', responseSchema: PATTERN_SCHEMA }
+  };
+  if (think) body.generationConfig.thinkingConfig = /^gemini-2\.5/.test(model) ? think : { thinkingLevel: 'low' };
+  let r;
+  try {
+    r = await postGen(model, body, timeoutMs);
+    if (think && r.status === 400) { delete body.generationConfig.thinkingConfig; r = await postGen(model, body, timeoutMs); }
+  } catch (e) { throw fail(e.name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_ERROR', 504); }
+  if (!r.ok) {
+    let msg = ''; try { const eb = await r.json(); msg = (eb.error && eb.error.message) || ''; } catch {}
+    throw fail(r.status === 429 ? 'AI_QUOTA' : r.status === 404 ? 'AI_NOMODEL' : 'AI_ERROR', 502, `${r.status}: ${String(msg).slice(0, 200)}`);
+  }
+  const j = await r.json();
+  const cand = j.candidates && j.candidates[0];
+  const text = cand && cand.content && cand.content.parts && cand.content.parts.map(p => p.text || '').join('');
+  if (!text) throw fail('AI_BLOCKED', 502, (cand && cand.finishReason) || 'empty');
+  let o; try { o = JSON.parse(text); } catch { throw fail('AI_BLOCKED', 502, 'bad json ' + ((cand && cand.finishReason) || '')); }
+  return cleanPattern(o);
+}
+
+// Keeps the design inside the board and computes each strip's length from its coil size (3 mm strips).
+function cleanPattern(o) {
+  const num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const hex = v => /^#[0-9a-f]{6}$/i.test(String(v)) ? String(v) : '#999999';
+  const W = num(o.widthMm, 60, 170, 120), H = num(o.heightMm, 60, 170, 120);
+  const lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 16).map(l => ({
+    points: (Array.isArray(l.points) ? l.points : []).slice(0, 40).map(p => ({ x: num(p.x, 0, W, 0), y: num(p.y, 0, H, 0) })),
+    color: hex(l.color), colorName: txt(l.colorName, 30), closed: !!l.closed
+  })).filter(l => l.points.length >= 2);
+  const byKey = new Map();
+  const parts = (Array.isArray(o.parts) ? o.parts : []).slice(0, 140).map(p => {
+    let key = txt(p.key, 2).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1) || 'Z';
+    const shape = SHAPES.includes(p.shape) ? p.shape : 'loose';
+    let w = num(p.w, 2, 30, 8), h = num(p.h, 2, 30, 8);
+    if (shape === 'tight') { w = h = num(p.w, 2, 8, 4); }
+    if (!byKey.has(key)) byKey.set(key, { key, shape, w, h, color: hex(p.color), colorName: txt(p.colorName, 30), qty: 0 });
+    const k = byKey.get(key); k.qty++;
+    // the same key keeps the first part's size, shape and colour, so the table and the drawing agree
+    return { key, shape: k.shape, x: num(p.x, 0, W, W / 2), y: num(p.y, 0, H, H / 2), w: k.w, h: k.h, angle: num(p.angle, -360, 360, 0), color: k.color };
+  });
+  const round = cm => Math.max(1, Math.round(cm * 2) / 2);
+  const table = [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key)).map(k => {
+    const d = k.shape === 'tight' ? k.w : Math.sqrt(k.w * k.h) * 1.1;
+    const area = Math.PI * (d / 2) * (d / 2);
+    const mm = k.shape === 'tight' ? area / 0.25 : area * 0.2 / 0.25;
+    return { key: k.key, shape: k.shape, size: k.shape === 'tight' ? `${k.w.toFixed(0)}` : `${Math.round(k.w)}×${Math.round(k.h)}`, stripCm: round(mm / 10), qty: k.qty, color: k.color, colorName: k.colorName };
+  });
+  const outline = lines.map(l => {
+    let len = 0; for (let i = 1; i < l.points.length; i++) len += Math.hypot(l.points[i].x - l.points[i - 1].x, l.points[i].y - l.points[i - 1].y);
+    if (l.closed) len += Math.hypot(l.points[0].x - l.points.at(-1).x, l.points[0].y - l.points.at(-1).y);
+    return round((len + 5) / 10);
+  });
+  const lb = o.labels || {}, labels = {};
+  for (const k of ['template', 'scale', 'parts', 'key', 'shape', 'strip', 'qty', 'colour', 'how', 'tipTitle', 'level', 'outline', 'footer']) labels[k] = txt(lb[k], 160);
+  const shapeNames = {}; for (const s of SHAPES) shapeNames[s] = txt((o.shapeNames || {})[s], 30) || s;
+  return {
+    title: txt(o.title, 80), intro: txt(o.intro, 300), widthMm: W, heightMm: H, lines, parts, table, outlineCm: outline,
+    steps: (Array.isArray(o.steps) ? o.steps : []).slice(0, 10).map(s => txt(s, 260)).filter(Boolean), tip: txt(o.tip, 260), labels, shapeNames
+  };
+}
+
+const DESIGN_MODELS = () => (config.patternModels || ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest']);
+function designPattern(subject, level, lang) {
+  const now = Date.now();
+  const order = DESIGN_MODELS().filter(m => !(modelState.get(m) && modelState.get(m).until > now));
+  const list = order.length ? order : DESIGN_MODELS();
+  const trace = [], start = Date.now(), DEADLINE = Number(config.patternDeadlineMs) || 95000, HEDGE = Number(config.patternHedgeMs) || 30000;
+  return new Promise((resolve, reject) => {
+    let next = 0, running = 0, done = false, firstErr = null, timer = null;
+    const finish = (err, out) => { if (done) return; done = true; clearTimeout(timer); if (err) { err.trace = trace; reject(err); } else { out.trace = trace; resolve(out); } };
+    const launch = () => {
+      if (done) return;
+      clearTimeout(timer);
+      const left = DEADLINE - (Date.now() - start);
+      if (next >= list.length || left < 8000) { if (!running) finish(firstErr || fail('AI_TIMEOUT', 504)); return; }
+      const model = list[next++]; running++;
+      const t0 = Date.now();
+      designCall(model, subject, level, lang, left).then(out => {
+        running--;
+        if (out.parts.length < 6) { trace.push({ model, code: 'THIN', ms: Date.now() - t0 }); if (!done) launch(); return; }
+        trace.push({ model, ok: true, ms: Date.now() - t0 }); out.model = model; finish(null, out);
+      }, e => {
+        running--; firstErr = firstErr || e;
+        trace.push({ model, code: e.code, ms: Date.now() - t0, detail: String(e.detail || '').slice(0, 160) });
+        if (['AI_QUOTA', 'AI_NOMODEL'].includes(e.code) || /^503/.test(String(e.detail || ''))) modelState.set(model, { until: Date.now() + coolFor(e.code, e.detail), code: e.code });
+        if (!done) launch();
+      });
+      if (running < 2) timer = setTimeout(launch, HEDGE);
+    };
+    launch();
+  });
+}
+
+async function handlePattern(req, res) {
+  if (!originAllowed(req)) return send(req, res, 403, { error: 'FORBIDDEN_ORIGIN' });
+  if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
+  let b;
+  try { b = await readJson(req, 3000); } catch { return send(req, res, 400, { error: 'BAD_REQUEST' }); }
+  const subject = String(b.subject || '').replace(/[\u0000-\u001f<>"]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const level = ['beginner', 'intermediate', 'advanced'].includes(b.level) ? b.level : 'beginner';
+  const lang = LANG_NAMES[b.lang] ? b.lang : 'en';
+  if (subject.length < 2) return send(req, res, 400, { error: 'BAD_REQUEST' });
+  const key = [subject.toLowerCase(), level, lang].join('|');
+  const hit = patternCache.get(key);
+  if (hit && Date.now() - hit.t < 7 * 864e5) return send(req, res, 200, hit.data);
+  const today = new Date().toISOString().slice(0, 10);
+  if (patternDay.key !== today) patternDay = { key: today, n: 0 };
+  if (patternDay.n >= (config.patternsPerDay || 60)) return send(req, res, 429, { error: 'PATTERN_LIMIT' });
+  if (dailyLimited('pat', clientIp(req), config.patternsPerIpPerDay || 3)) return send(req, res, 429, { error: 'PATTERN_LIMIT' });
+  patternDay.n++;
+  try {
+    const out = await designPattern(subject, level, lang);
+    const data = Object.assign({ subject, level, lang }, out); delete data.trace;
+    patternCache.set(key, { t: Date.now(), data });
+    if (patternCache.size > 300) patternCache.delete(patternCache.keys().next().value);
+    console.log('pattern made', subject, level, lang, out.model, out.parts.length, 'parts', JSON.stringify(out.trace));
+    send(req, res, 200, data);
+  } catch (e) {
+    console.error('pattern error', e.code, e.detail || '', JSON.stringify(e.trace || []));
+    send(req, res, e.code === 'AI_QUOTA' ? 503 : 502, { error: 'PATTERN_FAIL' });
+  }
 }
 
 /* ================= server ================= */
@@ -859,6 +1028,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/chat') return await handleChat(req, res);
     if (req.method === 'POST' && url.pathname === '/api/tts') return await handleTts(req, res);
     if (req.method === 'POST' && url.pathname === '/api/pattern-request') return await handlePatternRequest(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/pattern') return await handlePattern(req, res);
     if (req.method === 'POST' && url.pathname === '/api/commission-request') return await handleCommissionRequest(req, res);
     if (req.method === 'GET' && STATIC[url.pathname]) {
       const [file, type] = STATIC[url.pathname];
