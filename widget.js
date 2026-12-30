@@ -207,7 +207,8 @@
     }
     row([d.labels.key, d.labels.shape, d.labels.strip, d.labels.qty, d.labels.colour], true);
     d.table.forEach(function (r) { row([r.key, (d.shapeNames[r.shape] || r.shape) + ', ' + r.size + ' mm', '3 mm × ' + r.stripCm + ' cm', r.qty, r.colorName], false, r.color); });
-    d.lines.forEach(function (l, i) { row(['—', d.labels.outline, '3 mm × ' + (d.outlineCm[i] || '') + ' cm', 1, l.colorName], false, l.color); });
+    if (d.outlineRows) d.outlineRows.forEach(function (r) { row(['—', d.labels.outline, '3 mm × ' + r.cm + ' cm', r.qty, r.colorName], false, r.color); });
+    else d.lines.forEach(function (l, i) { row(['—', d.labels.outline, '3 mm × ' + (d.outlineCm[i] || '') + ' cm', 1, l.colorName], false, l.color); });
     y += 8 * PX;
     put(d.labels.how, 30, 700, '#141414', 10);
     d.steps.forEach(function (s, i) { put((i + 1) + '. ' + s, 23, 400, '#222', 8); });
@@ -638,7 +639,6 @@
         list.appendChild(lw);
       }
       if (m.pattern && m.pattern.subject && m.role === 'assistant') { try { list.appendChild(genEl(m, 'g' + mi + ':' + m.pattern.subject)); } catch (ge) { console.warn('quilloo pattern', ge); } }
-      if (m.pattern && m.pattern.subject) list.appendChild(reqEl(m));
       if (m.commission) list.appendChild(comEl(m));
       if (m.whatsapp) list.appendChild(waEl(m));
     });

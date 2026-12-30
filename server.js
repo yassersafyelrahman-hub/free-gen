@@ -323,7 +323,7 @@ RULES
 - Shipping, returns, payment, custom orders and delivery times: use ONLY STORE INFO and the policy pages in SITE. Lines in STORE INFO that are just questions or empty placeholders are NOT answered: treat that as missing.
 - Voice messages: when the visitor sends a voice message instead of text, listen to it and answer what they said, in the language they spoke. Put an exact transcript of what they said in "heard" (in their language, no notes). Your reply will also be read aloud as a voice note, so keep it short and spoken: at most about 60 words, no lists, no symbols, no URLs, no emoji. Also fill "speech": the same reply written to be read aloud by a voice, in the same language and dialect as "reply". In "speech": write numbers, sizes, prices and dates as words; replace symbols and abbreviations (cm, $, %, &, /) with words; no URLs, no emoji, no lists; keep artwork names but say them naturally. For Arabic, write it in natural Egyptian Arabic when the visitor spoke Egyptian (otherwise clear Arabic), with full diacritics (tashkeel) on every word so it is pronounced correctly, and write any English word in Arabic letters. For text messages, leave "heard" and "speech" empty.
 - Photos: when the visitor sends a photo of their own quilling work (finished or in progress), act like a kind, honest teacher. Say first what is done well, then give 2-4 specific, practical improvements you can actually see (coil tightness and size, even and matching shapes, glue showing, symmetry, spacing and gaps, strip edges, colours, composition, background and framing), and how to fix each. Only comment on what is visible; if the photo is blurry, too dark or not quilling, say so politely and ask for a clearer photo. Never comment on people's faces or identify anyone. Link a free pattern or article when it helps.
-- Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short name in the language of your reply, such as "school bus" or "أتوبيس مدرسة") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Always tell them in the reply, in one short sentence, that the button below draws a printable PDF pattern of it for them right away, and that they can also send the request to the artist with the form under it. Never promise that the artist will make it or a date. Don't write the pattern's parts or steps in the reply, because the PDF holds them. Never say the artist suggests, thinks or said anything unless the SITE or STORE INFO says it. Otherwise leave both empty.
+- Pattern requests: when a visitor wants a pattern of a subject that has no ready free pattern on the site, put that subject in "patternSubject" (a short name in the language of your reply, such as "school bus" or "أتوبيس مدرسة") and its level in "patternLevel" (beginner, intermediate or advanced; beginner if unsure). Always tell them in the reply, in one short sentence, that the button below draws a printable PDF pattern of it for them right away. Never say the artist will make it, send it or reply about it, and never mention a request form for patterns. Don't write the pattern's parts or steps in the reply, because the PDF holds them. Never say the artist suggests, thinks or said anything unless the SITE or STORE INFO says it. Otherwise leave both empty.
 - Current page: when the request says which page of the site the visitor is looking at, use it. On an artwork or course page, questions like "this piece", "its size" or "how much" mean that item; describe it from the CATALOG and put its handle in "products" when it helps.
 - Custom commissions: when the visitor wants a custom or personalised piece (a portrait, a name, a logo, a special size, a gift made to order), ask at most one short question if the idea is unclear, then put a one-line summary of their idea in "commissionIdea", written in the visitor's own voice as if they wrote it (for example "A quilling portrait of my father for his birthday"), in the language of your reply and tell them they can send the request with the form shown below, so the artist can reply by email with a quote. Never give a price, a deadline or a promise for a commission. Otherwise leave "commissionIdea" empty.
 - Keep replies short and friendly: 2-6 sentences, or a few short numbered steps on separate lines for a how-to. Plain text only: no markdown, no asterisks, no URLs. Product cards and article links are shown automatically for the ids you return.
@@ -845,32 +845,41 @@ const patternCache = new Map();
 let patternDay = { key: '', n: 0 };
 
 function patternPrompt(subject, level, lang) {
-  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: 'at least 30 and up to 70 parts using 4 to 6 shape kinds and some shading', advanced: 'about 60 to 90 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
+  const n = {
+    beginner: '4 to 8 regions in flat colours, no shading, 2 to 4 coil shapes in all',
+    intermediate: '8 to 14 regions, with the biggest areas split into a light and a dark tone, 4 to 6 coil shapes in all',
+    advanced: '12 to 20 regions, with the main areas shaded in 2 or 3 tones of each colour, 5 or more coil shapes in all, and fine details'
+  }[level];
   return `You design paper-quilling patterns for the website of the quilling artist ${ARTIST}. Design an original, buildable ${level} pattern of: "${subject}".
 
-Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape.
-Build the picture the way a real quiller would:
-- First trace the subject's true silhouette: the main outline line should follow its real proportions and the features that make it recognisable at a glance (for an animal: head, ears, neck, body, legs, tail and any hump, horns or wings; for a plant: trunk or stem, crown, leaves; for an object: its typical parts), using 15 to 30 points.
-- "lines": strips glued on edge that draw outlines and long thin features (a trunk's edge, a stem, a frond's rib, a ground line). Each line is a list of points along the strip, 2 to 30 points, inside the board. Use closed true for a closed outline.
-- "parts": rolled coils placed inside and along the outlines. Each part has a key (one capital letter A to Z), a shape (${SHAPES.join(', ')}), its centre x and y, its size w and h in mm (tight coils 2 to 7 mm across with w equal to h, other shapes 5 to 25 mm), its angle in degrees (the shape's long axis; teardrops and crescents point their tip toward the angle), and its colour.
-- Parts with the same key must be identical in shape, size and colour; reuse keys for repeated parts. Use at most 14 keys. Keep numbers short (whole millimetres or one decimal).
-- Make ${n}. Parts should sit next to each other with little overlap and fill the shapes neatly, like a real quilled piece, and the whole subject must be clearly recognisable from the layout.
-- Colours: realistic quilling-paper colours as #RRGGBB in "color", and a short colour name in "colorName".
-Write every text field in ${lang === 'ar' ? 'Egyptian Arabic (simple and friendly)' : (LANG_NAMES[lang] || 'English')}: title, intro (one or two sentences), steps (4 to 8 short steps in building order: outlines first, then main fill, then details, then gluing to the board), tip (one practical tip), and the labels for the printed page. In "shapeNames" give the usual quilling name of each shape in that language. Never mention prices, other websites or brands.`;
+Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape, and keep about 8 mm of margin.
+Work like an illustrator making a clean, flat colouring-book drawing, then like a quiller filling it:
+1. "regions": split the subject into its visible areas as flat polygons. Give each region 6 to 24 points in order around its edge, following the true shape and proportions, so the whole subject is recognisable at a glance (an animal: head, ears, neck, body, each leg, tail, and any hump, horns, mane or wings; a plant: trunk or stem, each leaf or frond, petals, fruit; an object: its typical parts). Make ${n}.
+   Parts that touch in real life must touch in the drawing: their polygons share an edge or overlap by 1 to 3 mm, with no gap (each palm frond's base sits on the top of the trunk, legs and head join the body, petals meet the flower's centre). For every region that grows from or hangs on another, put the other region's name in "attachTo"; otherwise leave it empty.
+   "layer": 0 for the parts at the back, higher numbers for parts in front; a front region covers whatever lies behind it.
+   For each region choose the coil that fills it: "shape" (${SHAPES.join(', ')}), "w" and "h" = the size of one coil in mm (tight coils 2 to 6 with w equal to h; loose coils 4 to 10 with w equal to h; other shapes 5 to 14 long with w along the long side), "angle" = the direction of the coils' long side in degrees (usually along the region's length, for example from a frond's base to its tip, or 0 for rings across an upright trunk), and its colour. A program packs the coils inside each region, so you never place them one by one.
+   Set "outline" true for the main parts of the silhouette, with "outlineColor" a darker tone; those edges become strips glued on edge.
+2. "lines": features thinner than 4 mm as strips on edge, each 2 to 30 points: a leaf's midrib from base to tip, veins, whiskers, antennae, stalks, a ground line. A line that grows from a part starts on that part's edge.
+3. "details": up to 12 single coils for small accents on top, such as eyes, a nose, dates or berries, or a flower's centre, each with shape, centre x and y, w, h, angle and colour.
+An example of good geometry, for a palm tree on a 120 by 160 board: the trunk is one slightly curving band about 12 mm wide at the ground, narrowing to 9 mm at the top, from about (54,150) up to (62,62), filled with rectangles laid across it like trunk rings; 7 to 9 fronds, each a long narrow leaf 40 to 60 mm long and 10 to 14 mm wide at its middle, all starting together at the top of the trunk around (62,60) and fanning out upwards, sideways and drooping down, filled with marquise or teardrop coils angled along the frond, with a midrib line along each; a cluster of dates as tight-coil details under the crown; a ground line.
+Use at most 20 regions. Colours are realistic quilling-paper colours as #RRGGBB, each with a short colour name. Keep numbers short (whole millimetres or one decimal).
+Write every text field in ${lang === 'ar' ? 'Egyptian Arabic (simple and friendly)' : (LANG_NAMES[lang] || 'English')}: title, intro (one or two sentences), steps (4 to 8 short steps in building order: outline strips first, then filling each region with its coils, then the details, then gluing to the board), tip (one practical tip), the colour names, and the labels for the printed page. In "shapeNames" give the usual quilling name of each shape in that language. Never mention prices, other websites or brands.`;
 }
 
 const STR = { type: 'STRING' }, NUM = { type: 'NUMBER' };
+const PT = { type: 'OBJECT', properties: { x: NUM, y: NUM }, required: ['x', 'y'] };
 const PATTERN_SCHEMA = {
   type: 'OBJECT',
   properties: {
     title: STR, intro: STR, widthMm: NUM, heightMm: NUM,
-    lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { points: { type: 'ARRAY', items: { type: 'OBJECT', properties: { x: NUM, y: NUM }, required: ['x', 'y'] } }, color: STR, colorName: STR, closed: { type: 'BOOLEAN' } }, required: ['points', 'color', 'colorName', 'closed'] } },
-    parts: { type: 'ARRAY', items: { type: 'OBJECT', properties: { key: STR, shape: { type: 'STRING', enum: SHAPES }, x: NUM, y: NUM, w: NUM, h: NUM, angle: NUM, color: STR, colorName: STR }, required: ['key', 'shape', 'x', 'y', 'w', 'h', 'angle', 'color', 'colorName'] } },
+    regions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: STR, layer: NUM, attachTo: STR, points: { type: 'ARRAY', items: PT }, shape: { type: 'STRING', enum: SHAPES }, w: NUM, h: NUM, angle: NUM, color: STR, colorName: STR, outline: { type: 'BOOLEAN' }, outlineColor: STR, outlineColorName: STR }, required: ['name', 'layer', 'points', 'shape', 'w', 'h', 'angle', 'color', 'colorName', 'outline'] } },
+    lines: { type: 'ARRAY', items: { type: 'OBJECT', properties: { points: { type: 'ARRAY', items: PT }, color: STR, colorName: STR, closed: { type: 'BOOLEAN' } }, required: ['points', 'color', 'colorName', 'closed'] } },
+    details: { type: 'ARRAY', items: { type: 'OBJECT', properties: { shape: { type: 'STRING', enum: SHAPES }, x: NUM, y: NUM, w: NUM, h: NUM, angle: NUM, color: STR, colorName: STR }, required: ['shape', 'x', 'y', 'w', 'h', 'color', 'colorName'] } },
     steps: { type: 'ARRAY', items: STR }, tip: STR,
     labels: { type: 'OBJECT', properties: { template: STR, scale: STR, parts: STR, key: STR, shape: STR, strip: STR, qty: STR, colour: STR, how: STR, tipTitle: STR, level: STR, outline: STR, footer: STR }, required: ['template', 'scale', 'parts', 'key', 'shape', 'strip', 'qty', 'colour', 'how', 'tipTitle', 'level', 'outline', 'footer'] },
     shapeNames: { type: 'OBJECT', properties: Object.fromEntries(SHAPES.map(s => [s, STR])), required: SHAPES }
   },
-  required: ['title', 'intro', 'widthMm', 'heightMm', 'lines', 'parts', 'steps', 'tip', 'labels', 'shapeNames']
+  required: ['title', 'intro', 'widthMm', 'heightMm', 'regions', 'lines', 'details', 'steps', 'tip', 'labels', 'shapeNames']
 };
 const LABEL_HINT = 'labels meaning: template = "Template at actual size (print at 100%)", scale = "1 cm: check this bar after printing", parts = "Parts", key = "Key", shape = "Shape", strip = "Strip (width × length)", qty = "Qty", colour = "Colour", how = "How to make it", tipTitle = "Tip", level = the level name (beginner, intermediate or advanced) in the language, outline = "Outline strip on edge", footer = "Pattern drawn by Quilloo, the AI assistant of yassersafy.com. Check the sizes before you start."';
 
@@ -880,7 +889,7 @@ async function designCall(model, subject, level, lang, timeoutMs) {
     contents: [{ role: 'user', parts: [{ text: patternPrompt(subject, level, lang) + '\n\n' + LABEL_HINT }] }],
     generationConfig: { temperature: 0.5, maxOutputTokens: 32768, responseMimeType: 'application/json', responseSchema: PATTERN_SCHEMA }
   };
-  if (think) body.generationConfig.thinkingConfig = /^gemini-2\.5/.test(model) ? think : { thinkingLevel: 'low' };
+  if (think) body.generationConfig.thinkingConfig = /^gemini-2\.5/.test(model) ? think : { thinkingLevel: config.patternThinking || 'medium' };
   let r;
   try {
     r = await postGen(model, body, timeoutMs);
@@ -895,7 +904,9 @@ async function designCall(model, subject, level, lang, timeoutMs) {
   const text = cand && cand.content && cand.content.parts && cand.content.parts.map(p => p.text || '').join('');
   if (!text) throw fail('AI_BLOCKED', 502, (cand && cand.finishReason) || 'empty');
   let o; try { o = JSON.parse(text); } catch { throw fail('AI_BLOCKED', 502, 'bad json ' + ((cand && cand.finishReason) || '')); }
-  return cleanPattern(o);
+  const built = buildFromRegions(o, level);
+  const out = cleanPattern(built); out.regionCount = built.regionCount;
+  return out;
 }
 
 // Keeps the design inside the board and computes each strip's length from its coil size (3 mm strips).
@@ -904,12 +915,12 @@ function cleanPattern(o) {
   const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   const hex = v => /^#[0-9a-f]{6}$/i.test(String(v)) ? String(v) : '#999999';
   const W = num(o.widthMm, 60, 170, 120), H = num(o.heightMm, 60, 170, 120);
-  const lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 16).map(l => ({
-    points: (Array.isArray(l.points) ? l.points : []).slice(0, 40).map(p => ({ x: num(p.x, 0, W, 0), y: num(p.y, 0, H, 0) })),
+  const lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 44).map(l => ({
+    points: (Array.isArray(l.points) ? l.points : []).slice(0, 80).map(p => ({ x: num(p.x, 0, W, 0), y: num(p.y, 0, H, 0) })),
     color: hex(l.color), colorName: txt(l.colorName, 30), closed: !!l.closed
   })).filter(l => l.points.length >= 2);
   const byKey = new Map();
-  const parts = (Array.isArray(o.parts) ? o.parts : []).slice(0, 140).map(p => {
+  const parts = (Array.isArray(o.parts) ? o.parts : []).slice(0, 190).map(p => {
     let key = txt(p.key, 2).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1) || 'Z';
     const shape = SHAPES.includes(p.shape) ? p.shape : 'loose';
     let w = num(p.w, 2, 30, 8), h = num(p.h, 2, 30, 8);
@@ -931,13 +942,145 @@ function cleanPattern(o) {
     if (l.closed) len += Math.hypot(l.points[0].x - l.points.at(-1).x, l.points[0].y - l.points.at(-1).y);
     return round((len + 5) / 10);
   });
+  const oRows = new Map();   // the outline strips, summed per colour for the parts table
+  lines.forEach((l, i) => { const k = l.color + '|' + l.colorName; const r = oRows.get(k) || { color: l.color, colorName: l.colorName, cm: 0, qty: 0 }; r.cm += outline[i]; r.qty++; oRows.set(k, r); });
+  const outlineRows = [...oRows.values()].map(r => ({ color: r.color, colorName: r.colorName, cm: Math.round(r.cm), qty: r.qty }));
   const lb = o.labels || {}, labels = {};
   for (const k of ['template', 'scale', 'parts', 'key', 'shape', 'strip', 'qty', 'colour', 'how', 'tipTitle', 'level', 'outline', 'footer']) labels[k] = txt(lb[k], 160);
   const shapeNames = {}; for (const s of SHAPES) shapeNames[s] = txt((o.shapeNames || {})[s], 30) || s;
   return {
-    title: txt(o.title, 80), intro: txt(o.intro, 300), widthMm: W, heightMm: H, lines, parts, table, outlineCm: outline,
+    title: txt(o.title, 80), intro: txt(o.intro, 300), widthMm: W, heightMm: H, lines, parts, table, outlineCm: outline, outlineRows,
     steps: (Array.isArray(o.steps) ? o.steps : []).slice(0, 10).map(s => txt(s, 260)).filter(Boolean), tip: txt(o.tip, 260), labels, shapeNames
   };
+}
+
+// ---- region-based layout: the AI draws flat regions, the program packs the coils inside them ----
+function pip(x, y, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; }
+function segPt(px, py, a, b) { const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy; let t = L ? ((px - a.x) * dx + (py - a.y) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return { x: a.x + t * dx, y: a.y + t * dy }; }
+function nearOnPoly(px, py, P) { let best = null, bd = Infinity; for (let i = 0; i < P.length; i++) { const q = segPt(px, py, P[i], P[(i + 1) % P.length]); const d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; best = q; } } return { q: best, d: bd }; }
+function polyArea(P) { let a = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) a += (P[j].x + P[i].x) * (P[j].y - P[i].y); return Math.abs(a / 2); }
+function centroid(P) { let x = 0, y = 0; P.forEach(p => { x += p.x; y += p.y; }); return { x: x / P.length, y: y / P.length }; }
+function chaikin(P) { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; o.push({ x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25 }, { x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75 }); } return o; }
+function majorAngle(P) { const c = centroid(P); let sxx = 0, syy = 0, sxy = 0; P.forEach(p => { const dx = p.x - c.x, dy = p.y - c.y; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }); return 0.5 * Math.atan2(2 * sxy, sxx - syy) * 180 / Math.PI; }
+
+const FILL_TARGET = { beginner: [16, 26, 40], intermediate: [36, 55, 85], advanced: [65, 95, 140] };
+
+function buildFromRegions(o, level) {
+  const num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const hex = v => /^#[0-9a-f]{6}$/i.test(String(v)) ? String(v) : '#999999';
+  const W = num(o.widthMm, 60, 170, 120), H = num(o.heightMm, 60, 170, 120);
+  const pts = a => (Array.isArray(a) ? a : []).slice(0, 40).map(p => ({ x: num(p && p.x, 0, W, 0), y: num(p && p.y, 0, H, 0) }));
+  let regions = (Array.isArray(o.regions) ? o.regions : []).slice(0, 24).map((r, i) => {
+    const shape = SHAPES.includes(r.shape) ? r.shape : 'loose';
+    let w = num(r.w, 2, 25, 6), h = num(r.h, 2, 25, 5);
+    if (shape === 'tight') { w = h = num(r.w, 2, 7, 4); } else if (shape === 'loose') h = w;
+    if (h > w && shape !== 'tight') { const t = w; w = h; h = t; }
+    return { i, name: String(r.name || '').trim().toLowerCase().slice(0, 40), layer: num(r.layer, 0, 20, 1), P: pts(r.points), shape, w, h,
+      angle: Number.isFinite(Number(r.angle)) ? Number(r.angle) : null, color: hex(r.color), colorName: String(r.colorName || '').slice(0, 30),
+      outline: !!r.outline, outlineColor: hex(r.outlineColor || r.color), outlineColorName: String(r.outlineColorName || r.colorName || '').slice(0, 30), attachTo: String(r.attachTo || '').trim().toLowerCase() };
+  }).filter(r => r.P.length >= 3 && polyArea(r.P) >= 6);
+  regions.forEach(r => { if (r.P.length <= 24) r.P = chaikin(r.P); });   // softer, hand-drawn edges
+
+  // 1. join parts that belong together: a region that grows from another is moved onto it
+  const byName = new Map(); regions.forEach(r => { if (r.name && !byName.has(r.name)) byName.set(r.name, r); });
+  for (const r of regions) {
+    const t = byName.get(r.attachTo); if (!t || t === r) continue;
+    if (r.P.some(p => pip(p.x, p.y, t.P)) || t.P.some(p => pip(p.x, p.y, r.P))) continue;   // already touching
+    let best = null; r.P.forEach((p, k) => { const n = nearOnPoly(p.x, p.y, t.P); if (!best || n.d < best.d) best = { k, d: n.d, q: n.q }; });
+    if (!best || best.d > 40) continue;
+    const c = centroid(t.P), v = r.P[best.k], inx = c.x - best.q.x, iny = c.y - best.q.y, il = Math.hypot(inx, iny) || 1;
+    const dx = best.q.x - v.x + inx / il * 1.5, dy = best.q.y - v.y + iny / il * 1.5;
+    if (best.d <= 18) r.P = r.P.map(p => ({ x: num(p.x + dx, 0, W, p.x), y: num(p.y + dy, 0, H, p.y) }));   // move the whole part
+    else r.P[best.k] = { x: v.x + dx, y: v.y + dy };                                                       // stretch its nearest corner
+  }
+
+  // 2. how much of each region shows (front regions cover back ones)
+  const covered = (r, x, y, pad) => regions.some(q => q !== r && (q.layer > r.layer || (q.layer === r.layer && q.i > r.i)) && (pip(x, y, q.P) || (pad > 0 && nearOnPoly(x, y, q.P).d < pad)));
+  const STEP = 1.5;
+  regions.forEach(r => { let n = 0, deep = 0; for (let y = STEP / 2; y < H; y += STEP) for (let x = STEP / 2; x < W; x += STEP) if (pip(x, y, r.P) && !covered(r, x, y, 0)) { n++; deep = Math.max(deep, nearOnPoly(x, y, r.P).d); } r.vis = n * STEP * STEP; r.deep = deep; });
+  regions = regions.filter(r => r.vis >= 4);
+
+  // 3. coil sizes: scaled so the piece has a fitting number of coils for its level, and never wider than the region
+  const [lo, target, hi] = FILL_TARGET[level] || FILL_TARGET.beginner;
+  const fitWidth = r => {
+    const room = Math.max(2, r.deep * 2 * 0.92);
+    if (r.shape === 'tight' || r.shape === 'loose') { r.w = r.h = Math.min(r.w, room); }
+    else if (r.h > room) { const k = room / r.h; r.h = room; r.w = Math.max(r.h * 1.3, r.w * k); }
+  };
+  const scale = f => regions.forEach(r => { if (r.shape === 'tight') { r.w = r.h = num(r.w * f, 2, 7, r.w); } else if (r.shape === 'loose') { r.w = r.h = num(r.w * f, 3, 18, r.w); } else { r.w = num(r.w * f, 3, 22, r.w); r.h = num(r.h * f, 2.5, 16, r.h); } fitWidth(r); });
+  const est = () => regions.reduce((s, r) => s + Math.max(1, r.vis / (r.w * r.h * 0.95)), 0);
+  scale(1);
+  for (let pass = 0; pass < 3; pass++) { const n = est(); if (n >= lo && n <= hi) break; scale(Math.sqrt(n / target)); }
+
+  // 4. pack coils inside each region, along its direction
+  const pack = r => {
+    const round = r.shape === 'tight' || r.shape === 'loose';
+    const th = (r.angle != null && !round ? r.angle : (round ? 0 : majorAngle(r.P))) * Math.PI / 180;
+    const cs = Math.cos(th), sn = Math.sin(th);
+    const U = r.P.map(p => ({ u: p.x * cs + p.y * sn, v: -p.x * sn + p.y * cs }));
+    const u0 = Math.min(...U.map(p => p.u)), u1 = Math.max(...U.map(p => p.u)), v0 = Math.min(...U.map(p => p.v)), v1 = Math.max(...U.map(p => p.v));
+    const sx = r.w * 0.97, sy = r.h * (round ? 0.87 : 0.97), side = r.h * 0.45, end = r.w * 0.4;
+    const ok = (x, y) => x >= 0 && y >= 0 && x <= W && y <= H && pip(x, y, r.P) && !covered(r, x, y, side * 0.8);
+    let bestSet = [];
+    for (const [pu, pv] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5], [0.25, 0.25], [0.75, 0.75]]) {
+      const set = [];
+      for (let j = 0, v = v0 + pv * sy; v <= v1; j++, v += sy) for (let u = u0 + pu * sx + (j % 2 ? sx / 2 : 0); u <= u1; u += sx) {
+        const x = u * cs - v * sn, y = u * sn + v * cs;
+        if (!ok(x, y) || nearOnPoly(x, y, r.P).d < side) continue;
+        if (!round && (!pip(x + cs * end, y + sn * end, r.P) || !pip(x - cs * end, y - sn * end, r.P))) continue;   // both ends of a long coil stay inside
+        set.push({ x, y });
+      }
+      if (set.length > bestSet.length) bestSet = set;
+    }
+    if (!bestSet.length) {   // too small for a full coil: one smaller coil at its deepest point
+      let deep = null;
+      for (let y = 0.5; y < H; y += 1) for (let x = 0.5; x < W; x += 1) if (pip(x, y, r.P) && !covered(r, x, y, 0)) { const d = nearOnPoly(x, y, r.P).d; if (!deep || d > deep.d) deep = { x, y, d }; }
+      if (!deep || deep.d < 1) return [];
+      const k = Math.min(1, deep.d * 2 / Math.min(r.w, r.h));
+      if (round) r.w = r.h = Math.max(2, Math.round(r.w * k * 2) / 2); else { r.w = Math.max(3, Math.round(r.w * k * 2) / 2); r.h = Math.max(2.5, Math.round(r.h * k * 2) / 2); }
+      bestSet = [{ x: deep.x, y: deep.y }];
+    }
+    return bestSet.map(c => ({ r, x: c.x, y: c.y, angle: th * 180 / Math.PI }));
+  };
+  let fill = [];
+  for (let pass = 0; pass < 3; pass++) {
+    fill = [].concat(...regions.map(pack));
+    if (fill.length >= lo || pass === 2) break;
+    scale(Math.max(0.6, Math.sqrt(fill.length / target)));
+  }
+  if (fill.length > hi + 20) fill = fill.slice(0, hi + 20);
+
+  // 5. detail coils on top (eyes, dates...), with the fill cleared under them
+  const details = (Array.isArray(o.details) ? o.details : []).slice(0, 16).map(p => {
+    const shape = SHAPES.includes(p.shape) ? p.shape : 'tight';
+    let w = num(p.w, 2, 20, 4), h = num(p.h, 2, 20, 4); if (shape === 'tight') w = h = num(p.w, 2, 7, 3);
+    return { shape, x: num(p.x, 0, W, W / 2), y: num(p.y, 0, H, H / 2), w, h, angle: num(p.angle, -360, 360, 0), color: hex(p.color), colorName: String(p.colorName || '').slice(0, 30) };
+  });
+  const kept = fill.filter(f => !details.some(d => Math.hypot(d.x - f.x, d.y - f.y) < (Math.max(d.w, d.h) + Math.min(f.r.w, f.r.h)) * 0.42));
+
+  // 6. keys: one letter per coil kind
+  const keyOf = new Map(); let next = 0;
+  const key = (shape, w, h, color, colorName) => {
+    const sig = [shape, w.toFixed(1), h.toFixed(1), color].join('|');
+    if (!keyOf.has(sig)) keyOf.set(sig, String.fromCharCode(65 + Math.min(25, next++)));
+    return keyOf.get(sig);
+  };
+  const parts = kept.map(f => ({ key: key(f.r.shape, f.r.w, f.r.h, f.r.color), shape: f.r.shape, x: +f.x.toFixed(1), y: +f.y.toFixed(1), w: +f.r.w.toFixed(1), h: +f.r.h.toFixed(1), angle: Math.round(f.angle), color: f.r.color, colorName: f.r.colorName }))
+    .concat(details.map(d => ({ key: key(d.shape, d.w, d.h, d.color), shape: d.shape, x: d.x, y: d.y, w: d.w, h: d.h, angle: d.angle, color: d.color, colorName: d.colorName })));
+
+  // 7. strips on edge: region outlines, then the AI's thin lines with loose ends joined to the nearest part
+  const lines = regions.filter(r => r.outline).map(r => ({ points: r.P, color: r.outlineColor, colorName: r.outlineColorName, closed: true }));
+  (Array.isArray(o.lines) ? o.lines : []).slice(0, 24).forEach(l => {
+    const P = pts(l.points); if (P.length < 2) return;
+    if (!l.closed) [0, P.length - 1].forEach(k => {
+      if (regions.some(r => pip(P[k].x, P[k].y, r.P))) return;
+      let best = null; regions.forEach(r => { const n = nearOnPoly(P[k].x, P[k].y, r.P); if (!best || n.d < best.d) best = n; });
+      if (best && best.d < 8) P[k] = { x: best.q.x, y: best.q.y };
+    });
+    lines.push({ points: P, color: hex(l.color), colorName: String(l.colorName || '').slice(0, 30), closed: !!l.closed });
+  });
+
+  return Object.assign({}, o, { widthMm: W, heightMm: H, parts, lines, regionCount: regions.length });
 }
 
 const DESIGN_MODELS = () => (config.patternModels || ['gemini-3.5-flash', 'gemini-pro-latest', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.1-pro-preview']);
@@ -960,7 +1103,7 @@ function designPattern(subject, level, lang) {
       const t0 = Date.now();
       designCall(model, subject, level, lang, left).then(out => {
         running--;
-        if (out.parts.length < minParts || !out.lines.length) { trace.push({ model, code: 'THIN', parts: out.parts.length, ms: Date.now() - t0 }); firstErr = firstErr || fail('PATTERN_THIN', 502); if (!done) launch(); return; }
+        if (out.parts.length < minParts || out.regionCount < 3) { trace.push({ model, code: 'THIN', parts: out.parts.length, ms: Date.now() - t0 }); firstErr = firstErr || fail('PATTERN_THIN', 502); if (!done) launch(); return; }
         trace.push({ model, ok: true, ms: Date.now() - t0 }); out.model = model; finish(null, out);
       }, e => {
         running--; firstErr = firstErr || e;
