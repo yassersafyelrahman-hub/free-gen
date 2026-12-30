@@ -353,10 +353,11 @@ const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
 // Remembers which models failed lately, so a visitor doesn't wait through models that are down or busy.
 const modelState = new Map();   // model -> { until, code }
 let lastGood = '';
-function coolFor(code) {
+function coolFor(code, detail) {
   if (code === 'AI_NOMODEL' || code === 'AI_CONFIG') return 6 * 3600e3;
   if (code === 'AI_QUOTA') return 15 * 60e3;
-  return 5 * 60e3;   // timeout, overloaded, other errors
+  if (/^503/.test(String(detail || ''))) return 90e3;   // busy for a moment
+  return 4 * 60e3;   // timeout and other errors
 }
 function modelOrder() {
   const all = [...new Set([MODEL, ...FALLBACKS])];
@@ -366,32 +367,48 @@ function modelOrder() {
   if (lastGood && ready.includes(lastGood)) { ready.splice(ready.indexOf(lastGood), 1); ready.unshift(lastGood); }
   return ready.length ? ready.concat(cooling) : all;
 }
-async function askGemini(history, lang = '', image = null, pageNote = '') {
-  let firstErr = null;
+// Starts with the model most likely to answer fast. If it hasn't answered within a few seconds
+// (Google is often busy), it asks the next model too, and the first good answer wins.
+const HEDGE_MS = Number(config.hedgeMs) || 6000;
+const MAX_PARALLEL = Number(config.maxParallel) || 3;
+function askGemini(history, lang = '', image = null, pageNote = '') {
+  const order = modelOrder();
   const trace = [];
   const start = Date.now();
-  for (const model of modelOrder()) {
-    const left = TOTAL_DEADLINE - (Date.now() - start);
-    if (left < 5000) break;
-    const t0 = Date.now();
-    try {
-      const out = await callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image, pageNote);
-      out.model = model;
-      trace.push({ model, ok: true, ms: Date.now() - t0 });
-      out.trace = trace;
-      lastGood = model;
-      modelState.delete(model);
-      return out;
-    } catch (e) {
-      if (!firstErr) firstErr = e;
-      trace.push({ model, code: e.code, ms: Date.now() - t0, detail: String(e.detail || '').slice(0, 200) });
-      if (e.code !== 'AI_BLOCKED' && e.code !== 'AI_BADJSON') modelState.set(model, { until: Date.now() + coolFor(e.code), code: e.code });
-      if (lastGood === model) lastGood = '';
-      console.error(`model ${model} failed: ${e.code} ${e.detail || ''} -> trying next`);
-    }
-  }
-  if (firstErr) firstErr.trace = trace;
-  throw firstErr || fail('AI_TIMEOUT', 504);
+  return new Promise((resolve, reject) => {
+    let next = 0, running = 0, done = false, firstErr = null, timer = null;
+    const finish = (err, out) => {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      if (err) { err.trace = trace; reject(err); } else { out.trace = trace; resolve(out); }
+    };
+    const launch = () => {
+      if (done) return;
+      clearTimeout(timer);
+      const left = TOTAL_DEADLINE - (Date.now() - start);
+      if (next >= order.length || left < 4000) { if (!running) finish(firstErr || fail('AI_TIMEOUT', 504)); return; }
+      const model = order[next++];
+      running++;
+      const t0 = Date.now();
+      callGemini(model, history, Math.min(MODEL_TIMEOUT, left), lang, image, pageNote).then(out => {
+        running--;
+        out.model = model;
+        trace.push({ model, ok: true, ms: Date.now() - t0 });
+        lastGood = model; modelState.delete(model);
+        finish(null, out);
+      }, e => {
+        running--;
+        if (!firstErr || firstErr.code === 'AI_ERROR' || firstErr.code === 'AI_TIMEOUT') firstErr = (e.code === 'AI_BLOCKED' ? e : (firstErr || e));
+        trace.push({ model, code: e.code, ms: Date.now() - t0, detail: String(e.detail || '').slice(0, 160) });
+        if (e.code !== 'AI_BLOCKED') modelState.set(model, { until: Date.now() + coolFor(e.code, e.detail), code: e.code });
+        if (lastGood === model) lastGood = '';
+        console.error(`model ${model} failed: ${e.code} ${e.detail || ''}`);
+        if (!done) launch();   // a failure: ask the next model right away
+      });
+      if (running < MAX_PARALLEL) timer = setTimeout(launch, HEDGE_MS);   // slow: ask the next one too
+    };
+    launch();
+  });
 }
 
 // Visitors want a quick answer, so the models think as little as they allow.

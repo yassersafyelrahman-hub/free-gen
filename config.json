@@ -3,13 +3,13 @@
   "shopUrl": "https://yassersafy.com",
   "currencySymbol": "$",
   "artistName": "Yasser Safy",
-  "model": "gemini-3.8-flash",
+  "model": "gemini-3.5-flash-lite",
   "fallbackModels": [
-    "gemini-3.7-flash",
+    "gemini-flash-lite-latest",
+    "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
     "gemini-flash-latest",
-    "gemini-2.5-flash",
-    "gemini-flash-lite-latest"
+    "gemini-3.8-flash"
   ],
   "allowedOrigins": [
     "https://yassersafy.com",
@@ -21,8 +21,8 @@
   "perIpPerHour": 25,
   "dailyCap": 600,
   "catalogRefreshMinutes": 30,
-  "modelTimeoutMs": 22000,
-  "totalDeadlineMs": 75000,
+  "modelTimeoutMs": 30000,
+  "totalDeadlineMs": 55000,
   "siteRefreshMinutes": 180,
   "sitePages": [
     "/",
