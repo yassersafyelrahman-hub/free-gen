@@ -787,6 +787,37 @@ async function transcribe(a) {
   return '(transcribe failed)';
 }
 
+/* ================= pattern images: an image model draws a professional pattern sheet ================= */
+const IMAGE_MODELS = () => (config.imageModels || ['gemini-3.1-flash-image', 'gemini-3-pro-image', 'gemini-2.5-flash-image']);
+const imageCache = new Map();
+function imagePrompt(subject, level) {
+  const lv = { beginner: 'a simple beginner', intermediate: 'an intermediate', advanced: 'a detailed advanced' }[level] || 'a simple beginner';
+  return `Create a professional paper quilling pattern sheet for ${lv} quilling project: ${subject}.
+The page is clean white. Its main area is the full-size pattern template drawn as crisp, precise line art: the outline of the ${subject} made of paper strips glued on edge, filled with clearly drawn individual quilled coils (tight coils, loose coils, teardrops, marquise eye shapes, squares, crescents and scrolls), each with its visible inner spiral, placed exactly as a quiller would glue them, touching each other with no gaps, every part connected, in flat realistic quilling-paper colours.
+In the top corner, a small photograph of the finished quilled artwork on a white board. Along the bottom, a neat row showing each coil shape used once, in its colour.
+Style: an elegant craft-book pattern page, balanced composition, high detail, sharp lines, accurate proportions of the ${subject}. No hands, no tools, no watermark. Do not write any words, letters or numbers anywhere in the image.`;
+}
+async function patternImage(subject, level, only) {
+  const list = only ? [only] : IMAGE_MODELS();
+  const trace = [];
+  for (const model of list) {
+    const t0 = Date.now();
+    const body = { contents: [{ role: 'user', parts: [{ text: imagePrompt(subject, level) }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:4' } } };
+    try {
+      let r = await postGen(model, body, 90000);
+      if (r.status === 400) { delete body.generationConfig.imageConfig; body.generationConfig.responseModalities = ['TEXT', 'IMAGE']; r = await postGen(model, body, 90000); }
+      if (!r.ok) { let m = ''; try { m = ((await r.json()).error || {}).message || ''; } catch {} trace.push({ model, status: r.status, ms: Date.now() - t0, detail: String(m).slice(0, 200) }); continue; }
+      const j = await r.json();
+      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+      const img = parts.find(p => p.inlineData && /^image\//.test(p.inlineData.mimeType || ''));
+      if (!img) { trace.push({ model, status: 'NOIMAGE', ms: Date.now() - t0, reason: ((j.candidates || [])[0] || {}).finishReason }); continue; }
+      trace.push({ model, ok: true, ms: Date.now() - t0 });
+      return { model, mime: img.inlineData.mimeType, data: img.inlineData.data, trace };
+    } catch (e) { trace.push({ model, status: e.name, ms: Date.now() - t0 }); }
+  }
+  throw Object.assign(fail('AI_ERROR', 502), { trace });
+}
+
 // Open /api/diagnose in a browser to see the exact reason a chat call fails (for setup/debugging).
 async function handleDiagnose(req, res) {
   if (!API_KEY) return send(req, res, 503, { error: 'BOT_DISABLED' });
@@ -803,6 +834,18 @@ async function handleDiagnose(req, res) {
       let back = null;
       if (out.speech) { try { const sp = await prepSpeech(out.speech); const a2 = await tts(sp, lang); back = { prepared: sp, prep: lastText }; back = Object.assign(back, { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }); } catch (e) { back = { error: e.code, detail: e.detail }; } }
       return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
+    }
+    const imgSubj = (u.searchParams.get('image') || '').slice(0, 100);
+    if (imgSubj) {   // draws a pattern image and shows it; ?cached=1 shows the last one without drawing again
+      const lv = ['beginner', 'intermediate', 'advanced'].includes(u.searchParams.get('level')) ? u.searchParams.get('level') : 'beginner';
+      const only = (u.searchParams.get('imodel') || '').slice(0, 60), key = [imgSubj.toLowerCase(), lv, only].join('|');
+      let o = u.searchParams.get('cached') === '1' ? imageCache.get(key) : null;
+      if (!o) {
+        try { o = await patternImage(imgSubj, lv, only); imageCache.set(key, o); if (imageCache.size > 40) imageCache.delete(imageCache.keys().next().value); }
+        catch (e) { return send(req, res, 200, { ok: false, error: e.code, trace: e.trace }); }
+      }
+      if (u.searchParams.get('info') === '1') return send(req, res, 200, { ok: true, model: o.model, mime: o.mime, kB: Math.round(o.data.length * 0.75 / 1024), trace: o.trace });
+      res.writeHead(200, { 'Content-Type': o.mime, 'Cache-Control': 'no-store' }); return res.end(Buffer.from(o.data, 'base64'));
     }
     const pat = (u.searchParams.get('pattern') || '').slice(0, 100);
     if (pat) {
