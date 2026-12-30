@@ -133,9 +133,9 @@
     c.rotate((pt.angle || 0) * Math.PI / 180);
     var pts = shapePts(pt.shape, pt.w * k, pt.h * k), cc = coilCentre(pt.shape, pt.w * k, pt.h * k);
     function path(sc) { c.beginPath(); pts.forEach(function (q, i) { var x = cc[0] + (q[0] - cc[0]) * sc, y = cc[1] + (q[1] - cc[1]) * sc; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); }
-    path(1); c.fillStyle = pt.shape === 'tight' ? tint(pt.color, 0.15) : tint(pt.color, 0.72); c.fill();
-    var rings = pt.shape === 'tight' ? Math.max(3, Math.round(pt.w / 0.7)) : Math.max(2, Math.min(6, Math.round(Math.min(pt.w, pt.h) / 3)));
-    c.lineWidth = Math.max(1, 0.18 * k); c.strokeStyle = tint(pt.color, pt.shape === 'tight' ? -0.35 : -0.15);
+    path(1); c.fillStyle = pt.shape === 'tight' ? tint(pt.color, 0.1) : tint(pt.color, 0.38); c.fill();
+    var rings = pt.shape === 'tight' ? Math.max(3, Math.round(pt.w / 0.7)) : Math.max(3, Math.min(8, Math.round(Math.min(pt.w, pt.h) / 1.6)));
+    c.lineWidth = Math.max(1, 0.16 * k); c.strokeStyle = tint(pt.color, pt.shape === 'tight' ? -0.35 : -0.3);
     for (var r = 1; r < rings; r++) { path(1 - r / rings); c.stroke(); }
     path(1); c.lineWidth = Math.max(1.4, 0.32 * k); c.strokeStyle = tint(pt.color, -0.45); c.stroke();
     c.restore();

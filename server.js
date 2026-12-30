@@ -845,7 +845,7 @@ const patternCache = new Map();
 let patternDay = { key: '', n: 0 };
 
 function patternPrompt(subject, level, lang) {
-  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: '30 to 70 parts using 4 to 6 shape kinds and some shading', advanced: '60 to 120 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
+  const n = { beginner: '12 to 30 parts using 2 to 4 shape kinds', intermediate: 'at least 30 and up to 70 parts using 4 to 6 shape kinds and some shading', advanced: 'at least 60 and up to 120 parts using 5 or more shape kinds, with shading in 2 or 3 tones per colour and fine detail' }[level];
   return `You design paper-quilling patterns for the website of the quilling artist ${ARTIST}. Design an original, buildable ${level} pattern of: "${subject}".
 
 Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape.
