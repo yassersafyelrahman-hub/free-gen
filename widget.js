@@ -80,6 +80,201 @@
   for (var lk4 in T4) { if (T[lk4]) { for (var sk4 in T4[lk4]) T[lk4][sk4] = T4[lk4][sk4]; T[lk4]['err.MIC'] = T4[lk4].micErr; } }
   var T5 = {"ar": {"waShort": "واتساب", "mic": "سجّل رسالة صوتية", "rec": "بسجّل… {s} • دوس تاني علشان تبعت", "recX": "إلغاء التسجيل", "voiceMsg": "رسالة صوتية", "voicePrep": "بسجّل الرد بصوتي…", "play": "تشغيل", "pause": "إيقاف", "err.MICPERM": "محتاج إذن المايك علشان أسجّل. اسمح بيه من إعدادات المتصفح وجرّب تاني.", "err.VOICE_LIMIT": "وصلت لحد الرسائل الصوتية النهارده. اكتب سؤالك أو جرّب بكرة.", "err.VOICE_BAD": "ما قدرتش أشغّل التسجيل ده. جرّب تاني أو اكتب سؤالك."}, "en": {"waShort": "WhatsApp", "mic": "Record a voice message", "rec": "Recording… {s} • tap again to send", "recX": "Cancel recording", "voiceMsg": "Voice message", "voicePrep": "Recording my voice reply…", "play": "Play", "pause": "Pause", "err.MICPERM": "I need microphone access to record. Allow it in your browser settings and try again.", "err.VOICE_LIMIT": "You’ve reached today’s voice message limit. Type your question or try again tomorrow.", "err.VOICE_BAD": "I couldn’t play that recording. Try again or type your question."}, "fr": {"waShort": "WhatsApp", "mic": "Enregistrer un message vocal", "rec": "Enregistrement… {s} • touchez à nouveau pour envoyer", "recX": "Annuler l’enregistrement", "voiceMsg": "Message vocal", "voicePrep": "J’enregistre ma réponse vocale…", "play": "Lire", "pause": "Pause", "err.MICPERM": "J’ai besoin du micro pour enregistrer. Autorisez-le dans les réglages du navigateur et réessayez.", "err.VOICE_LIMIT": "Limite de messages vocaux atteinte pour aujourd’hui. Écrivez votre question ou réessayez demain.", "err.VOICE_BAD": "Je n’ai pas pu lire cet enregistrement. Réessayez ou écrivez votre question."}, "de": {"waShort": "WhatsApp", "mic": "Sprachnachricht aufnehmen", "rec": "Aufnahme… {s} • erneut tippen zum Senden", "recX": "Aufnahme abbrechen", "voiceMsg": "Sprachnachricht", "voicePrep": "Ich nehme meine Sprachantwort auf…", "play": "Abspielen", "pause": "Pause", "err.MICPERM": "Ich brauche Mikrofonzugriff zum Aufnehmen. Erlauben Sie ihn in den Browsereinstellungen und versuchen Sie es erneut.", "err.VOICE_LIMIT": "Das heutige Limit für Sprachnachrichten ist erreicht. Schreiben Sie Ihre Frage oder versuchen Sie es morgen.", "err.VOICE_BAD": "Diese Aufnahme konnte ich nicht abspielen. Versuchen Sie es erneut oder schreiben Sie Ihre Frage."}, "es": {"waShort": "WhatsApp", "mic": "Grabar un mensaje de voz", "rec": "Grabando… {s} • toca de nuevo para enviar", "recX": "Cancelar grabación", "voiceMsg": "Mensaje de voz", "voicePrep": "Grabando mi respuesta de voz…", "play": "Reproducir", "pause": "Pausa", "err.MICPERM": "Necesito acceso al micrófono para grabar. Permítelo en los ajustes del navegador e inténtalo de nuevo.", "err.VOICE_LIMIT": "Llegaste al límite de mensajes de voz de hoy. Escribe tu pregunta o inténtalo mañana.", "err.VOICE_BAD": "No pude reproducir esa grabación. Inténtalo de nuevo o escribe tu pregunta."}, "it": {"waShort": "WhatsApp", "mic": "Registra un messaggio vocale", "rec": "Registrazione… {s} • tocca di nuovo per inviare", "recX": "Annulla registrazione", "voiceMsg": "Messaggio vocale", "voicePrep": "Registro la mia risposta vocale…", "play": "Riproduci", "pause": "Pausa", "err.MICPERM": "Mi serve il microfono per registrare. Consentilo nelle impostazioni del browser e riprova.", "err.VOICE_LIMIT": "Hai raggiunto il limite di messaggi vocali di oggi. Scrivi la tua domanda o riprova domani.", "err.VOICE_BAD": "Non sono riuscito a riprodurre la registrazione. Riprova o scrivi la tua domanda."}, "pt-br": {"waShort": "WhatsApp", "mic": "Gravar mensagem de voz", "rec": "Gravando… {s} • toque de novo para enviar", "recX": "Cancelar gravação", "voiceMsg": "Mensagem de voz", "voicePrep": "Gravando minha resposta em áudio…", "play": "Reproduzir", "pause": "Pausar", "err.MICPERM": "Preciso do microfone para gravar. Permita nas configurações do navegador e tente de novo.", "err.VOICE_LIMIT": "Você atingiu o limite de mensagens de voz de hoje. Escreva sua pergunta ou tente amanhã.", "err.VOICE_BAD": "Não consegui reproduzir essa gravação. Tente de novo ou escreva sua pergunta."}, "ru": {"waShort": "WhatsApp", "mic": "Записать голосовое сообщение", "rec": "Запись… {s} • нажмите ещё раз, чтобы отправить", "recX": "Отменить запись", "voiceMsg": "Голосовое сообщение", "voicePrep": "Записываю голосовой ответ…", "play": "Воспроизвести", "pause": "Пауза", "err.MICPERM": "Для записи нужен доступ к микрофону. Разрешите его в настройках браузера и попробуйте снова.", "err.VOICE_LIMIT": "Достигнут дневной лимит голосовых сообщений. Напишите вопрос или попробуйте завтра.", "err.VOICE_BAD": "Не удалось воспроизвести запись. Попробуйте снова или напишите вопрос."}, "tr": {"waShort": "WhatsApp", "mic": "Sesli mesaj kaydet", "rec": "Kaydediliyor… {s} • göndermek için tekrar dokunun", "recX": "Kaydı iptal et", "voiceMsg": "Sesli mesaj", "voicePrep": "Sesli yanıtımı kaydediyorum…", "play": "Oynat", "pause": "Duraklat", "err.MICPERM": "Kayıt için mikrofon izni gerekiyor. Tarayıcı ayarlarından izin verip tekrar deneyin.", "err.VOICE_LIMIT": "Bugünkü sesli mesaj sınırına ulaştınız. Sorunuzu yazın veya yarın tekrar deneyin.", "err.VOICE_BAD": "Bu kaydı oynatamadım. Tekrar deneyin veya sorunuzu yazın."}, "zh-cn": {"waShort": "WhatsApp", "mic": "录制语音消息", "rec": "录音中… {s} • 再点一次发送", "recX": "取消录音", "voiceMsg": "语音消息", "voicePrep": "正在录制语音回复…", "play": "播放", "pause": "暂停", "err.MICPERM": "录音需要麦克风权限。请在浏览器设置中允许后重试。", "err.VOICE_LIMIT": "今天的语音消息次数已用完。请输入您的问题或明天再试。", "err.VOICE_BAD": "无法播放这段录音。请重试或输入您的问题。"}, "ja": {"waShort": "WhatsApp", "mic": "音声メッセージを録音", "rec": "録音中… {s} • もう一度タップで送信", "recX": "録音をキャンセル", "voiceMsg": "音声メッセージ", "voicePrep": "音声で返信を録音しています…", "play": "再生", "pause": "一時停止", "err.MICPERM": "録音にはマイクの許可が必要です。ブラウザの設定で許可して、もう一度お試しください。", "err.VOICE_LIMIT": "本日の音声メッセージの上限に達しました。質問を入力するか、明日もう一度お試しください。", "err.VOICE_BAD": "この録音を再生できませんでした。もう一度試すか、質問を入力してください。"}, "ko": {"waShort": "WhatsApp", "mic": "음성 메시지 녹음", "rec": "녹음 중… {s} • 다시 누르면 전송", "recX": "녹음 취소", "voiceMsg": "음성 메시지", "voicePrep": "음성 답변을 녹음하고 있어요…", "play": "재생", "pause": "일시정지", "err.MICPERM": "녹음하려면 마이크 권한이 필요해요. 브라우저 설정에서 허용한 뒤 다시 시도해 주세요.", "err.VOICE_LIMIT": "오늘의 음성 메시지 한도에 도달했어요. 질문을 입력하거나 내일 다시 시도해 주세요.", "err.VOICE_BAD": "녹음을 재생할 수 없었어요. 다시 시도하거나 질문을 입력해 주세요."}, "nl": {"waShort": "WhatsApp", "mic": "Spraakbericht opnemen", "rec": "Opnemen… {s} • tik nogmaals om te versturen", "recX": "Opname annuleren", "voiceMsg": "Spraakbericht", "voicePrep": "Ik neem mijn gesproken antwoord op…", "play": "Afspelen", "pause": "Pauzeren", "err.MICPERM": "Ik heb toegang tot de microfoon nodig om op te nemen. Sta het toe in de browserinstellingen en probeer opnieuw.", "err.VOICE_LIMIT": "Je hebt de limiet voor spraakberichten van vandaag bereikt. Typ je vraag of probeer het morgen.", "err.VOICE_BAD": "Ik kon die opname niet afspelen. Probeer opnieuw of typ je vraag."}, "hi": {"waShort": "WhatsApp", "mic": "वॉइस मैसेज रिकॉर्ड करें", "rec": "रिकॉर्ड हो रहा है… {s} • भेजने के लिए फिर टैप करें", "recX": "रिकॉर्डिंग रद्द करें", "voiceMsg": "वॉइस मैसेज", "voicePrep": "मैं अपना जवाब आवाज़ में रिकॉर्ड कर रहा हूँ…", "play": "चलाएँ", "pause": "रोकें", "err.MICPERM": "रिकॉर्ड करने के लिए माइक्रोफ़ोन की अनुमति चाहिए। ब्राउज़र सेटिंग में अनुमति दें और फिर कोशिश करें।", "err.VOICE_LIMIT": "आज की वॉइस मैसेज सीमा पूरी हो गई। अपना सवाल लिखें या कल फिर कोशिश करें।", "err.VOICE_BAD": "यह रिकॉर्डिंग नहीं चल सकी। फिर कोशिश करें या अपना सवाल लिखें।"}, "fa": {"waShort": "واتساپ", "mic": "ضبط پیام صوتی", "rec": "در حال ضبط… {s} • برای ارسال دوباره بزنید", "recX": "لغو ضبط", "voiceMsg": "پیام صوتی", "voicePrep": "دارم پاسخم را صوتی ضبط می‌کنم…", "play": "پخش", "pause": "توقف", "err.MICPERM": "برای ضبط به اجازهٔ میکروفون نیاز دارم. آن را در تنظیمات مرورگر فعال کنید و دوباره امتحان کنید.", "err.VOICE_LIMIT": "به سقف پیام‌های صوتی امروز رسیدید. سؤالتان را بنویسید یا فردا امتحان کنید.", "err.VOICE_BAD": "نتوانستم این ضبط را پخش کنم. دوباره امتحان کنید یا سؤالتان را بنویسید."}, "id": {"waShort": "WhatsApp", "mic": "Rekam pesan suara", "rec": "Merekam… {s} • ketuk lagi untuk mengirim", "recX": "Batalkan rekaman", "voiceMsg": "Pesan suara", "voicePrep": "Saya sedang merekam balasan suara…", "play": "Putar", "pause": "Jeda", "err.MICPERM": "Saya perlu akses mikrofon untuk merekam. Izinkan di pengaturan browser lalu coba lagi.", "err.VOICE_LIMIT": "Batas pesan suara hari ini sudah tercapai. Ketik pertanyaan Anda atau coba lagi besok.", "err.VOICE_BAD": "Rekaman itu tidak bisa diputar. Coba lagi atau ketik pertanyaan Anda."}, "pl": {"waShort": "WhatsApp", "mic": "Nagraj wiadomość głosową", "rec": "Nagrywanie… {s} • dotknij ponownie, aby wysłać", "recX": "Anuluj nagrywanie", "voiceMsg": "Wiadomość głosowa", "voicePrep": "Nagrywam odpowiedź głosową…", "play": "Odtwórz", "pause": "Pauza", "err.MICPERM": "Do nagrywania potrzebuję dostępu do mikrofonu. Zezwól na niego w ustawieniach przeglądarki i spróbuj ponownie.", "err.VOICE_LIMIT": "Osiągnięto dzisiejszy limit wiadomości głosowych. Wpisz pytanie lub spróbuj jutro.", "err.VOICE_BAD": "Nie mogę odtworzyć tego nagrania. Spróbuj ponownie lub wpisz pytanie."}, "vi": {"waShort":"WhatsApp","mic":"Ghi âm tin nhắn thoại","rec":"Đang ghi âm… {s} • chạm lần nữa để gửi","recX":"Hủy ghi âm","voiceMsg":"Tin nhắn thoại","voicePrep":"Đang ghi âm câu trả lời bằng giọng nói…","play":"Phát","pause":"Tạm dừng","err.MICPERM":"Mình cần quyền truy cập micrô để ghi âm. Hãy cho phép trong cài đặt trình duyệt và thử lại.","err.VOICE_LIMIT":"Bạn đã đạt giới hạn tin nhắn thoại hôm nay. Hãy nhập câu hỏi hoặc thử lại vào ngày mai.","err.VOICE_BAD":"Mình không phát được bản ghi âm này. Hãy thử lại hoặc nhập câu hỏi của bạn."}};
   for (var lk5 in T5) { if (T[lk5]) { for (var sk5 in T5[lk5]) T[lk5][sk5] = T5[lk5][sk5]; } }
+  // ---------- Pattern PDF: the server designs the pattern, the browser draws it and builds the PDF ----------
+  var T6 = {
+    ar: { genBtn: 'اعمل الباترون PDF دلوقتي', genWait: 'برسم الباترون بتاعك… ممكن ياخد لحد دقيقة.', genReady: 'الباترون بتاعك جاهز.', genDownload: 'نزّل الـ PDF', 'err.PATTERN_LIMIT': 'وصلت لحد الباترونات الجديدة النهارده (3). جرّب بكرة.', 'err.PATTERN_FAIL': 'ما قدرتش أرسم الباترون ده دلوقتي. جرّب تاني بعد دقيقة.' },
+    en: { genBtn: 'Make the PDF pattern now', genWait: 'Drawing your pattern… this can take up to a minute.', genReady: 'Your pattern is ready.', genDownload: 'Download PDF', 'err.PATTERN_LIMIT': 'You’ve reached today’s limit for new patterns (3). Try again tomorrow.', 'err.PATTERN_FAIL': 'I couldn’t draw this pattern right now. Try again in a minute.' },
+    fr: { genBtn: 'Créer le modèle PDF maintenant', genWait: 'Je dessine votre modèle… cela peut prendre jusqu’à une minute.', genReady: 'Votre modèle est prêt.', genDownload: 'Télécharger le PDF', 'err.PATTERN_LIMIT': 'Limite de nouveaux modèles atteinte pour aujourd’hui (3). Réessayez demain.', 'err.PATTERN_FAIL': 'Je n’ai pas pu dessiner ce modèle pour l’instant. Réessayez dans une minute.' },
+    de: { genBtn: 'PDF-Vorlage jetzt erstellen', genWait: 'Ich zeichne Ihre Vorlage… das kann bis zu einer Minute dauern.', genReady: 'Ihre Vorlage ist fertig.', genDownload: 'PDF herunterladen', 'err.PATTERN_LIMIT': 'Das Tageslimit für neue Vorlagen ist erreicht (3). Bitte morgen erneut versuchen.', 'err.PATTERN_FAIL': 'Diese Vorlage konnte gerade nicht gezeichnet werden. Bitte in einer Minute erneut versuchen.' },
+    es: { genBtn: 'Crear el patrón en PDF ahora', genWait: 'Estoy dibujando tu patrón… puede tardar hasta un minuto.', genReady: 'Tu patrón está listo.', genDownload: 'Descargar PDF', 'err.PATTERN_LIMIT': 'Llegaste al límite de patrones nuevos de hoy (3). Inténtalo mañana.', 'err.PATTERN_FAIL': 'No pude dibujar este patrón ahora. Inténtalo en un minuto.' },
+    it: { genBtn: 'Crea ora lo schema in PDF', genWait: 'Sto disegnando il tuo schema… può volerci fino a un minuto.', genReady: 'Il tuo schema è pronto.', genDownload: 'Scarica il PDF', 'err.PATTERN_LIMIT': 'Hai raggiunto il limite di nuovi schemi di oggi (3). Riprova domani.', 'err.PATTERN_FAIL': 'Non sono riuscito a disegnare questo schema ora. Riprova tra un minuto.' },
+    'pt-br': { genBtn: 'Criar o molde em PDF agora', genWait: 'Estou desenhando seu molde… pode levar até um minuto.', genReady: 'Seu molde está pronto.', genDownload: 'Baixar PDF', 'err.PATTERN_LIMIT': 'Você atingiu o limite de moldes novos de hoje (3). Tente amanhã.', 'err.PATTERN_FAIL': 'Não consegui desenhar este molde agora. Tente de novo em um minuto.' },
+    ru: { genBtn: 'Сделать схему в PDF сейчас', genWait: 'Рисую вашу схему… это может занять до минуты.', genReady: 'Ваша схема готова.', genDownload: 'Скачать PDF', 'err.PATTERN_LIMIT': 'Дневной лимит новых схем исчерпан (3). Попробуйте завтра.', 'err.PATTERN_FAIL': 'Не удалось нарисовать схему сейчас. Попробуйте через минуту.' },
+    tr: { genBtn: 'PDF deseni şimdi oluştur', genWait: 'Deseninizi çiziyorum… bir dakika kadar sürebilir.', genReady: 'Deseniniz hazır.', genDownload: 'PDF’i indir', 'err.PATTERN_LIMIT': 'Bugünkü yeni desen sınırına ulaştınız (3). Yarın tekrar deneyin.', 'err.PATTERN_FAIL': 'Bu deseni şu anda çizemedim. Bir dakika sonra tekrar deneyin.' },
+    'zh-cn': { genBtn: '立即生成 PDF 图纸', genWait: '正在绘制你的图纸……最多需要一分钟。', genReady: '你的图纸已经准备好了。', genDownload: '下载 PDF', 'err.PATTERN_LIMIT': '今天的新图纸数量已达上限（3 个），请明天再试。', 'err.PATTERN_FAIL': '暂时无法绘制这个图纸，请一分钟后再试。' },
+    ja: { genBtn: '今すぐ PDF 図案を作る', genWait: '図案を描いています…最大1分ほどかかります。', genReady: '図案ができました。', genDownload: 'PDFをダウンロード', 'err.PATTERN_LIMIT': '本日の新しい図案の上限（3件）に達しました。明日お試しください。', 'err.PATTERN_FAIL': '今はこの図案を描けませんでした。1分後にお試しください。' },
+    ko: { genBtn: '지금 PDF 도안 만들기', genWait: '도안을 그리는 중이에요… 최대 1분 정도 걸려요.', genReady: '도안이 준비됐어요.', genDownload: 'PDF 다운로드', 'err.PATTERN_LIMIT': '오늘 새 도안 한도(3개)에 도달했어요. 내일 다시 시도하세요.', 'err.PATTERN_FAIL': '지금은 이 도안을 그릴 수 없어요. 1분 후에 다시 시도하세요.' },
+    nl: { genBtn: 'Maak nu het pdf-patroon', genWait: 'Ik teken je patroon… dit kan tot een minuut duren.', genReady: 'Je patroon is klaar.', genDownload: 'Pdf downloaden', 'err.PATTERN_LIMIT': 'Je hebt de limiet voor nieuwe patronen van vandaag bereikt (3). Probeer het morgen.', 'err.PATTERN_FAIL': 'Ik kon dit patroon nu niet tekenen. Probeer het over een minuut.' },
+    hi: { genBtn: 'अभी PDF पैटर्न बनाएँ', genWait: 'आपका पैटर्न बना रहा हूँ… इसमें एक मिनट तक लग सकता है।', genReady: 'आपका पैटर्न तैयार है।', genDownload: 'PDF डाउनलोड करें', 'err.PATTERN_LIMIT': 'आज के नए पैटर्न की सीमा (3) पूरी हो गई। कल फिर कोशिश करें।', 'err.PATTERN_FAIL': 'यह पैटर्न अभी नहीं बन सका। एक मिनट बाद फिर कोशिश करें।' },
+    fa: { genBtn: 'همین حالا الگوی PDF را بساز', genWait: 'دارم الگوی شما را می‌کشم… ممکن است تا یک دقیقه طول بکشد.', genReady: 'الگوی شما آماده است.', genDownload: 'دانلود PDF', 'err.PATTERN_LIMIT': 'به سقف الگوهای جدید امروز رسیدید (۳). فردا دوباره امتحان کنید.', 'err.PATTERN_FAIL': 'الان نتوانستم این الگو را بکشم. یک دقیقه بعد دوباره امتحان کنید.' },
+    id: { genBtn: 'Buat pola PDF sekarang', genWait: 'Sedang menggambar pola Anda… bisa sampai satu menit.', genReady: 'Pola Anda sudah siap.', genDownload: 'Unduh PDF', 'err.PATTERN_LIMIT': 'Anda sudah mencapai batas pola baru hari ini (3). Coba lagi besok.', 'err.PATTERN_FAIL': 'Saya belum bisa menggambar pola ini sekarang. Coba lagi dalam satu menit.' },
+    pl: { genBtn: 'Utwórz teraz wzór w PDF', genWait: 'Rysuję Twój wzór… może to potrwać do minuty.', genReady: 'Twój wzór jest gotowy.', genDownload: 'Pobierz PDF', 'err.PATTERN_LIMIT': 'Osiągnięto dzisiejszy limit nowych wzorów (3). Spróbuj jutro.', 'err.PATTERN_FAIL': 'Nie udało mi się teraz narysować tego wzoru. Spróbuj za minutę.' },
+    vi: { genBtn: 'Tạo mẫu PDF ngay', genWait: 'Mình đang vẽ mẫu của bạn… có thể mất đến một phút.', genReady: 'Mẫu của bạn đã sẵn sàng.', genDownload: 'Tải PDF', 'err.PATTERN_LIMIT': 'Bạn đã đạt giới hạn mẫu mới hôm nay (3). Hãy thử lại vào ngày mai.', 'err.PATTERN_FAIL': 'Mình chưa vẽ được mẫu này lúc này. Hãy thử lại sau một phút.' }
+  };
+  for (var lk6 in T6) { if (T[lk6]) for (var sk6 in T6[lk6]) T[lk6][sk6] = T6[lk6][sk6]; }
+
+  var PX = 150 / 25.4;                 // pixels per mm at 150 dpi
+  var PW = 1240, PH = 1754;            // A4 at 150 dpi
+  var FONT = '"Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif';
+  var genStore = {};                   // message key -> { url, preview }
+
+  function tint(hex, k) {             // k>0 lighter, k<0 darker
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function f(c) { return Math.round(k >= 0 ? c + (255 - c) * k : c * (1 + k)); }
+    return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+  }
+  function shapePts(s, w, h) {        // outline points, centred, long axis along x
+    var p = [], i, t, N = 48;
+    if (s === 'tight' || s === 'loose') { for (i = 0; i < N; i++) { t = i / N * 2 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 * Math.sin(t)]); } }
+    else if (s === 'teardrop') { for (i = 0; i < N; i++) { t = i / N * 2 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 / 0.77 * Math.sin(t) * Math.sin(t / 2)]); } }
+    else if (s === 'marquise') { for (i = 0; i < N; i++) { t = i / N * 2 * Math.PI; var st = Math.sin(t); p.push([w / 2 * Math.cos(t), h / 2 * (st < 0 ? -1 : 1) * Math.pow(Math.abs(st), 1.6)]); } }
+    else if (s === 'square' || s === 'rectangle') { var r = Math.min(w, h) * 0.14, x = w / 2, y = h / 2; for (i = 0; i < 4; i++) { var cx = (i === 0 || i === 3) ? x - r : -x + r, cy = (i < 2) ? y - r : -y + r; for (var j = 0; j <= 6; j++) { t = (i * 90 + j * 15) * Math.PI / 180; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } } }
+    else if (s === 'triangle') { var a = [[w / 2, 0], [-w / 2, h / 2], [-w / 2, -h / 2]]; for (i = 0; i < 3; i++) { var A = a[i], B = a[(i + 1) % 3]; for (j = 0; j < 8; j++) p.push([A[0] + (B[0] - A[0]) * j / 8, A[1] + (B[1] - A[1]) * j / 8]); } }
+    else if (s === 'halfcircle') { for (i = 0; i <= 24; i++) { t = Math.PI + i / 24 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 + h * Math.sin(t)]); } p.push([w / 2, h / 2]); }
+    else if (s === 'crescent') { for (i = 0; i <= 24; i++) { t = Math.PI - i / 24 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 - h * Math.sin(t)]); } for (i = 0; i <= 24; i++) { t = i / 24 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 - h * 0.45 * Math.sin(t)]); } }
+    else if (s === 'heart') { for (i = 0; i < N; i++) { t = i / N * 2 * Math.PI; var hx = 16 * Math.pow(Math.sin(t), 3), hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); p.push([hy / 32 * w, hx / 34 * h]); } }
+    else { for (i = 0; i < N; i++) { t = i / N * 2 * Math.PI; p.push([w / 2 * Math.cos(t), h / 2 * Math.sin(t)]); } }
+    return p;
+  }
+  function coilCentre(s, w, h) { return s === 'teardrop' ? [-w * 0.18, 0] : s === 'triangle' ? [-w * 0.15, 0] : s === 'crescent' ? [0, h * 0.25] : s === 'halfcircle' ? [0, h * 0.2] : [0, 0]; }
+  function drawPart(c, pt, k, ox, oy) {
+    c.save();
+    c.translate(ox + pt.x * k, oy + pt.y * k);
+    c.rotate((pt.angle || 0) * Math.PI / 180);
+    var pts = shapePts(pt.shape, pt.w * k, pt.h * k), cc = coilCentre(pt.shape, pt.w * k, pt.h * k);
+    function path(sc) { c.beginPath(); pts.forEach(function (q, i) { var x = cc[0] + (q[0] - cc[0]) * sc, y = cc[1] + (q[1] - cc[1]) * sc; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); }
+    path(1); c.fillStyle = pt.shape === 'tight' ? tint(pt.color, 0.15) : tint(pt.color, 0.72); c.fill();
+    var rings = pt.shape === 'tight' ? Math.max(3, Math.round(pt.w / 0.7)) : Math.max(2, Math.min(6, Math.round(Math.min(pt.w, pt.h) / 3)));
+    c.lineWidth = Math.max(1, 0.18 * k); c.strokeStyle = tint(pt.color, pt.shape === 'tight' ? -0.35 : -0.15);
+    for (var r = 1; r < rings; r++) { path(1 - r / rings); c.stroke(); }
+    path(1); c.lineWidth = Math.max(1.4, 0.32 * k); c.strokeStyle = tint(pt.color, -0.45); c.stroke();
+    c.restore();
+  }
+  function drawLine(c, l, k, ox, oy) {
+    c.beginPath();
+    l.points.forEach(function (q, i) { i ? c.lineTo(ox + q.x * k, oy + q.y * k) : c.moveTo(ox + q.x * k, oy + q.y * k); });
+    if (l.closed) c.closePath();
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.strokeStyle = tint(l.color, -0.4); c.lineWidth = 1.25 * k; c.stroke();
+    c.strokeStyle = l.color; c.lineWidth = 0.75 * k; c.stroke();
+  }
+  function drawTemplate(c, d, k, ox, oy, letters) {
+    d.lines.forEach(function (l) { drawLine(c, l, k, ox, oy); });
+    d.parts.forEach(function (pt) { drawPart(c, pt, k, ox, oy); });
+    if (!letters) return;
+    var seen = {};
+    d.parts.forEach(function (pt) {
+      if (seen[pt.key]) return; seen[pt.key] = 1;
+      var x = ox + pt.x * k, y = oy + pt.y * k, r = 2.1 * k;
+      c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = 'rgba(255,255,255,.92)'; c.fill(); c.lineWidth = 0.25 * k; c.strokeStyle = '#222'; c.stroke();
+      c.fillStyle = '#111'; c.font = '700 ' + Math.round(2.6 * k) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'ltr'; c.fillText(pt.key, x, y + 0.2 * k);
+    });
+  }
+  function newPage() { var cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; var c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, PW, PH); return { cv: cv, c: c }; }
+  function buildPages(d) {
+    var rtl = !!RTL[d.lang || lang], M = 15 * PX, pages = [], pg, c, y;
+    function start() { pg = newPage(); c = pg.c; pages.push(pg); y = M; c.direction = rtl ? 'rtl' : 'ltr'; }
+    function X(mmFromStart) { return rtl ? PW - M - mmFromStart * PX : M + mmFromStart * PX; }
+    function text(s, px, weight, color, x, maxW) {
+      c.font = (weight || 400) + ' ' + px + 'px ' + FONT; c.fillStyle = color || '#222'; c.textBaseline = 'top'; c.textAlign = rtl ? 'right' : 'left';
+      var words = String(s || '').split(/\s+/), line = '', lines = [], mw = maxW || (PW - 2 * M);
+      words.forEach(function (w) { var tst = line ? line + ' ' + w : w; if (c.measureText(tst).width > mw && line) { lines.push(line); line = w; } else line = tst; });
+      if (line) lines.push(line);
+      return { lines: lines, h: lines.length * px * 1.35, draw: function (yy) { lines.forEach(function (ln, i) { c.fillText(ln, x == null ? X(0) : x, yy + i * px * 1.35); }); } };
+    }
+    function put(s, px, weight, color, gap) { var tb = text(s, px, weight, color); if (y + tb.h > PH - M - 10 * PX) { start(); } tb.draw(y); y += tb.h + (gap || 0); }
+    function foot() { pages.forEach(function (p, i) { var cc = p.c; cc.direction = rtl ? 'rtl' : 'ltr'; cc.font = '400 18px ' + FONT; cc.fillStyle = '#8a7f72'; cc.textBaseline = 'alphabetic'; cc.textAlign = rtl ? 'right' : 'left'; cc.fillText('yassersafy.com  ·  ' + (d.labels.footer || ''), rtl ? PW - M : M, PH - M / 2, PW - 2 * M - 60); cc.textAlign = rtl ? 'left' : 'right'; cc.fillText((i + 1) + ' / ' + pages.length, rtl ? M : PW - M, PH - M / 2); }); }
+    // page 1: title and the template at actual size
+    start();
+    put('YASSER SAFY  ·  QUILLOO  ·  ' + (d.labels.level || d.level), 22, 700, '#c8102e', 10);
+    put(d.title || d.subject, 52, 700, '#141414', 10);
+    if (d.intro) put(d.intro, 24, 400, '#444', 18);
+    put(d.labels.template, 26, 700, '#141414', 12);
+    var bw = d.widthMm * PX, bh = d.heightMm * PX, room = PH - y - M - 26 * PX, k = PX;
+    if (bh > room) { k = PX * room / bh; bw *= room / bh; bh = room; }      // only if the page can't hold it at 100%
+    var bx = (PW - bw) / 2;
+    c.fillStyle = '#fbf6ee'; c.fillRect(bx - 4 * PX, y, bw + 8 * PX, bh + 8 * PX);
+    drawTemplate(c, d, k, bx, y + 4 * PX, true);
+    y += bh + 8 * PX + 6 * PX;
+    c.fillStyle = '#222'; var sx = rtl ? PW - M - 10 * PX : M; c.fillRect(sx, y, 10 * PX * (k / PX), 1.6 * PX);
+    var sl = text(d.labels.scale, 20, 400, '#444', rtl ? PW - M - 13 * PX : M + 13 * PX); sl.draw(y - 4);
+    // page 2: parts, outline strips, steps, tip
+    start();
+    put(d.labels.parts, 30, 700, '#141414', 10);
+    var cols = [0, 16, 82, 132, 150];                // mm from the start edge: key, shape, strip, qty, colour
+    function row(cells, bold, sw) {
+      if (y + 9 * PX > PH - M - 12 * PX) start();
+      c.font = (bold ? 700 : 400) + ' 21px ' + FONT; c.fillStyle = bold ? '#c8102e' : '#222'; c.textBaseline = 'top'; c.textAlign = rtl ? 'right' : 'left';
+      cells.forEach(function (s, i) {
+        var x = X(cols[i]);
+        if (i === 4 && sw) { c.fillStyle = sw; c.fillRect(rtl ? x - 5 * PX : x, y + 1, 5 * PX, 5 * PX); c.strokeStyle = '#999'; c.lineWidth = 1; c.strokeRect(rtl ? x - 5 * PX : x, y + 1, 5 * PX, 5 * PX); c.fillStyle = '#222'; x = rtl ? x - 7 * PX : x + 7 * PX; }
+        var ltrCell = rtl && i === 2 && !bold;   // '3 mm × 12 cm' keeps its order on Arabic and Persian pages
+        if (ltrCell) c.direction = 'ltr';
+        c.fillText(String(s), x, y, (i === 4 ? 30 : (cols[i + 1] || 180) - cols[i] - 3) * PX);
+        if (ltrCell) c.direction = 'rtl';
+      });
+      y += 8 * PX;
+    }
+    row([d.labels.key, d.labels.shape, d.labels.strip, d.labels.qty, d.labels.colour], true);
+    d.table.forEach(function (r) { row([r.key, (d.shapeNames[r.shape] || r.shape) + ', ' + r.size + ' mm', '3 mm × ' + r.stripCm + ' cm', r.qty, r.colorName], false, r.color); });
+    d.lines.forEach(function (l, i) { row(['—', d.labels.outline, '3 mm × ' + (d.outlineCm[i] || '') + ' cm', 1, l.colorName], false, l.color); });
+    y += 8 * PX;
+    put(d.labels.how, 30, 700, '#141414', 10);
+    d.steps.forEach(function (s, i) { put((i + 1) + '. ' + s, 23, 400, '#222', 8); });
+    if (d.tip) { y += 6 * PX; put(d.labels.tipTitle, 26, 700, '#141414', 6); put(d.tip, 23, 400, '#222', 6); }
+    foot();
+    return pages;
+  }
+  function pdfFromPages(pages) {      // a small PDF writer: one JPEG per A4 page
+    var enc = new TextEncoder(), chunks = [], off = 0, xref = [];
+    function add(x) { var b = typeof x === 'string' ? enc.encode(x) : x; chunks.push(b); off += b.length; }
+    function obj(n, body) { xref[n] = off; add(n + ' 0 obj\n'); body.forEach(add); add('\nendobj\n'); }
+    add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    var n = pages.length, kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+    obj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+    obj(2, ['<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>']);
+    pages.forEach(function (p, i) {
+      var b64 = p.cv.toDataURL('image/jpeg', 0.9).split(',')[1], bin = atob(b64), img = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) img[j] = bin.charCodeAt(j);
+      var pn = 3 + i * 3, cn = pn + 1, inn = pn + 2, cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+      obj(pn, ['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + inn + ' 0 R >> >> /Contents ' + cn + ' 0 R >>']);
+      obj(cn, ['<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream']);
+      obj(inn, ['<< /Type /XObject /Subtype /Image /Width ' + PW + ' /Height ' + PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>\nstream\n', img, '\nendstream']);
+    });
+    var total = 3 + n * 3, x = off, s = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+    for (var k = 1; k < total; k++) s += String(xref[k]).padStart(10, '0') + ' 00000 n \n';
+    add(s + 'trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+  function previewOf(d) {
+    var k = Math.min(520 / d.widthMm, 520 / d.heightMm), cv = document.createElement('canvas');
+    cv.width = Math.round(d.widthMm * k + 20); cv.height = Math.round(d.heightMm * k + 20);
+    var c = cv.getContext('2d'); c.fillStyle = '#fbf6ee'; c.fillRect(0, 0, cv.width, cv.height);
+    drawTemplate(c, d, k, 10, 10, false);
+    return cv.toDataURL('image/jpeg', 0.85);
+  }
+  function fileName(d) { return 'quilloo-' + (String(d.subject || 'pattern').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'pattern') + '.pdf'; }
+  function saveBlob(url, name) { var a = document.createElement('a'); a.href = url; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000); }
+
+  function genEl(m, key) {
+    var box = el('div', 'req gen');
+    var g = genStore[key];
+    if (g && g.url) {
+      box.appendChild(el('div', 'ok', t('genReady')));
+      var im = el('img'); im.src = g.preview; im.alt = m.pattern.subject; im.style.cssText = 'width:100%;border-radius:10px;margin:6px 0;background:#fbf6ee';
+      box.appendChild(im);
+      var a = el('a', 'genDl', t('genDownload')); a.href = g.url; a.download = g.name; box.appendChild(a);
+      return box;
+    }
+    var b = el('button', '', t('genBtn')); b.type = 'button';
+    var note = el('div', 'bad');
+    if (g && g.busy) { b.disabled = true; note.className = 'wait'; note.textContent = t('genWait'); }
+    if (g && g.err) note.textContent = errText(g.err);
+    b.addEventListener('click', async function () {
+      genStore[key] = { busy: true }; render();
+      try {
+        var r = await fetch(API + '/api/pattern', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject: m.pattern.subject, level: m.pattern.level, lang: lang }) });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok || !d.parts) throw { code: d.error || 'PATTERN_FAIL' };
+        var url = URL.createObjectURL(pdfFromPages(buildPages(d))), name = fileName(d);
+        genStore[key] = { url: url, name: name, preview: previewOf(d) };
+        render(); saveBlob(url, name);
+      } catch (er) { genStore[key] = { err: (er && er.code) || 'PATTERN_FAIL' }; render(); }
+    });
+    box.appendChild(b); box.appendChild(note);
+    return box;
+  }
 
   // The chat follows the language the visitor picked on the site (all store languages).
   function pick(code) {
@@ -154,6 +349,7 @@
     '.req input{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:8px;font-size:16px;width:100%}' +
     '.req button{background:#d9a441;color:#1a1204;border:0;border-radius:8px;padding:8px;font-weight:700;font-size:13px;cursor:pointer}.req button:disabled{opacity:.5;cursor:wait}' +
     '.req .ok{font-size:12.5px;color:#cfe8c0;line-height:1.5}.req .bad{font-size:12px;color:#ffb3a8}' +
+    '.gen .wait{font-size:12px;color:#e8d9b8;line-height:1.5}.gen .genDl{display:block;text-align:center;background:#d9a441;color:#1a1204;border-radius:8px;padding:9px;font-weight:700;font-size:13px;text-decoration:none}' +
     '.cw{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px}.cw .card{flex:1 1 auto}' +
     '.wb{background:none;border:1px solid #6b5522;color:#f0c46a;border-radius:8px;padding:5px;font-size:12px;font-weight:700;cursor:pointer}' +
     '.req textarea{background:#120f0b;color:#f3ead9;border:1px solid #33291c;border-radius:8px;padding:8px;font-size:16px;width:100%;min-height:60px;max-height:none;resize:vertical}' +
@@ -416,7 +612,7 @@
       });
       list.appendChild(chips);
     }
-    msgs.forEach(function (m) {
+    msgs.forEach(function (m, mi) {
       if (m.err) { list.appendChild(el('div', 'm e', errText(m.err))); return; }
       var bub = el('div', 'm ' + (m.role === 'user' ? 'u' : 'b'));
       if (m.thumb && /^data:image\/jpeg;base64,/.test(m.thumb)) { var ti = el('img', 'ph'); ti.src = m.thumb; ti.alt = ''; bub.appendChild(ti); }
@@ -441,6 +637,7 @@
         m.links.forEach(function (l) { lw.appendChild(linkEl(l)); });
         list.appendChild(lw);
       }
+      if (m.pattern && m.pattern.subject && m.role === 'assistant') { try { list.appendChild(genEl(m, 'g' + mi + ':' + m.pattern.subject)); } catch (ge) { console.warn('quilloo pattern', ge); } }
       if (m.pattern && m.pattern.subject) list.appendChild(reqEl(m));
       if (m.commission) list.appendChild(comEl(m));
       if (m.whatsapp) list.appendChild(waEl(m));
