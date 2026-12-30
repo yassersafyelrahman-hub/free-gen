@@ -394,6 +394,23 @@ async function askGemini(history, lang = '', image = null, pageNote = '') {
   throw firstErr || fail('AI_TIMEOUT', 504);
 }
 
+// Visitors want a quick answer, so the models think as little as they allow.
+const noThink = new Set();
+function thinkingFor(model) {
+  if (noThink.has(model) || config.thinking === 'off-setting') return null;
+  if (/^gemini-2\.5-(flash|flash-lite)$/.test(model)) return { thinkingBudget: 0 };
+  if (/^gemini-(3|flash-latest|flash-lite-latest)/.test(model)) return { thinkingLevel: config.thinkingLevel || 'minimal' };
+  return null;
+}
+function postGen(model, body, timeoutMs) {
+  return fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+}
+
 async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', image = null, pageNote = '') {
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt(lang) + (pageNote ? '\n\nCURRENT PAGE\n' + pageNote : '') }] },
@@ -422,14 +439,16 @@ async function callGemini(model, history, timeoutMs = MODEL_TIMEOUT, lang = '', 
       }
     }
   };
+  const think = thinkingFor(model);
+  if (think) body.generationConfig.thinkingConfig = think;
   let r;
   try {
-    r = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs)
-    });
+    r = await postGen(model, body, timeoutMs);
+    if (think && r.status === 400) {   // this model doesn't take the thinking setting: ask again without it, and remember
+      noThink.add(model);
+      delete body.generationConfig.thinkingConfig;
+      r = await postGen(model, body, timeoutMs);
+    }
   } catch (e) {
     throw fail(e.name === 'TimeoutError' ? 'AI_TIMEOUT' : 'AI_ERROR', 504);
   }
@@ -767,6 +786,12 @@ async function handleDiagnose(req, res) {
       let back = null;
       if (out.speech) { try { const sp = await prepSpeech(out.speech); const a2 = await tts(sp, lang); back = { prepared: sp, prep: lastText }; back = Object.assign(back, { lang: a2.lang, kB: Math.round(a2.data.length * 0.75 / 1024), said: await transcribe(a2) }); } catch (e) { back = { error: e.code, detail: e.detail }; } }
       return send(req, res, 200, { ok: true, ttsModel: a.model, ttsLang: a.lang, ttsKB: Math.round(a.data.length * 0.75 / 1024), ttsMs: t1 - t0, voiceSaid: said, chatModel: out.model, heard: out.heard, reply: out.reply, speech: out.speech, chatMs: t2 - t1, replyVoice: back });
+    }
+    const only = (u.searchParams.get('model') || '').slice(0, 60);
+    if (only) {
+      const t0 = Date.now();
+      try { const o = await callGemini(only, [{ role: 'user', content: q }], 45000, lang); return send(req, res, 200, { ok: true, model: only, ms: Date.now() - t0, thinking: thinkingFor(only), reply: o.reply, pattern: o.pattern || null }); }
+      catch (e) { return send(req, res, 200, { ok: false, model: only, ms: Date.now() - t0, error: e.code, detail: e.detail }); }
     }
     const out = await askGemini([{ role: 'user', content: q }], lang);
     send(req, res, 200, { ok: true, model: out.model, ms: out.trace.reduce((a, t) => a + t.ms, 0), trace: out.trace, cooling: [...modelState].map(([m, v]) => ({ model: m, code: v.code, minutesLeft: Math.round((v.until - Date.now()) / 60e3) })), reply: out.reply, products: out.handles, links: out.links, pattern: out.pattern || null });
