@@ -807,7 +807,7 @@ async function handleDiagnose(req, res) {
     const pat = (u.searchParams.get('pattern') || '').slice(0, 100);
     if (pat) {
       const t0 = Date.now();
-      try { const o = await designPattern(pat, ['beginner', 'intermediate', 'advanced'].includes(u.searchParams.get('level')) ? u.searchParams.get('level') : 'beginner', lang || 'en'); return send(req, res, 200, { ok: true, ms: Date.now() - t0, model: o.model, trace: o.trace, title: o.title, board: [o.widthMm, o.heightMm], parts: o.parts.length, lines: o.lines.length, table: o.table, steps: o.steps, labels: o.labels }); }
+      try { const lv = ['beginner', 'intermediate', 'advanced'].includes(u.searchParams.get('level')) ? u.searchParams.get('level') : 'beginner', lg = LANG_NAMES[lang] ? lang : 'en'; const o = await designPattern(pat, lv, lg); const data = Object.assign({ subject: pat, level: lv, lang: lg }, o); delete data.trace; patternCache.set([pat.toLowerCase(), lv, lg].join('|'), { t: Date.now(), data }); return send(req, res, 200, { ok: true, ms: Date.now() - t0, model: o.model, trace: o.trace, title: o.title, board: [o.widthMm, o.heightMm], parts: o.parts.length, lines: o.lines.length, table: o.table, steps: o.steps, labels: o.labels }); }
       catch (e) { return send(req, res, 200, { ok: false, ms: Date.now() - t0, error: e.code, detail: e.detail, trace: e.trace }); }
     }
     const only = (u.searchParams.get('model') || '').slice(0, 60);
@@ -850,6 +850,7 @@ function patternPrompt(subject, level, lang) {
 
 Coordinates are millimetres on a flat board: x to the right, y downwards, origin at the top-left corner. Choose the board size: widthMm and heightMm, each between 80 and 170, fitting the subject's shape.
 Build the picture the way a real quiller would:
+- First trace the subject's true silhouette: the main outline line should follow its real proportions and the features that make it recognisable at a glance (for an animal: head, ears, neck, body, legs, tail and any hump, horns or wings; for a plant: trunk or stem, crown, leaves; for an object: its typical parts), using 15 to 30 points.
 - "lines": strips glued on edge that draw outlines and long thin features (a trunk's edge, a stem, a frond's rib, a ground line). Each line is a list of points along the strip, 2 to 30 points, inside the board. Use closed true for a closed outline.
 - "parts": rolled coils placed inside and along the outlines. Each part has a key (one capital letter A to Z), a shape (${SHAPES.join(', ')}), its centre x and y, its size w and h in mm (tight coils 2 to 7 mm across with w equal to h, other shapes 5 to 25 mm), its angle in degrees (the shape's long axis; teardrops and crescents point their tip toward the angle), and its colour.
 - Parts with the same key must be identical in shape, size and colour; reuse keys for repeated parts. Use at most 14 keys. Keep numbers short (whole millimetres or one decimal).
@@ -939,8 +940,10 @@ function cleanPattern(o) {
   };
 }
 
-const DESIGN_MODELS = () => (config.patternModels || ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest']);
+const DESIGN_MODELS = () => (config.patternModels || ['gemini-3.5-flash', 'gemini-pro-latest', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.1-pro-preview']);
+const MIN_PARTS = { beginner: 10, intermediate: 22, advanced: 40 };
 function designPattern(subject, level, lang) {
+  const minParts = MIN_PARTS[level] || 10;
   const now = Date.now();
   const order = DESIGN_MODELS().filter(m => !(modelState.get(m) && modelState.get(m).until > now));
   const list = order.length ? order : DESIGN_MODELS();
@@ -957,7 +960,7 @@ function designPattern(subject, level, lang) {
       const t0 = Date.now();
       designCall(model, subject, level, lang, left).then(out => {
         running--;
-        if (out.parts.length < 6) { trace.push({ model, code: 'THIN', ms: Date.now() - t0 }); if (!done) launch(); return; }
+        if (out.parts.length < minParts || !out.lines.length) { trace.push({ model, code: 'THIN', parts: out.parts.length, ms: Date.now() - t0 }); firstErr = firstErr || fail('PATTERN_THIN', 502); if (!done) launch(); return; }
         trace.push({ model, ok: true, ms: Date.now() - t0 }); out.model = model; finish(null, out);
       }, e => {
         running--; firstErr = firstErr || e;
