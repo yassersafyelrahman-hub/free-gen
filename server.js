@@ -14,7 +14,7 @@ const ROOT = __dirname;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 const PORT = Number(process.env.PORT) || config.port || 3000;
 const API_KEY = process.env.GEMINI_API_KEY || '';
-const MODEL = process.env.GEMINI_MODEL || config.model;
+const MODEL = config.model || process.env.GEMINI_MODEL;   // config.json decides, so the order can change without touching Render
 const GEMINI_BASE = (process.env.GEMINI_BASE || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
 const SHOP = (process.env.SHOP_URL || config.shopUrl).replace(/\/+$/, '');
 const SYM = config.currencySymbol || '$';
@@ -346,7 +346,7 @@ ${catalog.text}${promoSection()}`;
 }
 
 // Tries the main model first; if Google is overloaded (5xx / 429 / timeout) it falls back to the next model.
-const FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ? process.env.GEMINI_FALLBACK_MODELS.split(',') : (config.fallbackModels || []))
+const FALLBACKS = ((config.fallbackModels && config.fallbackModels.length) ? config.fallbackModels : (process.env.GEMINI_FALLBACK_MODELS ? process.env.GEMINI_FALLBACK_MODELS.split(',') : []))
   .map(s => s.trim()).filter(m => m && m !== MODEL);
 const MODEL_TIMEOUT = Number(config.modelTimeoutMs) || 22000;
 const TOTAL_DEADLINE = Number(config.totalDeadlineMs) || 75000;
