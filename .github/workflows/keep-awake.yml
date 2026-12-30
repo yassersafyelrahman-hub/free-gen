@@ -1,0 +1,19 @@
+# Keeps the Quilloo server on Render awake, so the chat button shows on yassersafy.com
+# right away instead of after the free server wakes up (about a minute).
+name: Keep Quilloo awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the server
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS -m 90 -o /dev/null -w "%{http_code} in %{time_total}s\n" https://yse-ai.onrender.com/api/health; then exit 0; fi
+            sleep 10
+          done
+          exit 1
